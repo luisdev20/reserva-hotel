@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: andes-suites-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: andes_suites
+      POSTGRES_USER: andes
+      POSTGRES_PASSWORD: andes123
+    ports:
+      - "5432:5432"
+    volumes:
+      - andes_suites_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U andes -d andes_suites"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Cliente visual para inspeccionar tablas y ejecutar SQL.
+  # No es la base de datos: es una interfaz web que se conecta al servicio "postgres".
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: andes-suites-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@andessuites.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - andes_suites_pgadmin:/var/lib/pgadmin
+
+volumes:
+  andes_suites_data:
+  andes_suites_pgadmin:

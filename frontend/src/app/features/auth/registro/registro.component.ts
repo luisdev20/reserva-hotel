@@ -26,14 +26,18 @@ export class RegistroComponent {
         [
           Validators.required,
           Validators.minLength(2),
+          Validators.maxLength(60),
           Validators.pattern(/^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\s]+$/)
         ]
       ],
-      apellido: ['', [Validators.pattern(/^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\s]+$/)]],
-      email: ['', [Validators.required, Validators.email]],
+      apellido: [
+        '',
+        [Validators.maxLength(60), Validators.pattern(/^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\s]+$/)]
+      ],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
       telefono: ['', [Validators.pattern(/^[0-9]{9}$/)]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmarPassword: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(72)]],
+      confirmarPassword: ['', [Validators.required, Validators.maxLength(72)]],
       aceptaTerminos: [false, [Validators.requiredTrue]]
     },
     { validators: passwordsIgualesValidator }

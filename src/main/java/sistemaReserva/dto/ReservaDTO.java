@@ -1,13 +1,17 @@
 package sistemaReserva.dto;
 
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 // DTO para solicitar la creación de una reserva
 public class ReservaDTO {
 
     @NotNull(message = "El ID del servicio es obligatorio")
+    @Positive(message = "El ID del servicio debe ser un número positivo")
     private Long servicioId;
 
     @NotNull(message = "La fecha de entrada es obligatoria")
@@ -15,8 +19,10 @@ public class ReservaDTO {
     private LocalDate fechaEntrada;
 
     @NotNull(message = "La fecha de salida es obligatoria")
+    @Future(message = "La fecha de salida debe ser posterior a hoy")
     private LocalDate fechaSalida;
 
+    @Size(max = 500, message = "Las notas no pueden superar los 500 caracteres")
     private String notas;
 
     public ReservaDTO() {

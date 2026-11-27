@@ -199,6 +199,62 @@ class SistemaReservaApplicationTests {
     }
 
     @Test
+    void testNoPermiteCancelarReservaQueYaInicio() {
+        Servicio suiteCordillera = servicioRepository.findAll().stream()
+                .filter(s -> s.getNombre().contains("Cordillera"))
+                .findFirst()
+                .orElseThrow();
+
+        // Entrada hoy: la reserva ya inició, por lo tanto no se puede cancelar.
+        ReservaDTO solicitud = new ReservaDTO(
+                suiteCordillera.getId(),
+                LocalDate.now(),
+                LocalDate.now().plusDays(1),
+                "Reserva del día");
+
+        ReservaResponseDTO creada = reservaService.crearReserva("cliente@andessuites.com", solicitud);
+
+        assertThrows(IllegalStateException.class,
+                () -> reservaService.cancelarReserva(creada.getId(), "cliente@andessuites.com", false));
+    }
+
+    @Test
+    void testNoPermiteCancelarReservaDeOtroUsuario() {
+        ReservaResponseDTO reserva = reservaService.listarMisReservas("cliente@andessuites.com").get(0);
+
+        assertThrows(SecurityException.class,
+                () -> reservaService.cancelarReserva(reserva.getId(), "otro@example.com", false));
+    }
+
+    @Test
+    void testNoPermiteCrearServicioConNombreDuplicado() {
+        ServicioDTO existente = servicioService.listarTodos().get(0);
+
+        ServicioDTO duplicado = new ServicioDTO();
+        duplicado.setNombre(existente.getNombre().toUpperCase());
+        duplicado.setDescripcion("Intento de duplicado");
+        duplicado.setPrecio(100.0);
+        duplicado.setCapacidad(2);
+        duplicado.setCategoriaId(existente.getCategoriaId());
+
+        assertThrows(IllegalArgumentException.class, () -> servicioService.crear(duplicado));
+    }
+
+    @Test
+    void testNoPermiteFechaSalidaAnteriorAEntrada() {
+        Servicio suite = servicioRepository.findAll().stream().findFirst().orElseThrow();
+
+        ReservaDTO solicitud = new ReservaDTO(
+                suite.getId(),
+                LocalDate.now().plusDays(5),
+                LocalDate.now().plusDays(3),
+                "Fechas invertidas");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> reservaService.crearReserva("cliente@andessuites.com", solicitud));
+    }
+
+    @Test
     void testOcupacionDevuelveRangosReservados() {
         Servicio suiteAndina = servicioRepository.findAll().stream()
                 .filter(s -> s.getNombre().contains("Andina"))

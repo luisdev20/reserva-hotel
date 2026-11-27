@@ -1,17 +1,24 @@
 package sistemaReserva.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 
 // Entidad que representa un servicio o suite del hotel (relacionada con Categoria)
 @Entity
-@Table(name = "servicios")
+@Table(name = "servicios",
+        uniqueConstraints = @UniqueConstraint(name = "uk_servicio_nombre", columnNames = "nombre"),
+        indexes = {
+                @Index(name = "idx_servicio_categoria", columnList = "categoria_id"),
+                @Index(name = "idx_servicio_disponible", columnList = "disponible")
+        })
+@Check(constraints = "precio > 0 AND capacidad > 0")
 public class Servicio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 80)
     private String nombre;
 
     @Column(length = 1000)
@@ -20,15 +27,18 @@ public class Servicio {
     @Column(nullable = false)
     private Double precio;
 
+    @Column(nullable = false)
     private Integer capacidad;
 
+    @Column(length = 500)
     private String imagenUrl;
 
+    @Column(nullable = false)
     private Boolean disponible = true;
 
     // Relación ManyToOne con la entidad Categoria
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "categoria_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "categoria_id", nullable = false, foreignKey = @ForeignKey(name = "fk_servicio_categoria"))
     private Categoria categoria;
 
     public Servicio() {

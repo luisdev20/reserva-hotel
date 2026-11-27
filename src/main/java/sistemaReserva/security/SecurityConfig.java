@@ -1,9 +1,7 @@
 package sistemaReserva.security;
 
 import jakarta.servlet.http.HttpServletResponse;
-import org.h2.server.web.JakartaWebServlet;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -34,14 +32,6 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Registro del servlet de la consola web de H2
-    @Bean
-    public ServletRegistrationBean<JakartaWebServlet> h2ServletRegistration() {
-        ServletRegistrationBean<JakartaWebServlet> registration = new ServletRegistrationBean<>(new JakartaWebServlet());
-        registration.addUrlMappings("/h2-console/*");
-        return registration;
-    }
-
     // Configuración de CORS para permitir peticiones desde Angular (localhost:4200)
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
@@ -64,8 +54,6 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 // Habilitar CORS
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                // Permitir visualización de la consola H2 en frames
-                .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 // Sesiones sin estado (Stateless) porque usamos JWT
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Respuestas JSON uniformes para sesión ausente o permisos insuficientes
@@ -78,9 +66,8 @@ public class SecurityConfig {
                                         "No tienes permisos para realizar esta acción.")))
                 // Reglas de autorización
                 .authorizeHttpRequests(auth -> auth
-                        // Rutas públicas de autenticación y consola H2
+                        // Rutas públicas de autenticación
                         .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
-                        .requestMatchers("/h2-console/**").permitAll()
                         // Catálogo público de servicios y categorías (GET)
                         .requestMatchers(HttpMethod.GET, "/api/servicios/**", "/api/categorias/**").permitAll()
                         // Rutas exclusivas para ADMIN (crear, modificar o borrar servicios, listar usuarios y todas las reservas)

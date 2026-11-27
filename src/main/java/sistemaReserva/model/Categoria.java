@@ -4,16 +4,19 @@ import jakarta.persistence.*;
 
 // Entidad que representa la categoría de un servicio o habitación (ej: Suites, Gastronomía, Spa)
 @Entity
-@Table(name = "categorias")
+@Table(name = "categorias", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_categoria_nombre", columnNames = "nombre")
+})
 public class Categoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, length = 80)
     private String nombre;
 
+    @Column(length = 500)
     private String descripcion;
 
     public Categoria() {

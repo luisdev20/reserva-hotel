@@ -1,9 +1,9 @@
 # HOTEL ANDES SUITES — GUÍA TÉCNICA DEL PROYECTO
 
-Proyecto Integrador: **Plataforma Web de Gestión de Reservas y Servicios**  
-Arquitectura: **Full Stack (Spring Boot REST API + Frontend Angular SPA)**  
-Base de Datos: **Relacional H2 en memoria (con consola en `/h2-console`)**  
-Seguridad: **Spring Security + JWT (JSON Web Tokens)**
+- **Proyecto Integrador:** Plataforma Web de Gestión de Reservas y Servicios
+- **Arquitectura:** Full Stack (Spring Boot REST API + Frontend Angular SPA)
+- **Base de Datos:** PostgreSQL 16 (Docker Compose + pgAdmin)
+- **Seguridad:** Spring Security + JWT (JSON Web Tokens)
 
 ---
 
@@ -189,6 +189,16 @@ Ubicado en la carpeta `/frontend`:
 
 ## 6. CÓMO EJECUTAR EL PROYECTO
 
+### Base de datos (PostgreSQL + pgAdmin)
+1. Abrir Docker Desktop.
+2. En la raíz del proyecto ejecutar:
+   ```bash
+   docker compose up -d
+   ```
+3. PostgreSQL: `localhost:5432` — BD `andes_suites`, usuario `andes`, contraseña `andes123`.
+4. pgAdmin: `http://localhost:5050` — usuario `admin@andessuites.com`, contraseña `admin123`.
+   - Al registrar el servidor usar host `postgres`, puerto `5432`.
+
 ### Backend (Spring Boot)
 1. Abrir terminal en la raíz del proyecto.
 2. Ejecutar:
@@ -196,10 +206,6 @@ Ubicado en la carpeta `/frontend`:
    ./mvnw spring-boot:run
    ```
 3. El servidor iniciará en: `http://localhost:8080`
-4. Consola H2 para inspeccionar tablas: `http://localhost:8080/h2-console`
-   - JDBC URL: `jdbc:h2:mem:hoteldb`
-   - User: `sa`
-   - Password: (en blanco)
 
 ### Frontend (Angular)
 1. Abrir terminal en la carpeta `frontend`:

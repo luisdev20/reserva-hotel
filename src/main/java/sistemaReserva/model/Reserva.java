@@ -1,12 +1,17 @@
 package sistemaReserva.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 // Entidad que representa la reserva de un servicio o suite por parte de un usuario
 @Entity
-@Table(name = "reservas")
+@Table(name = "reservas", indexes = {
+        @Index(name = "idx_reserva_servicio_fechas", columnList = "servicio_id, fecha_entrada, fecha_salida"),
+        @Index(name = "idx_reserva_usuario", columnList = "usuario_id")
+})
+@Check(constraints = "fecha_salida > fecha_entrada AND total >= 0 AND estado IN ('CONFIRMADA', 'CANCELADA')")
 public class Reserva {
 
     @Id
@@ -22,22 +27,24 @@ public class Reserva {
     @Column(nullable = false)
     private Double total;
 
-    // Estado: "PENDIENTE", "CONFIRMADA", "CANCELADA"
-    @Column(nullable = false)
+    // Estado: "CONFIRMADA" o "CANCELADA"
+    @Column(nullable = false, length = 20)
     private String estado = "CONFIRMADA";
 
+    @Column(length = 500)
     private String notas;
 
+    @Column(nullable = false, updatable = false)
     private LocalDateTime fechaCreacion = LocalDateTime.now();
 
-    // Relación ManyToOne con Usuario
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "usuario_id", nullable = false)
+    // Relación ManyToOne con Usuario. Lazy: el DTO se arma dentro de la transacción.
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reserva_usuario"))
     private Usuario usuario;
 
     // Relación ManyToOne con Servicio
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "servicio_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "servicio_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reserva_servicio"))
     private Servicio servicio;
 
     public Reserva() {

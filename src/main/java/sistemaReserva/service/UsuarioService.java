@@ -3,6 +3,7 @@ package sistemaReserva.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import sistemaReserva.dto.AuthResponseDTO;
 import sistemaReserva.dto.LoginRequestDTO;
 import sistemaReserva.dto.RegisterRequestDTO;
@@ -29,8 +30,18 @@ public class UsuarioService {
     private JwtUtil jwtUtil;
 
     // Registro de un nuevo usuario
+    @Transactional
     public AuthResponseDTO registrar(RegisterRequestDTO dto) {
+        if (dto == null || dto.getEmail() == null || dto.getPassword() == null || dto.getNombre() == null) {
+            throw new IllegalArgumentException("Nombre, email y contraseña son obligatorios");
+        }
+
         String email = dto.getEmail().trim().toLowerCase();
+        String password = dto.getPassword();
+
+        if (password.length() < 6 || password.length() > 72) {
+            throw new IllegalArgumentException("La contraseña debe tener entre 6 y 72 caracteres");
+        }
 
         if (usuarioRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("El correo ya se encuentra registrado");
@@ -42,10 +53,10 @@ public class UsuarioService {
 
         Usuario nuevoUsuario = new Usuario(
                 dto.getNombre().trim(),
-                dto.getApellido(),
+                normalizarTexto(dto.getApellido()),
                 email,
-                passwordEncoder.encode(dto.getPassword()),
-                dto.getTelefono(),
+                passwordEncoder.encode(password),
+                normalizarTexto(dto.getTelefono()),
                 rol
         );
 
@@ -64,6 +75,7 @@ public class UsuarioService {
     }
 
     // Inicio de sesión y verificación de credenciales
+    @Transactional(readOnly = true)
     public AuthResponseDTO login(LoginRequestDTO dto) {
         String email = dto.getEmail().trim().toLowerCase();
         Optional<Usuario> optUsuario = usuarioRepository.findByEmail(email);
@@ -87,6 +99,7 @@ public class UsuarioService {
     }
 
     // Obtener perfil por email del usuario autenticado
+    @Transactional(readOnly = true)
     public UsuarioResponseDTO obtenerPerfilPorEmail(String email) {
         Usuario u = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con email: " + email));
@@ -95,9 +108,18 @@ public class UsuarioService {
     }
 
     // Listar todos los usuarios para el panel de administración
+    @Transactional(readOnly = true)
     public List<UsuarioResponseDTO> listarTodos() {
         return usuarioRepository.findAll().stream()
                 .map(u -> new UsuarioResponseDTO(u.getId(), u.getNombre(), u.getApellido(), u.getEmail(), u.getTelefono(), u.getRol()))
                 .collect(Collectors.toList());
+    }
+
+    private String normalizarTexto(String texto) {
+        if (texto == null) {
+            return null;
+        }
+        String limpio = texto.trim();
+        return limpio.isEmpty() ? null : limpio;
     }
 }

@@ -1,28 +1,36 @@
 package sistemaReserva.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 
 @Entity
-@Table(name = "usuarios")
+@Table(name = "usuarios", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_usuario_email", columnNames = "email")
+})
+@Check(constraints = "rol IN ('ADMIN', 'CLIENTE')")
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 60)
     private String nombre;
 
+    @Column(length = 60)
     private String apellido;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false, length = 120)
     private String email;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String password;
 
+    @Column(length = 15)
     private String telefono;
 
     // Rol del usuario: "ADMIN" o "CLIENTE"
+    @Column(nullable = false, length = 20)
     private String rol;
 
     public Usuario() {

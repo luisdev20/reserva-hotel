@@ -20,8 +20,8 @@ export class LoginComponent {
 
   // Formulario reactivo: los validadores viven en el componente, no en el HTML.
   readonly form = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]]
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
+    password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(72)]]
   });
 
   readonly cargando = signal(false);

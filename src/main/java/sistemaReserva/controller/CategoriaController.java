@@ -3,7 +3,7 @@ package sistemaReserva.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import sistemaReserva.model.Categoria;
+import sistemaReserva.dto.CategoriaDTO;
 import sistemaReserva.repository.CategoriaRepository;
 
 import java.util.List;
@@ -18,7 +18,10 @@ public class CategoriaController {
     private CategoriaRepository categoriaRepository;
 
     @GetMapping
-    public ResponseEntity<List<Categoria>> listarTodas() {
-        return ResponseEntity.ok(categoriaRepository.findAll());
+    public ResponseEntity<List<CategoriaDTO>> listarTodas() {
+        List<CategoriaDTO> categorias = categoriaRepository.findAll().stream()
+                .map(c -> new CategoriaDTO(c.getId(), c.getNombre(), c.getDescripcion()))
+                .toList();
+        return ResponseEntity.ok(categorias);
     }
 }

@@ -4,6 +4,8 @@ Aplicación web para la gestión de reservas hoteleras, desarrollada con **Sprin
 
 El sistema permite consultar suites y servicios, filtrar por precio, registrar usuarios, reservar con validación de fechas y disponibilidad, cancelar reservas y administrar el catálogo desde un panel con roles.
 
+> **Documentación de estudio:** [`GUIA_EXPOSICION.md`](GUIA_EXPOSICION.md) explica el código por capas, PostgreSQL, JPA, REST y Angular, con un guion de demo y 48 preguntas probables.
+
 ---
 
 ## Requisitos previos
@@ -15,6 +17,9 @@ El sistema permite consultar suites y servicios, filtrar por precio, registrar u
 | Node.js | 18+ |
 | npm | 9+ |
 | Angular CLI | 21+ |
+| Docker Desktop | Recomendado (PostgreSQL + pgAdmin) |
+
+> También puedes usar un PostgreSQL nativo. En ese caso crea la base `andes_suites` y ajusta `DB_URL`, `DB_USER` y `DB_PASSWORD` (ver sección Configuración).
 
 ---
 
@@ -56,7 +61,33 @@ git clone https://github.com/luisdev20/reserva-hotel.git
 cd reserva-hotel
 ```
 
-### 2. Ejecutar el backend (Spring Boot)
+### 2. Levantar PostgreSQL y pgAdmin
+
+Con Docker Desktop abierto, desde la raíz del proyecto:
+
+```bash
+docker compose up -d
+```
+
+Esto inicia dos contenedores:
+
+| Servicio | URL / puerto | Credenciales |
+|---|---|---|
+| PostgreSQL | `localhost:5432` | BD `andes_suites`, usuario `andes`, contraseña `andes123` |
+| pgAdmin | `http://localhost:5050` | `admin@andessuites.com` / `admin123` |
+
+Para ver las tablas en pgAdmin: **Add New Server** → pestaña *Connection* → host `postgres` (nombre del servicio dentro de la red Docker), puerto `5432`, base `andes_suites`, usuario `andes`, contraseña `andes123`.
+
+También puedes consultar por terminal:
+
+```bash
+docker exec -it andes-suites-postgres psql -U andes -d andes_suites
+# dentro de psql: \dt   \d reservas   SELECT * FROM servicios;
+```
+
+> Los datos se conservan en el volumen `andes_suites_data`. Para reiniciar la base desde cero: `docker compose down -v && docker compose up -d`.
+
+### 3. Ejecutar el backend (Spring Boot)
 
 ```bash
 ./mvnw spring-boot:run
@@ -64,9 +95,9 @@ cd reserva-hotel
 
 El servidor arranca en `http://localhost:8080`.
 
-> La base de datos H2 es **en memoria**: se crea automáticamente al iniciar y se puebla con datos de prueba. No requiere instalación adicional. Cada reinicio restaura los datos iniciales.
+> Hibernate crea/actualiza las tablas automáticamente (`ddl-auto=update`) y `DataInitializer` carga las categorías, suites, usuarios y una reserva de ejemplo. Si la base ya tiene datos, no los duplica.
 
-### 3. Ejecutar el frontend (Angular)
+### 4. Ejecutar el frontend (Angular)
 
 En una segunda terminal:
 
@@ -78,13 +109,13 @@ npm start
 
 La aplicación queda disponible en `http://localhost:4200`.
 
-### 4. Ejecutar las pruebas
+### 5. Ejecutar las pruebas
 
 ```bash
-# Backend (10 pruebas de integración)
+# Backend (16 pruebas de integración; usan H2 en memoria y no requieren PostgreSQL)
 ./mvnw test
 
-# Frontend (2 pruebas de la aplicación Angular)
+# Frontend (pruebas de la aplicación Angular)
 cd frontend
 npx ng test --watch=false
 ```
@@ -98,8 +129,21 @@ El backend se configura en `src/main/resources/application.properties`.
 | Propiedad | Descripción |
 |---|---|
 | `server.port` | Puerto del backend (default: `8080`) |
+| `spring.datasource.url` | URL JDBC de PostgreSQL; se puede sobreescribir con `DB_URL` |
+| `spring.datasource.username` | Usuario de la BD; variable `DB_USER` |
+| `spring.datasource.password` | Contraseña de la BD; variable `DB_PASSWORD` |
+| `spring.jpa.hibernate.ddl-auto` | `update` crea/actualiza tablas automáticamente |
 | `app.jwt.secret` | Clave secreta para firmar tokens JWT |
 | `app.jwt.expiration-ms` | Duración del token en milisegundos |
+
+Ejemplo con variables de entorno:
+
+```bash
+DB_URL=jdbc:postgresql://localhost:5432/andes_suites \
+DB_USER=andes \
+DB_PASSWORD=andes123 \
+./mvnw spring-boot:run
+```
 
 El frontend centraliza la URL del backend en `frontend/src/environments/environment.ts`:
 
@@ -112,9 +156,9 @@ export const environment = {
 
 > **No compartas** el valor real de `app.jwt.secret` en repositorios públicos. En producción, usa variables de entorno.
 
-### Migrar a MySQL (opcional)
+### ¿Por qué las pruebas usan H2?
 
-Comenta las líneas de H2 en `application.properties` y descomenta las de MySQL al final del archivo, ajustando usuario y contraseña según tu entorno local.
+`src/test/resources/application.properties` configura H2 en memoria solo para `mvnw test`. Así las 16 pruebas corren en cualquier equipo sin exigir un PostgreSQL activo. La aplicación real siempre usa PostgreSQL mediante `src/main/resources/application.properties`.
 
 ---
 
@@ -174,9 +218,14 @@ Las rutas usan **lazy loading**, títulos por página y guards (`authGuard`, `ad
 - No se permite reservar una suite que se cruce con otra reserva activa (control de sobreventa).
 - Una reserva cancelada libera el rango de fechas.
 - No se puede cancelar dos veces la misma reserva.
+- Solo se puede cancelar antes del día de check-in.
 - El total se calcula en el backend: `noches × precio de la suite`.
 - Un servicio con reservas asociadas no se puede eliminar; se debe marcar como no disponible.
+- No se permiten dos servicios con el mismo nombre.
 - El registro público siempre crea usuarios con rol `CLIENTE`.
+- La validación de solapamiento usa un bloqueo pesimista (`SELECT ... FOR UPDATE`) para evitar sobreventa con peticiones simultáneas.
+
+Además de Bean Validation, PostgreSQL aplica restricciones propias: `UNIQUE` en email y categoría, `NOT NULL`, claves foráneas y `CHECK` para fechas, precios, capacidad y estados.
 
 Los errores se devuelven como JSON uniforme:
 
@@ -204,7 +253,9 @@ Las respuestas de seguridad también son JSON: `401` para sesión ausente o expi
 - Spring Security + JWT
 - Spring Data JPA / Hibernate
 - Bean Validation
-- Base de datos H2 (en memoria)
+- PostgreSQL 16
+- Hibernate / Spring Data JPA
+- Docker Compose (PostgreSQL + pgAdmin)
 
 **Frontend**
 - Angular 21 con componentes standalone
@@ -216,10 +267,22 @@ Las respuestas de seguridad también son JSON: `401` para sesión ausente o expi
 
 ---
 
-## Consola H2 (solo desarrollo)
+## Ver la base de datos (pgAdmin / psql)
 
-Disponible en `http://localhost:8080/h2-console` mientras el backend esté corriendo.
+**pgAdmin:** `http://localhost:5050` → usuario `admin@andessuites.com`, contraseña `admin123`. Al registrar el servidor usa host `postgres` (si pgAdmin corre en Docker) o `localhost` (si usas pgAdmin Desktop).
 
-- **JDBC URL:** `jdbc:h2:mem:hoteldb`
-- **Usuario:** `sa`
-- **Contraseña:** *(vacía)*
+**psql:**
+
+```bash
+docker exec -it andes-suites-postgres psql -U andes -d andes_suites
+```
+
+Consultas útiles para la exposición:
+
+```sql
+\dt                                              -- tablas
+\d reservas                                      -- columnas, índices y constraints
+SELECT id, nombre, precio FROM servicios;
+SELECT id, fecha_entrada, fecha_salida, total, estado FROM reservas;
+SELECT u.email, COUNT(r.id) FROM usuarios u LEFT JOIN reservas r ON r.usuario_id = u.id GROUP BY u.email;
+```

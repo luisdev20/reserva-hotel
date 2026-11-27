@@ -18,12 +18,15 @@
             type="email"
             formControlName="email"
             autocomplete="email"
+            maxlength="120"
             placeholder="correo@ejemplo.com">
         </div>
         @if (email.invalid && (email.touched || enviado)) {
           <p class="field-error">
             @if (email.hasError('required')) {
               El correo es obligatorio.
+            } @else if (email.hasError('maxlength')) {
+              El correo no puede superar los 120 caracteres.
             } @else {
               Ingresa un correo válido.
             }
@@ -40,6 +43,7 @@
             [type]="mostrarPassword() ? 'text' : 'password'"
             formControlName="password"
             autocomplete="current-password"
+            maxlength="72"
             placeholder="Tu contraseña">
           <button
             type="button"
@@ -53,6 +57,8 @@
           <p class="field-error">
             @if (password.hasError('required')) {
               La contraseña es obligatoria.
+            } @else if (password.hasError('maxlength')) {
+              La contraseña no puede superar los 72 caracteres.
             } @else {
               La contraseña debe tener al menos 6 caracteres.
             }

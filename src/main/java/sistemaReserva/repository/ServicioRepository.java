@@ -1,6 +1,8 @@
 package sistemaReserva.repository;
 
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -8,6 +10,7 @@ import sistemaReserva.model.Servicio;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 // Repositorio JPA para operaciones CRUD y consultas JPQL sobre servicios
 @Repository
@@ -18,6 +21,17 @@ public interface ServicioRepository extends JpaRepository<Servicio, Long> {
 
     // Consulta derivada: buscar servicios por categoría
     List<Servicio> findByCategoriaId(Long categoriaId);
+
+    // Evita duplicar el nombre de una suite o servicio
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Long id);
+
+    // Bloqueo pesimista: serializa las reservas de una misma suite.
+    // Así dos peticiones simultáneas no pueden pasar la validación de solapamiento a la vez.
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT s FROM Servicio s WHERE s.id = :id")
+    Optional<Servicio> findByIdParaReservar(@Param("id") Long id);
 
     // Consulta básica con JPQL: filtrar servicios disponibles con precio menor o igual al indicado
     @Query("SELECT s FROM Servicio s WHERE s.disponible = true AND s.precio <= :precioMax ORDER BY s.precio ASC")
