@@ -3,8 +3,7 @@
 Aplicación web de gestión de reservas hoteleras con **Spring Boot** (API REST), **PostgreSQL** y **Angular** (SPA). Permite consultar suites, validar disponibilidad por fechas, registrar usuarios, reservar sin sobreventa, cancelar y administrar el catálogo con roles.
 
 > **Manual de exposición (PDF):** [`manual/Manual_Exposicion_AndesSuites.pdf`](manual/Manual_Exposicion_AndesSuites.pdf) — 33 páginas con diagramas, capturas, tablas, fragmentos reales del código (archivo + línea), guion de 10 minutos y banco de preguntas.
->
-> **Guía de estudio:** [`GUIA_EXPOSICION.md`](GUIA_EXPOSICION.md) — explicación por capas y 48 preguntas probables.
+
 
 ---
 
@@ -340,12 +339,12 @@ Errores uniformes:
 
 ## 12. Exposición en 10 minutos
 
-| Parte | Quién | Tiempo | Peso | Tema |
-|---|---|---|---|---|
-| 1 | Cruz | 3 min | 3/10 | PostgreSQL, modelo, entidades JPA y repositorios. |
-| 2 | Sebastián | 3 min (2 lógica + 1 código) | 3/10 | Lógica de negocio + REST/CRUD/DTO; Angular como apoyo. |
-| 3 | Luis | 4 min | 4/10 | ReservaService, solapamiento, lock, transacción y cierre. |
+| Turno | Quién | Tiempo | Tema |
+|---|---|---|---|
+| 1 | Sebastián | 3 min (2 lógica + 1 código) | Lógica de negocio + REST/CRUD/DTO; Angular como apoyo. |
+| 2 | Cruz | 3 min | PostgreSQL, modelo, entidades JPA y repositorios. |
+| 3 | Luis | 4 min | ReservaService, solapamiento, lock, transacción y cierre. |
 
-**Total:** 2 min de lógica de negocio (Sebastián, al inicio) + 8 min de código (Cruz 3 + Sebastián 1 + Luis 4) = 10 min.
+**Total:** 2 min de lógica de negocio + 8 min de código = 10 min. La exposición es continua: **Sebastián → Cruz → Luis**, una sola intervención por persona.
 
 El manual PDF incluye el guion minuto a minuto, las frases de transición, el plan B y 48 preguntas probables.

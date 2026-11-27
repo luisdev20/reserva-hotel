@@ -2,8 +2,8 @@
      PORTADILLA PARTE 3
      ============================================================ -->
 <section class="page part-cover">
-  <div class="big-num">03</div>
-  <div class="kicker">Parte 3 · 4 minutos · peso 4/10</div>
+  <div class="big-num">C</div>
+  <div class="kicker">Bloque C · Lógica de reservas · turno 3 en la expo</div>
   <h2>La regla que<br>sostiene el sistema.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:138mm;">Dos personas, la misma suite, las mismas fechas. La parte más delicada no es guardar: es garantizar que la segunda reciba un <b style="color:#e2b86b;">409</b> y no una sobreventa.</p>
 
@@ -21,13 +21,13 @@
     <li><b>Cancelación y cierre:</b> reglas, demo y mejoras.</li>
   </ul>
 
-  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 4 min de código + cierre. El detalle completo queda para preguntas.</p>
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: turno 3, 4 min de código + cierre. El detalle completo queda para preguntas.</p>
 
   <div class="part-quote">“La regla no vive en la pantalla: vive en la transacción.”</div>
 
   <div class="cover-foot">
     <span>Andes Suites · Manual de exposición</span>
-    <span>Parte 3 · Luis</span>
+    <span>Bloque lógica · Luis</span>
   </div>
 </section>
 
@@ -37,7 +37,7 @@
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Flujo de reserva</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Flujo de reserva</div>
   </div>
 
   <div class="kicker">El corazón</div>
@@ -94,7 +94,7 @@
     <div class="callout teal"><b>3.</b> Cuenta solapamientos y guarda; si algo falla, rollback.</div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -103,7 +103,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Solapamiento</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Solapamiento</div>
   </div>
 
   <div class="kicker">La consulta clave</div>
@@ -165,7 +165,7 @@
     <b>Pregunta trampa:</b> “¿Por qué no usas <code>BETWEEN</code>?” — Porque <code>BETWEEN</code> incluye los extremos y bloquearía el día de check-out. La regla del hotel es que ese día la suite vuelve a estar libre.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -174,7 +174,7 @@
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Total y cancelación</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Total y cancelación</div>
   </div>
 
   <div class="kicker">Después de validar</div>
@@ -196,7 +196,7 @@
     </tbody>
   </table>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -205,10 +205,10 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Concurrencia</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Concurrencia</div>
   </div>
 
-  <div class="kicker">La parte más difícil</div>
+  <div class="kicker">El punto crítico</div>
   <h2>Dos clics a la vez, una sola reserva<span class="thin">.</span></h2>
   <p class="lead">Sin bloqueo, dos transacciones pueden leer “0 reservas” y ambas insertar. El bloqueo pesimista serializa el acceso a la misma suite: la segunda espera y vuelve a contar.</p>
 
@@ -272,7 +272,7 @@ FOR UPDATE;</div>
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -281,7 +281,7 @@ FOR UPDATE;</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Angular: wizard</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Angular: wizard</div>
   </div>
 
   <div class="kicker">Cierre del flujo</div>
@@ -314,5 +314,5 @@ FOR UPDATE;</div>
     <b>Pregunta probable:</b> “¿Qué pasa si el pago falla?” — En esta demo el pago es simulado y no afecta la reserva. En un sistema real, la reserva debería crearse en estado <code>PENDIENTE</code> y confirmarse con la pasarela; hoy se crea <code>CONFIRMADA</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>

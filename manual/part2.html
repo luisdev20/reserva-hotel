@@ -2,8 +2,8 @@
      PORTADILLA PARTE 2
      ============================================================ -->
 <section class="page part-cover">
-  <div class="big-num">02</div>
-  <div class="kicker">Parte 2 · 2 min lógica + 1 min código · peso 3/10</div>
+  <div class="big-num">B</div>
+  <div class="kicker">Bloque B · API y lógica · turno 1 en la expo</div>
   <h2>La API y la puerta<br>de entrada.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:135mm;">Cómo Spring Boot recibe una petición HTTP, valida los datos, aplica seguridad y devuelve JSON; y cómo Angular consume esa API sin repetir lógica.</p>
 
@@ -21,13 +21,13 @@
     <li><b>Demo:</b> login, catálogo y un endpoint de punta a punta.</li>
   </ul>
 
-  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 2 min de lógica + 1 min de código. Las páginas de Angular y JWT quedan como respaldo.</p>
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: turno 1, 2 min de lógica + 1 min de código. Las páginas de Angular y JWT quedan como respaldo.</p>
 
   <div class="part-quote">“La API no expone entidades: expone contratos.”</div>
 
   <div class="cover-foot">
     <span>Andes Suites · Manual de exposición</span>
-    <span>Parte 2 · Sebastián</span>
+    <span>Bloque API · Sebastián</span>
   </div>
 </section>
 
@@ -37,7 +37,7 @@
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Spring Boot y CRUD</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Spring Boot y CRUD</div>
   </div>
 
   <div class="kicker">Spring Boot</div>
@@ -59,7 +59,7 @@
     </tbody>
   </table>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -68,7 +68,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · DTOs y validación</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · DTOs y validación</div>
   </div>
 
   <div class="kicker">Contrato y validación</div>
@@ -93,7 +93,7 @@
     <b>Pregunta probable:</b> “¿Qué pasa si el frontend se salta la validación?” — Nada grave: el backend vuelve a validar con Bean Validation, el servicio aplica las reglas de negocio y PostgreSQL rechaza lo que viole un <code>CHECK</code> o un <code>UNIQUE</code>. El frontend solo mejora la experiencia.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -102,7 +102,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Errores uniformes</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Errores uniformes</div>
   </div>
 
   <div class="kicker">Excepciones</div>
@@ -143,7 +143,7 @@ HTTP 409
     <b>Pregunta probable:</b> “¿Por qué no devuelves el stack trace?” — Porque filtraría detalles internos. El usuario recibe un mensaje útil; el detalle técnico queda en los logs del servidor.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -152,7 +152,7 @@ HTTP 409
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · API REST</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · API REST</div>
   </div>
 
   <div class="kicker">REST</div>
@@ -204,7 +204,7 @@ HTTP 409
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -213,7 +213,7 @@ HTTP 409
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · REST en acción</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · REST en acción</div>
   </div>
 
   <div class="kicker">Prueba en vivo</div>
@@ -270,7 +270,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>Pregunta probable:</b> “¿Por qué el login devuelve 200 y el registro 201?” — Porque el login no crea un recurso: autentica y devuelve un token. El registro sí crea un usuario, por eso <code>201 Created</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -279,7 +279,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · JWT y roles</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · JWT y roles</div>
   </div>
 
   <div class="kicker">Seguridad</div>
@@ -344,7 +344,7 @@ curl -X POST http://localhost:8080/api/reservas \
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -353,7 +353,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Filtro JWT</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Filtro JWT</div>
   </div>
 
   <div class="kicker">Cómo se valida</div>
@@ -386,7 +386,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>Pregunta probable:</b> “¿Por qué no usas <code>UserDetailsService</code>?” — Porque el token ya trae el email y el rol firmados. El filtro no necesita consultar la base en cada petición; valida la firma y construye la autenticación. Si el rol cambiara en la base, el token seguiría con el rol anterior hasta expirar.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -395,7 +395,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: rutas</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: rutas</div>
   </div>
 
   <div class="kicker">Frontend</div>
@@ -429,7 +429,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>adminGuard.ts · 10–21:</b> si no hay sesión, redirige a <code>/login</code> con <code>returnUrl</code>; si el rol no es ADMIN, redirige al catálogo.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -438,7 +438,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: datos</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: datos</div>
   </div>
 
   <div class="kicker">HttpClient</div>
@@ -454,7 +454,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>En cada petición:</b> el componente llama al servicio Angular → el servicio arma la URL → <code>authInterceptor</code> agrega <code>Bearer</code> → <code>errorInterceptor</code> traduce el error → el componente actualiza un signal. <b>Signals:</b> <code>usuario</code>, <code>isLoggedIn</code> e <code>isAdmin</code> son <code>signal</code>/<code>computed</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -463,7 +463,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: formularios</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: formularios</div>
   </div>
 
   <div class="kicker">Reactive Forms</div>
@@ -485,5 +485,5 @@ curl -X POST http://localhost:8080/api/reservas \
 
   @@CODE|frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts|156|162|157,161@@
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>

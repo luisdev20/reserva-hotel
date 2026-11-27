@@ -35,19 +35,19 @@
 
   <div class="authors">
     <div class="author">
-      <span>Parte 1</span>
-      <b>Cruz</b>
-      <small>PostgreSQL, JPA y modelo · 3 min · peso 3/10</small>
-    </div>
-    <div class="author">
-      <span>Parte 2</span>
+      <span>Turno 1</span>
       <b>Sebastián</b>
-      <small>Lógica 2 min + REST/Angular 1 min · peso 3/10</small>
+      <small>Lógica de negocio + API</small>
     </div>
     <div class="author">
-      <span>Parte 3 · cierre</span>
+      <span>Turno 2</span>
+      <b>Cruz</b>
+      <small>Datos y modelo · PostgreSQL + JPA</small>
+    </div>
+    <div class="author">
+      <span>Turno 3 · cierre</span>
       <b>Luis</b>
-      <small>Lógica de reservas y concurrencia · 4 min · peso 4/10</small>
+      <small>Lógica de reservas y concurrencia</small>
     </div>
   </div>
 
@@ -79,57 +79,50 @@
 
   <div class="kicker">Antes de empezar</div>
   <h2>Tres voces, una sola historia<span class="thin">.</span></h2>
-  <p class="lead">La exposición dura <b>10 minutos</b>: <b>2 min de lógica de negocio</b> (Sebastián, al inicio) y <b>8 min de código</b>. Pesos: Cruz 3, Sebastián 3 (2 lógica + 1 código) y Luis 4. El manual conserva todo el detalle para preguntas; el guion no se lee página por página.</p>
+  <p class="lead">La exposición dura <b>10 minutos</b> y es continua: <b>Sebastián</b> abre con 2 min de lógica de negocio + 1 min de código; <b>Cruz</b> sigue con 3 min de código; <b>Luis</b> cierra con 4 min. Cada uno habla una sola vez. El manual está ordenado por bloques técnicos para estudiar; el guion manda en la expo.</p>
 
   <table class="t mt3">
     <thead>
-      <tr><th style="width:6%">Parte</th><th style="width:11%">Quién</th><th style="width:9%">Expo</th><th style="width:8%">Peso</th><th style="width:28%">Tema central</th><th>Archivos que debe señalar</th><th style="width:9%">Nivel</th></tr>
+      <tr><th style="width:8%">Turno</th><th style="width:12%">Quién</th><th style="width:11%">Expo</th><th style="width:32%">Tema central</th><th>Archivos que debe señalar</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td><b>1</b></td><td><b>Cruz</b></td><td>3 min<br><span class="note">código</span></td><td><span class="pill teal">3/10</span></td>
-        <td>PostgreSQL, modelo relacional, entidades JPA y repositorios.</td>
-        <td><code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
-        <td><span class="pill teal">Medio</span></td>
-      </tr>
-      <tr>
-        <td><b>2</b></td><td><b>Sebastián</b></td><td>3 min<br><span class="note">2 lógica + 1 código</span></td><td><span class="pill gold">3/10</span></td>
+        <td><b>1</b></td><td><b>Sebastián</b></td><td>3 min<br><span class="note">2 lógica + 1 código</span></td>
         <td>Lógica de negocio (2 min) + REST/CRUD/DTO (1 min).</td>
         <td><code>controller/*.java</code>, <code>dto/*.java</code>, <code>security/*.java</code>, <code>frontend/src/app/**</code></td>
-        <td><span class="pill green">Fácil</span></td>
       </tr>
       <tr>
-        <td><b>3</b></td><td><b>Luis</b></td><td>4 min<br><span class="note">código + cierre</span></td><td><span class="pill red">4/10</span></td>
+        <td><b>2</b></td><td><b>Cruz</b></td><td>3 min<br><span class="note">código</span></td>
+        <td>PostgreSQL, modelo relacional, entidades JPA y repositorios.</td>
+        <td><code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
+      </tr>
+      <tr>
+        <td><b>3</b></td><td><b>Luis</b></td><td>4 min<br><span class="note">código + cierre</span></td>
         <td>ReservaService, solapamiento, lock, transacción, cancelación y cierre.</td>
         <td><code>ReservaService.java</code>, <code>ReservaRepository.java</code>, <code>ServicioRepository.java</code>, <code>Reserva.java</code></td>
-        <td><span class="pill red">Difícil</span></td>
       </tr>
     </tbody>
   </table>
 
-  <p class="note mt2"><b>8 min de código:</b> Cruz 3 + Sebastián 1 + Luis 4. <b>2 min de lógica:</b> Sebastián. El manual tiene más páginas que minutos: Angular, JWT y el detalle quedan como apoyo para preguntas.</p>
+  <p class="note mt2"><b>2 min de lógica + 8 min de código = 10 min.</b> El cierre de Luis está dentro de sus 4 min. Las páginas de Angular, JWT y detalle quedan como apoyo para preguntas.</p>
 
-  <div class="grid2 mt3">
+  <div class="grid3 mt3">
     <div class="card tint">
-      <div class="eyebrow">Sebastián · apertura · 2 min lógica</div>
-      <p class="mt2"><b>“Antes del código, entendamos qué reglas debe cumplir una reserva: fechas, disponibilidad, total y cancelación.”</b></p>
+      <div class="eyebrow">Sebastián · turno 1 · 3 min</div>
+      <p class="mt2"><b>“Abro con las reglas de negocio y sigo con un endpoint: REST, CRUD y DTOs.”</b></p>
     </div>
     <div class="card tint">
-      <div class="eyebrow">Cruz · código · 3 min</div>
-      <p class="mt2"><b>“Con las reglas claras, veamos dónde viven los datos: PostgreSQL, modelo, entidades JPA y repositorios.”</b></p>
+      <div class="eyebrow">Cruz · turno 2 · 3 min</div>
+      <p class="mt2"><b>“Con las reglas claras, veamos dónde viven los datos: PostgreSQL, JPA y repositorios.”</b></p>
     </div>
     <div class="card tint">
-      <div class="eyebrow">Sebastián · código · 1 min</div>
-      <p class="mt2"><b>“La API expone esos datos con DTOs, validación y JWT; Angular los consume con servicios e interceptores.”</b></p>
-    </div>
-    <div class="card tint">
-      <div class="eyebrow">Luis · código + cierre · 4 min</div>
-      <p class="mt2"><b>“La parte crítica: dos personas, la misma suite. La transacción y el lock deciden quién gana.”</b></p>
+      <div class="eyebrow">Luis · turno 3 · 4 min</div>
+      <p class="mt2"><b>“Cierro con la parte crítica: dos personas, la misma suite; la transacción y el lock deciden.”</b></p>
     </div>
   </div>
 
   <div class="callout mt3">
-    <b>Ruta de estudio:</b> 1) lee tu parte y sigue el código en el IDE; 2) ensaya solo el guion de 10 min; 3) memoriza 8 preguntas de tu bloque; 4) usa el resto del manual para preguntas específicas.
+    <b>Ruta de estudio:</b> 1) lee tu bloque y sigue el código en el IDE; 2) ensaya el guion de 10 min; 3) memoriza 8 preguntas de tu bloque; 4) usa el resto del manual para preguntas específicas.
   </div>
 
   <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
@@ -386,8 +379,8 @@
      PORTADILLA PARTE 1
      ============================================================ -->
 <section class="page part-cover">
-  <div class="big-num">01</div>
-  <div class="kicker">Parte 1 · 3 minutos · peso 3/10</div>
+  <div class="big-num">A</div>
+  <div class="kicker">Bloque A · Datos · turno 2 en la expo</div>
   <h2>Los datos y el<br>modelo.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:135mm;">Antes de hablar de pantallas, veamos dónde viven los datos: PostgreSQL, el modelo relacional, las entidades JPA y las consultas que alimentan la API.</p>
 
@@ -405,13 +398,13 @@
     <li><b>Demo:</b> <code>pgAdmin</code>, <code>\d reservas</code> y datos reales.</li>
   </ul>
 
-  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 3 min de código. El resto del manual queda como apoyo para preguntas.</p>
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: turno 2, 3 min de código. El resto del manual queda como apoyo para preguntas.</p>
 
   <div class="part-quote">“PostgreSQL no es un archivo: es la última barrera de integridad.”</div>
 
   <div class="cover-foot">
     <span>Andes Suites · Manual de exposición</span>
-    <span>Parte 1 · Cruz</span>
+    <span>Bloque datos · Cruz</span>
   </div>
 </section>
 
@@ -421,7 +414,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 1 · CRUZ</span> · PostgreSQL</div>
+    <div><span class="tag">BLOQUE DATOS · CRUZ</span> · PostgreSQL</div>
   </div>
 
   <div class="kicker">Base de datos</div>
@@ -471,7 +464,7 @@ SELECT version();    -- versión de PostgreSQL</div>
     <b>H2 solo en tests:</b> <code>src/test/resources/application.properties</code> configura H2 en memoria para que <code>mvnw test</code> no dependa de PostgreSQL. La aplicación real siempre usa PostgreSQL.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque datos · Cruz</span></div>
 </section>
 
 <!-- ============================================================
@@ -480,7 +473,7 @@ SELECT version();    -- versión de PostgreSQL</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 1 · CRUZ</span> · Modelo y JPA</div>
+    <div><span class="tag">BLOQUE DATOS · CRUZ</span> · Modelo y JPA</div>
   </div>
 
   <div class="kicker">Modelo de datos</div>
@@ -551,7 +544,7 @@ SELECT version();    -- versión de PostgreSQL</div>
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque datos · Cruz</span></div>
 </section>
 
 <!-- ============================================================
@@ -560,7 +553,7 @@ SELECT version();    -- versión de PostgreSQL</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 1 · CRUZ</span> · Lo que se ve en pgAdmin</div>
+    <div><span class="tag">BLOQUE DATOS · CRUZ</span> · Lo que se ve en pgAdmin</div>
   </div>
 
   <div class="kicker">Evidencia en la base</div>
@@ -647,7 +640,7 @@ Foreign-key constraints:
     <b>Si el profesor pregunta “¿por qué no se ve la tabla en pgAdmin?”</b> Verifica la conexión a <code>localhost:5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>, y que el backend haya arrancado al menos una vez para que Hibernate cree las tablas.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque datos · Cruz</span></div>
 </section>
 
 <!-- ============================================================
@@ -656,7 +649,7 @@ Foreign-key constraints:
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 1 · CRUZ</span> · Repositorios y JPQL</div>
+    <div><span class="tag">BLOQUE DATOS · CRUZ</span> · Repositorios y JPQL</div>
   </div>
 
   <div class="kicker">Acceso a datos</div>
@@ -687,14 +680,14 @@ Foreign-key constraints:
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque datos · Cruz</span></div>
 </section>
 <!-- ============================================================
      PORTADILLA PARTE 2
      ============================================================ -->
 <section class="page part-cover">
-  <div class="big-num">02</div>
-  <div class="kicker">Parte 2 · 2 min lógica + 1 min código · peso 3/10</div>
+  <div class="big-num">B</div>
+  <div class="kicker">Bloque B · API y lógica · turno 1 en la expo</div>
   <h2>La API y la puerta<br>de entrada.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:135mm;">Cómo Spring Boot recibe una petición HTTP, valida los datos, aplica seguridad y devuelve JSON; y cómo Angular consume esa API sin repetir lógica.</p>
 
@@ -712,13 +705,13 @@ Foreign-key constraints:
     <li><b>Demo:</b> login, catálogo y un endpoint de punta a punta.</li>
   </ul>
 
-  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 2 min de lógica + 1 min de código. Las páginas de Angular y JWT quedan como respaldo.</p>
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: turno 1, 2 min de lógica + 1 min de código. Las páginas de Angular y JWT quedan como respaldo.</p>
 
   <div class="part-quote">“La API no expone entidades: expone contratos.”</div>
 
   <div class="cover-foot">
     <span>Andes Suites · Manual de exposición</span>
-    <span>Parte 2 · Sebastián</span>
+    <span>Bloque API · Sebastián</span>
   </div>
 </section>
 
@@ -728,7 +721,7 @@ Foreign-key constraints:
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Spring Boot y CRUD</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Spring Boot y CRUD</div>
   </div>
 
   <div class="kicker">Spring Boot</div>
@@ -750,7 +743,7 @@ Foreign-key constraints:
     </tbody>
   </table>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -759,7 +752,7 @@ Foreign-key constraints:
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · DTOs y validación</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · DTOs y validación</div>
   </div>
 
   <div class="kicker">Contrato y validación</div>
@@ -784,7 +777,7 @@ Foreign-key constraints:
     <b>Pregunta probable:</b> “¿Qué pasa si el frontend se salta la validación?” — Nada grave: el backend vuelve a validar con Bean Validation, el servicio aplica las reglas de negocio y PostgreSQL rechaza lo que viole un <code>CHECK</code> o un <code>UNIQUE</code>. El frontend solo mejora la experiencia.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -793,7 +786,7 @@ Foreign-key constraints:
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Errores uniformes</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Errores uniformes</div>
   </div>
 
   <div class="kicker">Excepciones</div>
@@ -834,7 +827,7 @@ HTTP 409
     <b>Pregunta probable:</b> “¿Por qué no devuelves el stack trace?” — Porque filtraría detalles internos. El usuario recibe un mensaje útil; el detalle técnico queda en los logs del servidor.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -843,7 +836,7 @@ HTTP 409
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · API REST</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · API REST</div>
   </div>
 
   <div class="kicker">REST</div>
@@ -895,7 +888,7 @@ HTTP 409
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -904,7 +897,7 @@ HTTP 409
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · REST en acción</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · REST en acción</div>
   </div>
 
   <div class="kicker">Prueba en vivo</div>
@@ -961,7 +954,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>Pregunta probable:</b> “¿Por qué el login devuelve 200 y el registro 201?” — Porque el login no crea un recurso: autentica y devuelve un token. El registro sí crea un usuario, por eso <code>201 Created</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -970,7 +963,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · JWT y roles</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · JWT y roles</div>
   </div>
 
   <div class="kicker">Seguridad</div>
@@ -1035,7 +1028,7 @@ curl -X POST http://localhost:8080/api/reservas \
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -1044,7 +1037,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Filtro JWT</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Filtro JWT</div>
   </div>
 
   <div class="kicker">Cómo se valida</div>
@@ -1077,7 +1070,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>Pregunta probable:</b> “¿Por qué no usas <code>UserDetailsService</code>?” — Porque el token ya trae el email y el rol firmados. El filtro no necesita consultar la base en cada petición; valida la firma y construye la autenticación. Si el rol cambiara en la base, el token seguiría con el rol anterior hasta expirar.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -1086,7 +1079,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: rutas</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: rutas</div>
   </div>
 
   <div class="kicker">Frontend</div>
@@ -1120,7 +1113,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>adminGuard.ts · 10–21:</b> si no hay sesión, redirige a <code>/login</code> con <code>returnUrl</code>; si el rol no es ADMIN, redirige al catálogo.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -1129,7 +1122,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: datos</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: datos</div>
   </div>
 
   <div class="kicker">HttpClient</div>
@@ -1145,7 +1138,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>En cada petición:</b> el componente llama al servicio Angular → el servicio arma la URL → <code>authInterceptor</code> agrega <code>Bearer</code> → <code>errorInterceptor</code> traduce el error → el componente actualiza un signal. <b>Signals:</b> <code>usuario</code>, <code>isLoggedIn</code> e <code>isAdmin</code> son <code>signal</code>/<code>computed</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 
 <!-- ============================================================
@@ -1154,7 +1147,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: formularios</div>
+    <div><span class="tag">BLOQUE API · SEBASTIÁN</span> · Angular: formularios</div>
   </div>
 
   <div class="kicker">Reactive Forms</div>
@@ -1176,14 +1169,14 @@ curl -X POST http://localhost:8080/api/reservas \
 
   <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts">frontend/.../features/catalogo/date-range-calendar/date-range-calendar.component.ts · líneas 156–162</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">156</span><span class="lc">  private estaOcupado(iso: string): boolean {</span></div><div class="cl hl"><span class="ln">157</span><span class="lc">    return this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt;= iso &amp;&amp; iso &lt; rango.fechaSalida);</span></div><div class="cl"><span class="ln">158</span><span class="lc">  }</span></div><div class="cl"><span class="ln">159</span><span class="lc"></span></div><div class="cl"><span class="ln">160</span><span class="lc">  private rangoLibre(entrada: string, salida: string): boolean {</span></div><div class="cl hl"><span class="ln">161</span><span class="lc">    return !this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt; salida &amp;&amp; rango.fechaSalida &gt; entrada);</span></div><div class="cl"><span class="ln">162</span><span class="lc">  }</span></div></div></div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque API · Sebastián</span></div>
 </section>
 <!-- ============================================================
      PORTADILLA PARTE 3
      ============================================================ -->
 <section class="page part-cover">
-  <div class="big-num">03</div>
-  <div class="kicker">Parte 3 · 4 minutos · peso 4/10</div>
+  <div class="big-num">C</div>
+  <div class="kicker">Bloque C · Lógica de reservas · turno 3 en la expo</div>
   <h2>La regla que<br>sostiene el sistema.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:138mm;">Dos personas, la misma suite, las mismas fechas. La parte más delicada no es guardar: es garantizar que la segunda reciba un <b style="color:#e2b86b;">409</b> y no una sobreventa.</p>
 
@@ -1201,13 +1194,13 @@ curl -X POST http://localhost:8080/api/reservas \
     <li><b>Cancelación y cierre:</b> reglas, demo y mejoras.</li>
   </ul>
 
-  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 4 min de código + cierre. El detalle completo queda para preguntas.</p>
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: turno 3, 4 min de código + cierre. El detalle completo queda para preguntas.</p>
 
   <div class="part-quote">“La regla no vive en la pantalla: vive en la transacción.”</div>
 
   <div class="cover-foot">
     <span>Andes Suites · Manual de exposición</span>
-    <span>Parte 3 · Luis</span>
+    <span>Bloque lógica · Luis</span>
   </div>
 </section>
 
@@ -1217,7 +1210,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Flujo de reserva</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Flujo de reserva</div>
   </div>
 
   <div class="kicker">El corazón</div>
@@ -1274,7 +1267,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <div class="callout teal"><b>3.</b> Cuenta solapamientos y guarda; si algo falla, rollback.</div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -1283,7 +1276,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Solapamiento</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Solapamiento</div>
   </div>
 
   <div class="kicker">La consulta clave</div>
@@ -1345,7 +1338,7 @@ curl -X POST http://localhost:8080/api/reservas \
     <b>Pregunta trampa:</b> “¿Por qué no usas <code>BETWEEN</code>?” — Porque <code>BETWEEN</code> incluye los extremos y bloquearía el día de check-out. La regla del hotel es que ese día la suite vuelve a estar libre.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -1354,7 +1347,7 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page tight-code">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Total y cancelación</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Total y cancelación</div>
   </div>
 
   <div class="kicker">Después de validar</div>
@@ -1376,7 +1369,7 @@ curl -X POST http://localhost:8080/api/reservas \
     </tbody>
   </table>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -1385,10 +1378,10 @@ curl -X POST http://localhost:8080/api/reservas \
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Concurrencia</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Concurrencia</div>
   </div>
 
-  <div class="kicker">La parte más difícil</div>
+  <div class="kicker">El punto crítico</div>
   <h2>Dos clics a la vez, una sola reserva<span class="thin">.</span></h2>
   <p class="lead">Sin bloqueo, dos transacciones pueden leer “0 reservas” y ambas insertar. El bloqueo pesimista serializa el acceso a la misma suite: la segunda espera y vuelve a contar.</p>
 
@@ -1452,7 +1445,7 @@ FOR UPDATE;</div>
     </div>
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 
 <!-- ============================================================
@@ -1461,7 +1454,7 @@ FOR UPDATE;</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 3 · LUIS</span> · Angular: wizard</div>
+    <div><span class="tag">BLOQUE LÓGICA · LUIS</span> · Angular: wizard</div>
   </div>
 
   <div class="kicker">Cierre del flujo</div>
@@ -1494,7 +1487,7 @@ FOR UPDATE;</div>
     <b>Pregunta probable:</b> “¿Qué pasa si el pago falla?” — En esta demo el pago es simulado y no afecta la reserva. En un sistema real, la reserva debería crearse en estado <code>PENDIENTE</code> y confirmarse con la pasarela; hoy se crea <code>CONFIRMADA</code>.
   </div>
 
-  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Bloque lógica · Luis</span></div>
 </section>
 <!-- ============================================================
      PREGUNTAS PARTE 1
@@ -1502,7 +1495,7 @@ FOR UPDATE;</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 1 · Cruz</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque datos · Cruz</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -1564,7 +1557,7 @@ FOR UPDATE;</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 2 · Sebastián</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque API · Sebastián</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -1626,7 +1619,7 @@ FOR UPDATE;</div>
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 3 · Luis</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque lógica · Luis</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -1755,28 +1748,27 @@ FOR UPDATE;</div>
 
   <div class="kicker">Guion de 10 minutos</div>
   <h2>Quién dice qué y en qué orden<span class="thin">.</span></h2>
-  <p class="lead"><b>2 min de lógica de negocio</b> al inicio (Sebastián) + <b>8 min de código</b> (Cruz 3, Sebastián 1, Luis 4). El orden sigue el flujo del sistema: lógica → datos → API → regla crítica. Las páginas de Angular, JWT y validación quedan como apoyo para preguntas; no se leen linealmente.</p>
+  <p class="lead">La exposición es <b>continua</b> y cada uno habla <b>una sola vez</b>: <b>Sebastián → Cruz → Luis</b>. Son <b>2 min de lógica de negocio + 8 min de código</b>. Las páginas de Angular, JWT y validación quedan como apoyo para preguntas; no se leen linealmente.</p>
 
   <table class="t mt2 compact">
-    <thead><tr><th style="width:12%">Minuto</th><th style="width:10%">Quién</th><th style="width:9%">Peso</th><th style="width:40%">Demo / acción</th><th>Frase de transición</th></tr></thead>
+    <thead><tr><th style="width:13%">Minuto</th><th style="width:11%">Quién</th><th style="width:48%">Demo / acción</th><th>Frase de transición</th></tr></thead>
     <tbody>
-      <tr><td><b>0:00–2:00</b></td><td><b>Sebastián</b></td><td><span class="pill gold">3/10</span><br><span class="note">lógica</span></td><td>Lógica de negocio sin código: qué es una reserva, fechas, disponibilidad, total, estados y cancelación. Regla de oro: una suite no se vende dos veces.</td><td>“Antes del código, entendamos qué reglas debe cumplir una reserva.”</td></tr>
-      <tr><td><b>2:00–5:00</b></td><td><b>Cruz</b></td><td><span class="pill teal">3/10</span><br><span class="note">código</span></td><td>Abrir pgAdmin o psql: <code>\dt</code>, <code>\d reservas</code>, <code>SELECT * FROM servicios;</code>. Señalar modelo, entidades JPA y repositorios.</td><td>“Con las reglas claras, veamos dónde viven los datos.”</td></tr>
-      <tr><td><b>5:00–6:00</b></td><td><b>Sebastián</b></td><td><span class="pill gray">—</span><br><span class="note">mismo peso</span></td><td>Un endpoint de punta a punta: <code>ServicioController</code> → <code>ServicioService</code> → DTO → Angular. Mostrar 201/400 y mencionar JWT/guards.</td><td>“La API expone esos datos con DTOs, validación y JWT.”</td></tr>
-      <tr><td><b>6:00–10:00</b></td><td><b>Luis</b></td><td><span class="pill red">4/10</span><br><span class="note">código + cierre</span></td><td>Como cliente: reservar una suite libre. Intentar las mismas fechas en otra pestaña → 409. Cancelar antes del check-in. Señalar <code>ReservaService</code>, la consulta de solapamiento y el lock. Cerrar con las 16 pruebas y las mejoras.</td><td>“Dos personas, la misma suite: la transacción decide quién gana. Gracias. ¿Preguntas?”</td></tr>
+      <tr><td><b>0:00–3:00</b></td><td><b>Sebastián</b></td><td><b>2 min de lógica + 1 min de código.</b> Reglas de una reserva: fechas, disponibilidad, total, estados y cancelación. Luego un endpoint: <code>ServicioController</code> → <code>ServicioService</code> → DTO → Angular. Mostrar 201/400 y mencionar JWT/guards.</td><td>“Antes del código, las reglas; luego la API que las expone.”</td></tr>
+      <tr><td><b>3:00–6:00</b></td><td><b>Cruz</b></td><td><b>3 min de código.</b> Abrir pgAdmin o psql: <code>\dt</code>, <code>\d reservas</code>, <code>SELECT * FROM servicios;</code>. Señalar modelo, entidades JPA y repositorios.</td><td>“Con las reglas claras, veamos dónde viven los datos.”</td></tr>
+      <tr><td><b>6:00–10:00</b></td><td><b>Luis</b></td><td><b>4 min de código + cierre.</b> Como cliente: reservar una suite libre. Intentar las mismas fechas en otra pestaña → 409. Cancelar antes del check-in. Señalar <code>ReservaService</code>, la consulta de solapamiento y el lock. Cerrar con las 16 pruebas y las mejoras.</td><td>“Dos personas, la misma suite: la transacción decide quién gana. Gracias. ¿Preguntas?”</td></tr>
     </tbody>
   </table>
 
-  <p class="note mt2"><b>Cuenta de tiempo:</b> 2 min de lógica + 8 min de código (Cruz 3 + Sebastián 1 + Luis 4) = 10 min. El cierre de Luis está dentro de sus 4 min. Los pesos suman 3 + 3 + 4 = 10.</p>
+  <p class="note mt2"><b>2 min de lógica + 8 min de código = 10 min.</b> Sebastián 3 min, Cruz 3 min, Luis 4 min. Cada uno habla una sola vez; el cierre de Luis está dentro de sus 4 min.</p>
 
   <div class="grid3 mt2">
     <div class="card tint">
-      <div class="eyebrow">Cruz · respaldo</div>
-      <p class="small mt2">Si pgAdmin no abre, usa <code>psql -U andes -d andes_suites</code>. Si no hay psql, muestra las capturas y explica el esquema.</p>
-    </div>
-    <div class="card tint">
       <div class="eyebrow">Sebastián · respaldo</div>
       <p class="small mt2">Si el panel falla, usa <code>curl</code> o Postman: login → GET servicios → POST servicio → DELETE con reservas (409).</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Cruz · respaldo</div>
+      <p class="small mt2">Si pgAdmin no abre, usa <code>psql -U andes -d andes_suites</code>. Si no hay psql, muestra las capturas y explica el esquema.</p>
     </div>
     <div class="card tint">
       <div class="eyebrow">Luis · respaldo</div>

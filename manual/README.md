@@ -33,12 +33,12 @@ El script lee los fragmentos de código directamente de `src/main/java/...` y `f
 
 ## Reparto de la exposición
 
-| Parte | Quién | Tiempo | Peso | Tema |
+| Turno | Quién | Tiempo | Tema |
 |---|---|---|
-| 1 | Cruz | 3 min | 3/10 | PostgreSQL, modelo relacional, entidades JPA y repositorios. |
-| 2 | Sebastián | 3 min (2 lógica + 1 código) | 3/10 | Lógica de negocio, REST/CRUD/DTO y Angular como apoyo. |
-| 3 | Luis | 4 min | 4/10 | Lógica de reservas, solapamiento, bloqueo pesimista, transacción y cierre. |
+| 1 | Sebastián | 3 min (2 lógica + 1 código) | Lógica de negocio, REST/CRUD/DTO y Angular como apoyo. |
+| 2 | Cruz | 3 min | PostgreSQL, modelo relacional, entidades JPA y repositorios. |
+| 3 | Luis | 4 min | Lógica de reservas, solapamiento, bloqueo pesimista, transacción y cierre. |
 
-**Total: 10 minutos** = 2 min de lógica de negocio (Sebastián, al inicio) + 8 min de código (Cruz 3 + Sebastián 1 + Luis 4). Los pesos suman 3 + 3 + 4 = 10.
+**Total: 10 minutos** = 2 min de lógica de negocio + 8 min de código. La exposición es continua: **Sebastián → Cruz → Luis**, una sola intervención por persona.
 
 El guion minuto a minuto, las preguntas por bloque y el checklist están en las últimas páginas del PDF.

@@ -4,7 +4,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 1 · Cruz</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque datos · Cruz</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -66,7 +66,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 2 · Sebastián</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque API · Sebastián</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -128,7 +128,7 @@
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PREGUNTAS</span> · Parte 3 · Luis</div>
+    <div><span class="tag">PREGUNTAS</span> · Bloque lógica · Luis</div>
   </div>
 
   <div class="kicker">Banco de preguntas</div>
@@ -257,28 +257,27 @@
 
   <div class="kicker">Guion de 10 minutos</div>
   <h2>Quién dice qué y en qué orden<span class="thin">.</span></h2>
-  <p class="lead"><b>2 min de lógica de negocio</b> al inicio (Sebastián) + <b>8 min de código</b> (Cruz 3, Sebastián 1, Luis 4). El orden sigue el flujo del sistema: lógica → datos → API → regla crítica. Las páginas de Angular, JWT y validación quedan como apoyo para preguntas; no se leen linealmente.</p>
+  <p class="lead">La exposición es <b>continua</b> y cada uno habla <b>una sola vez</b>: <b>Sebastián → Cruz → Luis</b>. Son <b>2 min de lógica de negocio + 8 min de código</b>. Las páginas de Angular, JWT y validación quedan como apoyo para preguntas; no se leen linealmente.</p>
 
   <table class="t mt2 compact">
-    <thead><tr><th style="width:12%">Minuto</th><th style="width:10%">Quién</th><th style="width:9%">Peso</th><th style="width:40%">Demo / acción</th><th>Frase de transición</th></tr></thead>
+    <thead><tr><th style="width:13%">Minuto</th><th style="width:11%">Quién</th><th style="width:48%">Demo / acción</th><th>Frase de transición</th></tr></thead>
     <tbody>
-      <tr><td><b>0:00–2:00</b></td><td><b>Sebastián</b></td><td><span class="pill gold">3/10</span><br><span class="note">lógica</span></td><td>Lógica de negocio sin código: qué es una reserva, fechas, disponibilidad, total, estados y cancelación. Regla de oro: una suite no se vende dos veces.</td><td>“Antes del código, entendamos qué reglas debe cumplir una reserva.”</td></tr>
-      <tr><td><b>2:00–5:00</b></td><td><b>Cruz</b></td><td><span class="pill teal">3/10</span><br><span class="note">código</span></td><td>Abrir pgAdmin o psql: <code>\dt</code>, <code>\d reservas</code>, <code>SELECT * FROM servicios;</code>. Señalar modelo, entidades JPA y repositorios.</td><td>“Con las reglas claras, veamos dónde viven los datos.”</td></tr>
-      <tr><td><b>5:00–6:00</b></td><td><b>Sebastián</b></td><td><span class="pill gray">—</span><br><span class="note">mismo peso</span></td><td>Un endpoint de punta a punta: <code>ServicioController</code> → <code>ServicioService</code> → DTO → Angular. Mostrar 201/400 y mencionar JWT/guards.</td><td>“La API expone esos datos con DTOs, validación y JWT.”</td></tr>
-      <tr><td><b>6:00–10:00</b></td><td><b>Luis</b></td><td><span class="pill red">4/10</span><br><span class="note">código + cierre</span></td><td>Como cliente: reservar una suite libre. Intentar las mismas fechas en otra pestaña → 409. Cancelar antes del check-in. Señalar <code>ReservaService</code>, la consulta de solapamiento y el lock. Cerrar con las 16 pruebas y las mejoras.</td><td>“Dos personas, la misma suite: la transacción decide quién gana. Gracias. ¿Preguntas?”</td></tr>
+      <tr><td><b>0:00–3:00</b></td><td><b>Sebastián</b></td><td><b>2 min de lógica + 1 min de código.</b> Reglas de una reserva: fechas, disponibilidad, total, estados y cancelación. Luego un endpoint: <code>ServicioController</code> → <code>ServicioService</code> → DTO → Angular. Mostrar 201/400 y mencionar JWT/guards.</td><td>“Antes del código, las reglas; luego la API que las expone.”</td></tr>
+      <tr><td><b>3:00–6:00</b></td><td><b>Cruz</b></td><td><b>3 min de código.</b> Abrir pgAdmin o psql: <code>\dt</code>, <code>\d reservas</code>, <code>SELECT * FROM servicios;</code>. Señalar modelo, entidades JPA y repositorios.</td><td>“Con las reglas claras, veamos dónde viven los datos.”</td></tr>
+      <tr><td><b>6:00–10:00</b></td><td><b>Luis</b></td><td><b>4 min de código + cierre.</b> Como cliente: reservar una suite libre. Intentar las mismas fechas en otra pestaña → 409. Cancelar antes del check-in. Señalar <code>ReservaService</code>, la consulta de solapamiento y el lock. Cerrar con las 16 pruebas y las mejoras.</td><td>“Dos personas, la misma suite: la transacción decide quién gana. Gracias. ¿Preguntas?”</td></tr>
     </tbody>
   </table>
 
-  <p class="note mt2"><b>Cuenta de tiempo:</b> 2 min de lógica + 8 min de código (Cruz 3 + Sebastián 1 + Luis 4) = 10 min. El cierre de Luis está dentro de sus 4 min. Los pesos suman 3 + 3 + 4 = 10.</p>
+  <p class="note mt2"><b>2 min de lógica + 8 min de código = 10 min.</b> Sebastián 3 min, Cruz 3 min, Luis 4 min. Cada uno habla una sola vez; el cierre de Luis está dentro de sus 4 min.</p>
 
   <div class="grid3 mt2">
     <div class="card tint">
-      <div class="eyebrow">Cruz · respaldo</div>
-      <p class="small mt2">Si pgAdmin no abre, usa <code>psql -U andes -d andes_suites</code>. Si no hay psql, muestra las capturas y explica el esquema.</p>
-    </div>
-    <div class="card tint">
       <div class="eyebrow">Sebastián · respaldo</div>
       <p class="small mt2">Si el panel falla, usa <code>curl</code> o Postman: login → GET servicios → POST servicio → DELETE con reservas (409).</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Cruz · respaldo</div>
+      <p class="small mt2">Si pgAdmin no abre, usa <code>psql -U andes -d andes_suites</code>. Si no hay psql, muestra las capturas y explica el esquema.</p>
     </div>
     <div class="card tint">
       <div class="eyebrow">Luis · respaldo</div>
