@@ -1,0 +1,674 @@
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<section class="page cover">
+  <svg class="cover-logo" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C9A66B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 58 L22 30 L34 46 L50 18 L68 58 Z"/>
+      <path d="M50 18 L58 30 L62 26 L68 34" fill="#C9A66B" stroke="none" opacity="0.35"/>
+      <line x1="2" y1="58.5" x2="70" y2="58.5"/>
+    </g>
+    <circle cx="14" cy="20" r="3" fill="#C9A66B" stroke="none"/>
+    <text x="82" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="2" fill="#C9A66B">Andes</text>
+    <text x="82" y="63" font-family="Arial, sans-serif" font-size="13" letter-spacing="7" fill="#F5F1E8">SUITES</text>
+  </svg>
+
+  <div class="kicker">Manual de exposición · Ingeniería de software</div>
+  <h1>Un sistema de reservas<br><em>sin sobreventa.</em></h1>
+  <p class="sub">Cómo se conectan Angular, Spring Boot, JPA y PostgreSQL en el proyecto <b>Andes Suites</b>, con el código real, sus archivos y las preguntas que puede hacer el jurado.</p>
+
+  <div class="meta">
+    <div>Proyecto<b>Sistema de Reservas — Andes Suites</b></div>
+    <div>Stack<b>Spring Boot 4 · PostgreSQL 16 · Angular 21</b></div>
+  </div>
+
+  <div class="authors">
+    <div class="author">
+      <span>Parte 1</span>
+      <b>Cruz</b>
+      <small>PostgreSQL, JPA y modelo de datos</small>
+    </div>
+    <div class="author">
+      <span>Parte 2</span>
+      <b>Sebastián</b>
+      <small>REST, seguridad y Angular</small>
+    </div>
+    <div class="author">
+      <span>Parte 3 · cierre</span>
+      <b>Luis</b>
+      <small>Lógica de reservas y concurrencia</small>
+    </div>
+  </div>
+
+  <svg class="mountains" viewBox="0 0 800 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 260 L0 190 L95 105 L170 170 L255 70 L360 185 L455 115 L560 200 L650 95 L745 175 L800 135 L800 260 Z" fill="#132f36"/>
+    <path d="M0 260 L0 220 L110 165 L210 215 L315 150 L420 225 L530 165 L640 225 L735 175 L800 210 L800 260 Z" fill="#0d252b"/>
+    <path d="M0 260 L0 242 L120 210 L250 238 L390 205 L520 240 L650 212 L800 240 L800 260 Z" fill="#091b20"/>
+    <g fill="#C9A66B" opacity="0.5">
+      <circle cx="118" cy="55" r="1.6"/><circle cx="300" cy="38" r="1.2"/>
+      <circle cx="520" cy="62" r="1.5"/><circle cx="690" cy="44" r="1.3"/>
+      <circle cx="760" cy="88" r="1.1"/>
+    </g>
+  </svg>
+
+  <div class="cover-foot">
+    <span>Exposición · diciembre 2026</span>
+    <span>github.com/luisdev20/reserva-hotel</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     CÓMO USAR / REPARTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">Inicio</span> · Cómo leer y repartir</div>
+  </div>
+
+  <div class="kicker">Antes de empezar</div>
+  <h2>Tres voces, una sola historia<span class="thin">.</span></h2>
+  <p class="lead">La exposición se divide en tres partes de 3–4 minutos. Cada uno domina su bloque, pero todos deben poder responder una pregunta básica de los otros dos. El hilo conductor es siempre el mismo: <b>una reserva no puede pisar a otra</b>.</p>
+
+  <table class="t mt3">
+    <thead>
+      <tr><th style="width:8%">Parte</th><th style="width:12%">Quién</th><th style="width:8%">Min</th><th style="width:32%">Tema central</th><th>Archivos que debe señalar</th><th style="width:10%">Nivel</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1</b></td><td><b>Cruz</b></td><td>3.5</td>
+        <td>PostgreSQL, Docker, modelo relacional, entidades JPA y repositorios.</td>
+        <td><code>docker-compose.yml</code>, <code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
+        <td><span class="pill teal">Base</span></td>
+      </tr>
+      <tr>
+        <td><b>2</b></td><td><b>Sebastián</b></td><td>3.5</td>
+        <td>API REST, CRUD, DTOs, validaciones, JWT y consumo desde Angular.</td>
+        <td><code>controller/*.java</code>, <code>dto/*.java</code>, <code>security/*.java</code>, <code>frontend/src/app/**</code></td>
+        <td><span class="pill gold">Intermedio</span></td>
+      </tr>
+      <tr>
+        <td><b>3</b></td><td><b>Luis</b></td><td>4.5</td>
+        <td>Lógica de reservas, solapamiento, bloqueo pesimista, transacciones, cancelación y cierre.</td>
+        <td><code>ReservaService.java</code>, <code>ReservaRepository.java</code>, <code>ServicioRepository.java</code>, <code>Reserva.java</code></td>
+        <td><span class="pill red">Alto</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid3 mt4">
+    <div class="card tint">
+      <div class="eyebrow">Cruz · entrada</div>
+      <p class="mt2"><b>“Antes de hablar de pantallas, veamos dónde viven los datos y por qué PostgreSQL es la última barrera de integridad.”</b></p>
+      <p class="small">Cierra con: “Con las tablas y entidades listas, Sebastián explica cómo se exponen por REST y cómo las consume Angular.”</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Sebastián · entrada</div>
+      <p class="mt2"><b>“La API no expone entidades: expone DTOs, valida con Bean Validation y protege cada ruta con JWT y roles.”</b></p>
+      <p class="small">Cierra con: “Con la API y la seguridad claras, Luis entra en la parte más delicada: evitar que dos personas reserven la misma suite.”</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Luis · entrada</div>
+      <p class="mt2"><b>“El corazón del sistema es una transacción con bloqueo: si dos personas intentan reservar a la vez, una espera y la segunda recibe 409.”</b></p>
+      <p class="small">Cierra con: “Eso es todo: datos íntegros, API segura y una regla de negocio que no se puede burlar desde el frontend.”</p>
+    </div>
+  </div>
+
+  <div class="callout mt4">
+    <b>Ruta de estudio recomendada:</b> 1) lee tu parte y sigue el código en el IDE; 2) practica tu demo en voz alta; 3) memoriza 8 preguntas de tu bloque; 4) repasa las preguntas cruzadas del final. Si el profesor pide un archivo, usa el mapa de la página siguiente.
+  </div>
+
+  <div class="grid4 mt4">
+    <div class="card tint">
+      <div class="eyebrow">01 · Datos</div>
+      <p class="small mt2"><b>PostgreSQL + JPA.</b> Tablas, relaciones, restricciones y repositorios. Es la base de todo.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">02 · API</div>
+      <p class="small mt2"><b>Spring Boot + REST.</b> CRUD, DTOs, validación, JWT y consumo desde Angular.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">03 · Lógica</div>
+      <p class="small mt2"><b>Reservas.</b> Solapamiento, bloqueo pesimista, total y cancelación.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">04 · Cierre</div>
+      <p class="small mt2"><b>Demo + preguntas.</b> Guion de 12 minutos, banco de preguntas y checklist.</p>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     EL SISTEMA EN UNA PÁGINA
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">01</span> · El sistema en una página</div>
+  </div>
+
+  <div class="kicker">Producto</div>
+  <h2>Qué se puede demostrar<span class="thin"> en vivo.</span></h2>
+  <p class="lead">Andes Suites es una SPA Angular con una API REST en Spring Boot y PostgreSQL. El cliente ve disponibilidad real; el administrador gestiona el catálogo; el backend impide la sobreventa.</p>
+
+  <div class="split-wide mt3">
+    <div>
+      <img class="shot" src="catalogo.png" alt="Catálogo de suites de Andes Suites">
+      <div class="shot-cap">Captura real del catálogo en <span class="mono">localhost:4200</span>. El filtro de fechas consulta la disponibilidad al backend; no es un dato decorativo.</div>
+    </div>
+    <div class="stack">
+      <div class="kpi"><b>4</b><span>Tablas en PostgreSQL</span></div>
+      <div class="kpi"><b>2</b><span>Roles: ADMIN y CLIENTE</span></div>
+      <div class="kpi"><b>16</b><span>Pruebas de integración</span></div>
+      <div class="kpi"><b>0</b><span>Sobreventas permitidas</span></div>
+    </div>
+  </div>
+
+  <div class="grid2 mt4">
+    <div class="card">
+      <h4>Flujo del cliente</h4>
+      <ul class="clean small">
+        <li>Catálogo público y filtro por precio o fechas.</li>
+        <li>Calendario bloquea días pasados y ocupados.</li>
+        <li>Pago simulado y creación de la reserva.</li>
+        <li>“Mis reservas”: consulta y cancelación antes del check-in.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Flujo del administrador</h4>
+      <ul class="clean small">
+        <li>Login con JWT y rol <span class="mono">ADMIN</span>.</li>
+        <li>CRUD de suites y servicios.</li>
+        <li>Listado de todas las reservas y usuarios.</li>
+        <li>No puede borrar una suite con reservas: la marca como no disponible.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="t mt3 compact">
+    <thead><tr><th style="width:20%">Capa</th><th style="width:30%">Tecnología</th><th>Responsabilidad</th></tr></thead>
+    <tbody>
+      <tr><td><b>Frontend</b></td><td>Angular 21, TypeScript, Reactive Forms, Signals</td><td>Pantallas, validaciones de UX, guards, interceptor JWT y consumo de la API.</td></tr>
+      <tr><td><b>Backend</b></td><td>Spring Boot 4, Spring MVC, Spring Security, Spring Data JPA</td><td>Endpoints REST, reglas de negocio, seguridad y transacciones.</td></tr>
+      <tr><td><b>Base de datos</b></td><td>PostgreSQL 16 en Docker + pgAdmin</td><td>Persistencia, claves foráneas, restricciones CHECK/UNIQUE e índices.</td></tr>
+      <tr><td><b>Pruebas</b></td><td>JUnit + Spring Boot Test; H2 solo en tests</td><td>16 pruebas de integración que no dependen de PostgreSQL.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     MAPA DEL PROYECTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">02</span> · Mapa del código</div>
+  </div>
+
+  <div class="kicker">Ubicación</div>
+  <h2>Dónde está cada cosa<span class="thin">.</span></h2>
+  <p class="lead">Si el profesor dice “muéstrame dónde…”, esta página es tu índice. Las rutas son las reales del repositorio; no hay carpetas inventadas.</p>
+
+  <div class="tree mt2" style="font-size:6.6pt;"><span class="dir">sistemaReserva/</span>
+├── <span class="key">pom.xml</span>                     <span class="soft">dependencias</span>
+├── <span class="key">docker-compose.yml</span>          <span class="soft">PostgreSQL + pgAdmin</span>
+├── <span class="dir">src/main/java/sistemaReserva/</span>
+│   ├── SistemaReservaApplication.java
+│   ├── <span class="dir">config/</span>    DataInitializer.java
+│   ├── <span class="dir">controller/</span> Auth, Categoria, Reserva, Servicio
+│   ├── <span class="dir">dto/</span>       Request/Response + Categoria
+│   ├── <span class="dir">exception/</span> GlobalExceptionHandler.java
+│   ├── <span class="dir">model/</span>     Usuario, Categoria, Servicio, Reserva
+│   ├── <span class="dir">repository/</span> 4 interfaces JpaRepository
+│   ├── <span class="dir">security/</span>  JwtUtil, JwtAuthenticationFilter, SecurityConfig
+│   └── <span class="dir">service/</span>   Usuario, Servicio, Reserva
+├── <span class="dir">src/main/resources/</span>
+│   └── <span class="key">application.properties</span>    <span class="soft">conexión PostgreSQL</span>
+├── <span class="dir">src/test/</span>
+│   ├── java/.../SistemaReservaApplicationTests.java
+│   └── resources/application.properties   <span class="soft">H2 solo tests</span>
+└── <span class="dir">frontend/</span>
+    ├── <span class="dir">src/app/core/</span>
+    │   ├── <span class="dir">guards/</span>       auth, admin, guest
+    │   ├── <span class="dir">interceptors/</span> auth, error
+    │   ├── <span class="dir">models/</span>       models.ts
+    │   ├── <span class="dir">services/</span>     auth, reserva, toast
+    │   └── <span class="dir">validators/</span>   fechas y contraseñas
+    ├── <span class="dir">src/app/features/</span>
+    │   ├── <span class="dir">admin/</span>        panel CRUD
+    │   ├── <span class="dir">auth/</span>         login y registro
+    │   ├── <span class="dir">catalogo/</span>     suites + calendario
+    │   ├── <span class="dir">nosotros/</span>     historia
+    │   └── <span class="dir">reservas/</span>     wizard y mis reservas
+    ├── src/app/<span class="key">app.routes.ts</span>      <span class="soft">rutas + guards</span>
+    ├── src/app/<span class="key">app.config.ts</span>      <span class="soft">HttpClient + interceptores</span>
+    └── src/environments/environment.ts <span class="soft">URL de la API</span></div>
+
+  <div class="grid2 mt3">
+    <table class="t compact">
+      <thead><tr><th>Carpeta</th><th>Qué contiene</th></tr></thead>
+      <tbody>
+        <tr><td><code>controller</code></td><td>Entrada HTTP, rutas, códigos de estado.</td></tr>
+        <tr><td><code>service</code></td><td>Reglas de negocio y transacciones.</td></tr>
+        <tr><td><code>repository</code></td><td>Consultas JPA/JPQL y acceso a datos.</td></tr>
+        <tr><td><code>model</code></td><td>Entidades que se convierten en tablas.</td></tr>
+        <tr><td><code>dto</code></td><td>Contrato JSON; evita exponer entidades.</td></tr>
+        <tr><td><code>security</code></td><td>JWT, filtro y reglas de autorización.</td></tr>
+        <tr><td><code>exception</code></td><td>Respuestas de error uniformes.</td></tr>
+        <tr><td><code>config</code></td><td>Datos iniciales de demostración.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tint">
+      <div class="eyebrow">Rutas rápidas</div>
+      <table class="t compact mt2">
+        <tbody>
+          <tr><td>¿Dónde se evita la sobreventa?</td><td><code>ReservaService.java</code> + <code>ReservaRepository.java</code></td></tr>
+          <tr><td>¿Dónde se configura PostgreSQL?</td><td><code>application.properties</code> + <code>docker-compose.yml</code></td></tr>
+          <tr><td>¿Dónde se valida el registro?</td><td><code>RegisterRequestDTO.java</code> + <code>registro.component.ts</code></td></tr>
+          <tr><td>¿Dónde está la seguridad?</td><td><code>SecurityConfig.java</code> + <code>JwtAuthenticationFilter.java</code></td></tr>
+          <tr><td>¿Dónde está el CRUD?</td><td><code>ServicioController.java</code> + <code>ServicioService.java</code></td></tr>
+          <tr><td>¿Dónde se consume la API?</td><td><code>reserva.service.ts</code> + <code>auth.service.ts</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     ARQUITECTURA Y FLUJO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">03</span> · Arquitectura</div>
+  </div>
+
+  <div class="kicker">Vista general</div>
+  <h2>Una petición, cuatro capas<span class="thin">.</span></h2>
+  <p class="lead">Angular no habla con PostgreSQL. Habla con la API; la API habla con JPA; JPA habla con PostgreSQL. Cada capa tiene una responsabilidad y un motivo para existir.</p>
+
+  <svg class="diagram mt3" viewBox="0 0 760 315" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a6a2f"/>
+      </marker>
+      <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+    </defs>
+
+    <!-- Angular -->
+    <rect x="8" y="42" width="196" height="220" rx="14" fill="#eef6f3" stroke="#cfe4dd"/>
+    <text x="24" y="68" font-size="11" font-weight="700" fill="#0b4f5c">ANGULAR 21</text>
+    <text x="24" y="82" font-size="7.5" fill="#61736f">SPA · standalone components</text>
+    <g font-size="7.8" fill="#17343a">
+      <rect x="24" y="96" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="114">Componentes + Signals</text>
+      <rect x="24" y="132" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="150">Reactive Forms + validadores</text>
+      <rect x="24" y="168" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="186">Guards de sesión y rol</text>
+      <rect x="24" y="204" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="222">HttpClient + interceptores</text>
+    </g>
+
+    <!-- Spring -->
+    <rect x="272" y="30" width="242" height="244" rx="14" fill="#0f2a30"/>
+    <text x="288" y="56" font-size="11" font-weight="700" fill="#f4efe3">SPRING BOOT 4</text>
+    <text x="288" y="70" font-size="7.5" fill="#b9cbc7">API REST · stateless · JWT</text>
+    <g font-size="7.6">
+      <rect x="288" y="84" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="99" fill="#e8f1ee" font-weight="700">Controller</text>
+      <text x="300" y="110" fill="#b9cbc7">HTTP, @Valid, ResponseEntity</text>
+      <rect x="288" y="126" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="141" fill="#e8f1ee" font-weight="700">Service</text>
+      <text x="300" y="152" fill="#b9cbc7">reglas, @Transactional, lock</text>
+      <rect x="288" y="168" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="183" fill="#e8f1ee" font-weight="700">Repository</text>
+      <text x="300" y="194" fill="#b9cbc7">JpaRepository + JPQL</text>
+      <rect x="288" y="210" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="225" fill="#e8f1ee" font-weight="700">Entity / DTO</text>
+      <text x="300" y="236" fill="#b9cbc7">tablas ←→ contrato JSON</text>
+    </g>
+
+    <!-- PostgreSQL -->
+    <rect x="556" y="42" width="196" height="220" rx="14" fill="#f7f2e7" stroke="#eadfca"/>
+    <text x="572" y="68" font-size="11" font-weight="700" fill="#0b4f5c">POSTGRESQL 16</text>
+    <text x="572" y="82" font-size="7.5" fill="#61736f">Docker · volumen persistente</text>
+    <g font-size="7.8" fill="#17343a">
+      <rect x="572" y="96" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="114">4 tablas relacionales</text>
+      <rect x="572" y="132" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="150">PK · FK · UNIQUE · CHECK</text>
+      <rect x="572" y="168" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="186">Índices de disponibilidad</text>
+      <rect x="572" y="204" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="222">Transacciones ACID</text>
+    </g>
+
+    <!-- Flechas -->
+    <line x1="204" y1="150" x2="270" y2="150" stroke="#8a6a2f" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="210" y="142" font-size="6.8" fill="#8a6a2f">HTTP/JSON</text>
+    <text x="210" y="166" font-size="6.8" fill="#8a6a2f">Bearer JWT</text>
+    <line x1="514" y1="150" x2="554" y2="150" stroke="#0b4f5c" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <text x="520" y="142" font-size="6.8" fill="#0b4f5c">JDBC</text>
+  </svg>
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Recorrido de una reserva</h4>
+      <div class="steps small">
+        <div class="step">Angular valida el formulario y llama a <code>POST /api/reservas</code>.</div>
+        <div class="step">El controlador recibe el DTO, lo valida y obtiene el email del JWT.</div>
+        <div class="step">El servicio bloquea la suite, revisa solapamientos y calcula el total.</div>
+        <div class="step">El repositorio guarda la reserva; PostgreSQL aplica sus restricciones.</div>
+        <div class="step">La respuesta vuelve como DTO JSON y Angular muestra el código de reserva.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Por qué no todo en el controlador</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><b>Controller</b></td><td>Solo HTTP: rutas, entrada, salida y códigos.</td></tr>
+          <tr><td><b>Service</b></td><td>Reglas que no deben depender de la pantalla.</td></tr>
+          <tr><td><b>Repository</b></td><td>Consultas y persistencia, sin lógica de negocio.</td></tr>
+          <tr><td><b>DTO</b></td><td>Contrato estable; no expone <code>password</code> ni entidades.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     PORTADILLA PARTE 1
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">01</div>
+  <div class="kicker">Parte 1 · 3.5 minutos</div>
+  <h2>Los datos y el<br>modelo.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:135mm;">Antes de hablar de pantallas, veamos dónde viven los datos: PostgreSQL, el modelo relacional, las entidades JPA y las consultas que alimentan la API.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta</span>
+      <b>Cruz</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>PostgreSQL + Docker:</b> contenedor, conexión y persistencia.</li>
+    <li><b>Modelo:</b> cuatro tablas, PK, FK, UNIQUE y CHECK.</li>
+    <li><b>JPA:</b> entidades, relaciones LAZY y repositorios.</li>
+    <li><b>Demo:</b> <code>pgAdmin</code>, <code>\d reservas</code> y datos reales.</li>
+  </ul>
+
+  <div class="part-quote">“PostgreSQL no es un archivo: es la última barrera de integridad.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 1 · Cruz</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     POSTGRESQL + DOCKER
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · PostgreSQL + Docker</div>
+  </div>
+
+  <div class="kicker">Base de datos</div>
+  <h2>PostgreSQL real, no una base de juguete<span class="thin">.</span></h2>
+  <p class="lead">La aplicación usa PostgreSQL 16. Docker solo empaqueta el servidor y pgAdmin; no es un reemplazo de la base. Así el entorno es reproducible: el mismo comando funciona en tu Mac y en la de tus compañeros.</p>
+
+  @@CODE|docker-compose.yml|1|18|2,3,7,8,9,12,13@@
+  @@CODE|src/main/resources/application.properties|12|31|12,13,14,15,27,30@@
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:18%">Recurso</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td><b>Contenedor</b></td><td><code>andes-suites-postgres</code> · imagen <code>postgres:16-alpine</code> · volumen <code>andes_suites_data</code></td></tr>
+      <tr><td><b>Conexión</b></td><td><code>localhost:5432</code> · BD <code>andes_suites</code> · usuario <code>andes</code> / <code>andes123</code></td></tr>
+      <tr><td><b>pgAdmin</b></td><td><code>localhost:5050</code> · <code>admin@andessuites.com</code> / <code>admin123</code> · host <code>postgres</code></td></tr>
+    </tbody>
+  </table>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:34%">Comando</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><code>docker compose up -d</code></td><td>Levanta PostgreSQL y pgAdmin en segundo plano.</td></tr>
+      <tr><td><code>docker compose ps</code></td><td>Muestra si están <i>healthy</i> y los puertos publicados.</td></tr>
+      <tr><td><code>docker compose down -v</code></td><td>Borra contenedores <b>y datos</b>; al volver a subir, <code>DataInitializer</code> repuebla.</td></tr>
+      <tr><td><code>docker exec -it andes-suites-postgres psql -U andes -d andes_suites</code></td><td>Abre psql para ver tablas y ejecutar SQL.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     MODELO RELACIONAL + ENTIDAD
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Modelo y JPA</div>
+  </div>
+
+  <div class="kicker">Modelo de datos</div>
+  <h2>Cuatro tablas, tres relaciones<span class="thin">.</span></h2>
+  <p class="lead">El modelo es pequeño a propósito: una reserva relaciona un usuario con un servicio. La categoría clasifica el servicio. No hay relaciones bidireccionales innecesarias.</p>
+
+  <svg class="diagram mt2" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="crow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 1 1 L 11 6 L 1 11 M 5 1 L 11 6 L 5 11" fill="none" stroke="#8a6a2f" stroke-width="1.4"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="30" width="160" height="118" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+    <text x="22" y="50" font-size="9" font-weight="700" fill="#0b4f5c">USUARIOS</text>
+    <text x="22" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="22" y="80" font-size="7" fill="#17343a">email · varchar(120) UQ</text>
+    <text x="22" y="94" font-size="7" fill="#17343a">password · varchar(100)</text>
+    <text x="22" y="108" font-size="7" fill="#17343a">rol · ADMIN / CLIENTE</text>
+    <text x="22" y="122" font-size="7" fill="#17343a">nombre, apellido, telefono</text>
+
+    <rect x="10" y="168" width="160" height="40" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+    <text x="22" y="185" font-size="9" font-weight="700" fill="#7a5a1e">CATEGORIAS</text>
+    <text x="22" y="199" font-size="7" fill="#17343a">id PK · nombre UQ · descripción</text>
+
+    <rect x="300" y="30" width="160" height="118" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+    <text x="312" y="50" font-size="9" font-weight="700" fill="#7a5a1e">SERVICIOS</text>
+    <text x="312" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="312" y="80" font-size="7" fill="#17343a">nombre · varchar(80) UQ</text>
+    <text x="312" y="94" font-size="7" fill="#17343a">precio · double precision</text>
+    <text x="312" y="108" font-size="7" fill="#17343a">capacidad · integer</text>
+    <text x="312" y="122" font-size="7" fill="#17343a">categoria_id · FK</text>
+
+    <rect x="590" y="30" width="160" height="118" rx="9" fill="#f6dedb" stroke="#9d3e37"/>
+    <text x="602" y="50" font-size="9" font-weight="700" fill="#9d3e37">RESERVAS</text>
+    <text x="602" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="602" y="80" font-size="7" fill="#17343a">fecha_entrada · date</text>
+    <text x="602" y="94" font-size="7" fill="#17343a">fecha_salida · date</text>
+    <text x="602" y="108" font-size="7" fill="#17343a">total · double precision</text>
+    <text x="602" y="122" font-size="7" fill="#17343a">usuario_id · FK · servicio_id · FK</text>
+
+    <line x1="170" y1="188" x2="300" y2="100" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="204" y="150" font-size="7" fill="#8a6a2f">1 categoría → N servicios</text>
+    <polyline points="90,148 90,158 670,158 670,148" fill="none" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="345" y="154" font-size="7" fill="#8a6a2f">1 usuario → N reservas</text>
+    <line x1="460" y1="95" x2="590" y2="95" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="470" y="108" font-size="7" fill="#8a6a2f">1 servicio → N reservas</text>
+  </svg>
+
+  @@CODE|src/main/java/sistemaReserva/model/Reserva.java|9|19|9,10,14,18@@
+  @@CODE|src/main/java/sistemaReserva/model/Reserva.java|40|48|41,42,46,47@@
+
+  <div class="grid2 mt2">
+    <table class="t compact">
+      <thead><tr><th>Anotación</th><th>Qué genera</th></tr></thead>
+      <tbody>
+        <tr><td><code>@Entity</code></td><td>Clase administrada por JPA.</td></tr>
+        <tr><td><code>@Table</code></td><td>Tabla, índices y unique.</td></tr>
+        <tr><td><code>@Id</code></td><td>Clave primaria.</td></tr>
+        <tr><td><code>@GeneratedValue(IDENTITY)</code></td><td>Columna identity de PostgreSQL.</td></tr>
+        <tr><td><code>@ManyToOne(LAZY)</code></td><td>FK que se carga dentro de la transacción.</td></tr>
+        <tr><td><code>@JoinColumn</code></td><td>Nombre de la columna FK y constraint.</td></tr>
+        <tr><td><code>@Check</code></td><td>Restricción real en PostgreSQL.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>Respuesta corta:</b> “Uso <code>ManyToOne</code> porque una reserva pertenece a un usuario y a un servicio. No necesito una lista de reservas dentro de <code>Usuario</code>, así que evito relaciones bidireccionales y consultas accidentales”.
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     PgADMIN / TABLAS REALES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Lo que se ve en pgAdmin</div>
+  </div>
+
+  <div class="kicker">Evidencia en la base</div>
+  <h2>Tablas reales, restricciones reales<span class="thin">.</span></h2>
+  <p class="lead">Esto es lo que debe mostrar Cruz: no un diagrama, sino la base de datos creada por Hibernate y poblada por <code>DataInitializer</code>.</p>
+
+  <div class="code-wrap mt2">
+    <div class="code-head">
+      <span class="path">psql → \d reservas</span><span class="badge">POSTGRES</span>
+    </div>
+    <div class="psql">                    Table "public.reservas"
+ Column         | Type                          | Nullable
+----------------+-------------------------------+----------
+ id             | bigint                        | not null
+ estado         | character varying(20)         | not null
+ fecha_creacion | timestamp(6) without time zone  | not null
+ fecha_entrada  | date                          | not null
+ fecha_salida   | date                          | not null
+ notas          | character varying(500)        |
+ total          | double precision              | not null
+ servicio_id    | bigint                        | not null
+ usuario_id     | bigint                        | not null
+Indexes:
+  "reservas_pkey" PRIMARY KEY, btree (id)
+  "idx_reserva_servicio_fechas" btree (servicio_id, fecha_entrada, fecha_salida)
+  "idx_reserva_usuario" btree (usuario_id)
+Check constraints:
+  "reservas_check" CHECK (fecha_salida > fecha_entrada AND total >= 0
+    AND estado IN ('CONFIRMADA','CANCELADA'))
+Foreign-key constraints:
+  "fk_reserva_servicio" FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+  "fk_reserva_usuario" FOREIGN KEY (usuario_id) REFERENCES usuarios(id)</div>
+  </div>
+
+  <div class="grid2 mt2">
+    <div class="stack">
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Suite</th><th class="num">Precio</th><th class="num">Cap.</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Suite Cordillera</td><td class="num">320</td><td class="num">2</td></tr>
+          <tr><td>2</td><td>Suite Andina</td><td class="num">480</td><td class="num">3</td></tr>
+          <tr><td>3</td><td>Suite Cumbre Presidencial</td><td class="num">750</td><td class="num">4</td></tr>
+          <tr><td>4</td><td>Circuito Spa &amp; Aguas Termales</td><td class="num">150</td><td class="num">2</td></tr>
+          <tr><td>5</td><td>Cena Degustación de Altura</td><td class="num">120</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Usuario</th><th>Rol</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>admin@andessuites.com</td><td><span class="pill dark">ADMIN</span></td></tr>
+          <tr><td>2</td><td>cliente@andessuites.com</td><td><span class="pill teal">CLIENTE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack">
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Entrada</th><th>Salida</th><th class="num">Total</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>30/11/2026</td><td>03/12/2026</td><td class="num">1440</td><td><span class="pill green">CONFIRMADA</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout teal">
+        <b>Datos reales:</b> estas filas salen de PostgreSQL, no de un mock. Si reinicias el backend, se mantienen; si haces <code>down -v</code>, <code>DataInitializer</code> vuelve a sembrar.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3 mt3">
+    <div class="card tint">
+      <h4>1. Mostrar tablas</h4>
+      <p class="small"><code>\dt</code> → categorias, reservas, servicios, usuarios. Son 4 tablas, no 20.</p>
+    </div>
+    <div class="card tint">
+      <h4>2. Mostrar restricciones</h4>
+      <p class="small"><code>\d reservas</code> → PK, FK, índices y <code>CHECK</code>. Eso es lo que H2 no refleja igual.</p>
+    </div>
+    <div class="card tint">
+      <h4>3. Mostrar datos</h4>
+      <p class="small"><code>SELECT * FROM servicios;</code> y <code>SELECT * FROM reservas;</code>. Los datos persisten al reiniciar.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Si el profesor pregunta “¿por qué no se ve la tabla en pgAdmin?”</b> La respuesta es el host: pgAdmin corre dentro de Docker, así que el servidor se registra con host <code>postgres</code>, puerto <code>5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>. Si usas pgAdmin Desktop, el host es <code>localhost</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     REPOSITORIOS / JPQL
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Repositorios y JPQL</div>
+  </div>
+
+  <div class="kicker">Acceso a datos</div>
+  <h2>El puente entre Java y SQL<span class="thin">.</span></h2>
+  <p class="lead">Spring Data JPA crea la implementación del repositorio. Tú solo declaras la interfaz; Hibernate traduce JPQL a SQL y enlaza los parámetros. Eso evita concatenar cadenas y previene inyección SQL.</p>
+
+  @@CODE|src/main/java/sistemaReserva/repository/ServicioRepository.java|44|60|46,48,49,53,54,58@@
+  @@CODE|src/main/java/sistemaReserva/repository/ReservaRepository.java|22|33|24,27,28,31@@
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Consulta derivada vs JPQL</h4>
+      <table class="t compact">
+        <thead><tr><th>Tipo</th><th>Ejemplo real</th><th>Quién la escribe</th></tr></thead>
+        <tbody>
+          <tr><td><b>Derivada</b></td><td><code>findByEmail</code>, <code>findByDisponibleTrue</code>, <code>existsByServicioId</code></td><td>Spring genera el SQL por el nombre del método.</td></tr>
+          <tr><td><b>JPQL</b></td><td><code>buscarDisponiblesEnRango</code>, <code>findReservasActivasPorServicio</code></td><td>Se escribe con entidades y campos, no con tablas.</td></tr>
+          <tr><td><b>Nativa</b></td><td>No se usa en este proyecto.</td><td>Sería SQL puro de PostgreSQL.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>¿Qué hace <code>NOT EXISTS</code>?</h4>
+      <p class="small">Devuelve las suites disponibles que <b>no</b> tienen ninguna reserva activa que se cruce con el rango pedido. Es el filtro del catálogo: “muéstrame lo que puedo reservar entre estas fechas”.</p>
+      <div class="callout teal mt2">
+        <b>Parámetros:</b> <code>:fechaEntrada</code> y <code>:fechaSalida</code> no se pegan al SQL; Hibernate los envía como parámetros preparados. Eso es seguridad, no solo estilo.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>

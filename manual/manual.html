@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de exposición — Andes Suites</title>
+  <meta name="author" content="Luis Escobedo, Cruz, Sebastián">
+  <meta name="description" content="Manual visual de código, PostgreSQL, JPA, Spring Boot, REST y Angular para la exposición del sistema de reservas Andes Suites.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<section class="page cover">
+  <svg class="cover-logo" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C9A66B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 58 L22 30 L34 46 L50 18 L68 58 Z"/>
+      <path d="M50 18 L58 30 L62 26 L68 34" fill="#C9A66B" stroke="none" opacity="0.35"/>
+      <line x1="2" y1="58.5" x2="70" y2="58.5"/>
+    </g>
+    <circle cx="14" cy="20" r="3" fill="#C9A66B" stroke="none"/>
+    <text x="82" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="2" fill="#C9A66B">Andes</text>
+    <text x="82" y="63" font-family="Arial, sans-serif" font-size="13" letter-spacing="7" fill="#F5F1E8">SUITES</text>
+  </svg>
+
+  <div class="kicker">Manual de exposición · Ingeniería de software</div>
+  <h1>Un sistema de reservas<br><em>sin sobreventa.</em></h1>
+  <p class="sub">Cómo se conectan Angular, Spring Boot, JPA y PostgreSQL en el proyecto <b>Andes Suites</b>, con el código real, sus archivos y las preguntas que puede hacer el jurado.</p>
+
+  <div class="meta">
+    <div>Proyecto<b>Sistema de Reservas — Andes Suites</b></div>
+    <div>Stack<b>Spring Boot 4 · PostgreSQL 16 · Angular 21</b></div>
+  </div>
+
+  <div class="authors">
+    <div class="author">
+      <span>Parte 1</span>
+      <b>Cruz</b>
+      <small>PostgreSQL, JPA y modelo de datos</small>
+    </div>
+    <div class="author">
+      <span>Parte 2</span>
+      <b>Sebastián</b>
+      <small>REST, seguridad y Angular</small>
+    </div>
+    <div class="author">
+      <span>Parte 3 · cierre</span>
+      <b>Luis</b>
+      <small>Lógica de reservas y concurrencia</small>
+    </div>
+  </div>
+
+  <svg class="mountains" viewBox="0 0 800 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 260 L0 190 L95 105 L170 170 L255 70 L360 185 L455 115 L560 200 L650 95 L745 175 L800 135 L800 260 Z" fill="#132f36"/>
+    <path d="M0 260 L0 220 L110 165 L210 215 L315 150 L420 225 L530 165 L640 225 L735 175 L800 210 L800 260 Z" fill="#0d252b"/>
+    <path d="M0 260 L0 242 L120 210 L250 238 L390 205 L520 240 L650 212 L800 240 L800 260 Z" fill="#091b20"/>
+    <g fill="#C9A66B" opacity="0.5">
+      <circle cx="118" cy="55" r="1.6"/><circle cx="300" cy="38" r="1.2"/>
+      <circle cx="520" cy="62" r="1.5"/><circle cx="690" cy="44" r="1.3"/>
+      <circle cx="760" cy="88" r="1.1"/>
+    </g>
+  </svg>
+
+  <div class="cover-foot">
+    <span>Exposición · diciembre 2026</span>
+    <span>github.com/luisdev20/reserva-hotel</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     CÓMO USAR / REPARTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">Inicio</span> · Cómo leer y repartir</div>
+  </div>
+
+  <div class="kicker">Antes de empezar</div>
+  <h2>Tres voces, una sola historia<span class="thin">.</span></h2>
+  <p class="lead">La exposición se divide en tres partes de 3–4 minutos. Cada uno domina su bloque, pero todos deben poder responder una pregunta básica de los otros dos. El hilo conductor es siempre el mismo: <b>una reserva no puede pisar a otra</b>.</p>
+
+  <table class="t mt3">
+    <thead>
+      <tr><th style="width:8%">Parte</th><th style="width:12%">Quién</th><th style="width:8%">Min</th><th style="width:32%">Tema central</th><th>Archivos que debe señalar</th><th style="width:10%">Nivel</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1</b></td><td><b>Cruz</b></td><td>3.5</td>
+        <td>PostgreSQL, Docker, modelo relacional, entidades JPA y repositorios.</td>
+        <td><code>docker-compose.yml</code>, <code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
+        <td><span class="pill teal">Base</span></td>
+      </tr>
+      <tr>
+        <td><b>2</b></td><td><b>Sebastián</b></td><td>3.5</td>
+        <td>API REST, CRUD, DTOs, validaciones, JWT y consumo desde Angular.</td>
+        <td><code>controller/*.java</code>, <code>dto/*.java</code>, <code>security/*.java</code>, <code>frontend/src/app/**</code></td>
+        <td><span class="pill gold">Intermedio</span></td>
+      </tr>
+      <tr>
+        <td><b>3</b></td><td><b>Luis</b></td><td>4.5</td>
+        <td>Lógica de reservas, solapamiento, bloqueo pesimista, transacciones, cancelación y cierre.</td>
+        <td><code>ReservaService.java</code>, <code>ReservaRepository.java</code>, <code>ServicioRepository.java</code>, <code>Reserva.java</code></td>
+        <td><span class="pill red">Alto</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid3 mt4">
+    <div class="card tint">
+      <div class="eyebrow">Cruz · entrada</div>
+      <p class="mt2"><b>“Antes de hablar de pantallas, veamos dónde viven los datos y por qué PostgreSQL es la última barrera de integridad.”</b></p>
+      <p class="small">Cierra con: “Con las tablas y entidades listas, Sebastián explica cómo se exponen por REST y cómo las consume Angular.”</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Sebastián · entrada</div>
+      <p class="mt2"><b>“La API no expone entidades: expone DTOs, valida con Bean Validation y protege cada ruta con JWT y roles.”</b></p>
+      <p class="small">Cierra con: “Con la API y la seguridad claras, Luis entra en la parte más delicada: evitar que dos personas reserven la misma suite.”</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Luis · entrada</div>
+      <p class="mt2"><b>“El corazón del sistema es una transacción con bloqueo: si dos personas intentan reservar a la vez, una espera y la segunda recibe 409.”</b></p>
+      <p class="small">Cierra con: “Eso es todo: datos íntegros, API segura y una regla de negocio que no se puede burlar desde el frontend.”</p>
+    </div>
+  </div>
+
+  <div class="callout mt4">
+    <b>Ruta de estudio recomendada:</b> 1) lee tu parte y sigue el código en el IDE; 2) practica tu demo en voz alta; 3) memoriza 8 preguntas de tu bloque; 4) repasa las preguntas cruzadas del final. Si el profesor pide un archivo, usa el mapa de la página siguiente.
+  </div>
+
+  <div class="grid4 mt4">
+    <div class="card tint">
+      <div class="eyebrow">01 · Datos</div>
+      <p class="small mt2"><b>PostgreSQL + JPA.</b> Tablas, relaciones, restricciones y repositorios. Es la base de todo.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">02 · API</div>
+      <p class="small mt2"><b>Spring Boot + REST.</b> CRUD, DTOs, validación, JWT y consumo desde Angular.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">03 · Lógica</div>
+      <p class="small mt2"><b>Reservas.</b> Solapamiento, bloqueo pesimista, total y cancelación.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">04 · Cierre</div>
+      <p class="small mt2"><b>Demo + preguntas.</b> Guion de 12 minutos, banco de preguntas y checklist.</p>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     EL SISTEMA EN UNA PÁGINA
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">01</span> · El sistema en una página</div>
+  </div>
+
+  <div class="kicker">Producto</div>
+  <h2>Qué se puede demostrar<span class="thin"> en vivo.</span></h2>
+  <p class="lead">Andes Suites es una SPA Angular con una API REST en Spring Boot y PostgreSQL. El cliente ve disponibilidad real; el administrador gestiona el catálogo; el backend impide la sobreventa.</p>
+
+  <div class="split-wide mt3">
+    <div>
+      <img class="shot" src="catalogo.png" alt="Catálogo de suites de Andes Suites">
+      <div class="shot-cap">Captura real del catálogo en <span class="mono">localhost:4200</span>. El filtro de fechas consulta la disponibilidad al backend; no es un dato decorativo.</div>
+    </div>
+    <div class="stack">
+      <div class="kpi"><b>4</b><span>Tablas en PostgreSQL</span></div>
+      <div class="kpi"><b>2</b><span>Roles: ADMIN y CLIENTE</span></div>
+      <div class="kpi"><b>16</b><span>Pruebas de integración</span></div>
+      <div class="kpi"><b>0</b><span>Sobreventas permitidas</span></div>
+    </div>
+  </div>
+
+  <div class="grid2 mt4">
+    <div class="card">
+      <h4>Flujo del cliente</h4>
+      <ul class="clean small">
+        <li>Catálogo público y filtro por precio o fechas.</li>
+        <li>Calendario bloquea días pasados y ocupados.</li>
+        <li>Pago simulado y creación de la reserva.</li>
+        <li>“Mis reservas”: consulta y cancelación antes del check-in.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Flujo del administrador</h4>
+      <ul class="clean small">
+        <li>Login con JWT y rol <span class="mono">ADMIN</span>.</li>
+        <li>CRUD de suites y servicios.</li>
+        <li>Listado de todas las reservas y usuarios.</li>
+        <li>No puede borrar una suite con reservas: la marca como no disponible.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="t mt3 compact">
+    <thead><tr><th style="width:20%">Capa</th><th style="width:30%">Tecnología</th><th>Responsabilidad</th></tr></thead>
+    <tbody>
+      <tr><td><b>Frontend</b></td><td>Angular 21, TypeScript, Reactive Forms, Signals</td><td>Pantallas, validaciones de UX, guards, interceptor JWT y consumo de la API.</td></tr>
+      <tr><td><b>Backend</b></td><td>Spring Boot 4, Spring MVC, Spring Security, Spring Data JPA</td><td>Endpoints REST, reglas de negocio, seguridad y transacciones.</td></tr>
+      <tr><td><b>Base de datos</b></td><td>PostgreSQL 16 en Docker + pgAdmin</td><td>Persistencia, claves foráneas, restricciones CHECK/UNIQUE e índices.</td></tr>
+      <tr><td><b>Pruebas</b></td><td>JUnit + Spring Boot Test; H2 solo en tests</td><td>16 pruebas de integración que no dependen de PostgreSQL.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     MAPA DEL PROYECTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">02</span> · Mapa del código</div>
+  </div>
+
+  <div class="kicker">Ubicación</div>
+  <h2>Dónde está cada cosa<span class="thin">.</span></h2>
+  <p class="lead">Si el profesor dice “muéstrame dónde…”, esta página es tu índice. Las rutas son las reales del repositorio; no hay carpetas inventadas.</p>
+
+  <div class="tree mt2" style="font-size:6.6pt;"><span class="dir">sistemaReserva/</span>
+├── <span class="key">pom.xml</span>                     <span class="soft">dependencias</span>
+├── <span class="key">docker-compose.yml</span>          <span class="soft">PostgreSQL + pgAdmin</span>
+├── <span class="dir">src/main/java/sistemaReserva/</span>
+│   ├── SistemaReservaApplication.java
+│   ├── <span class="dir">config/</span>    DataInitializer.java
+│   ├── <span class="dir">controller/</span> Auth, Categoria, Reserva, Servicio
+│   ├── <span class="dir">dto/</span>       Request/Response + Categoria
+│   ├── <span class="dir">exception/</span> GlobalExceptionHandler.java
+│   ├── <span class="dir">model/</span>     Usuario, Categoria, Servicio, Reserva
+│   ├── <span class="dir">repository/</span> 4 interfaces JpaRepository
+│   ├── <span class="dir">security/</span>  JwtUtil, JwtAuthenticationFilter, SecurityConfig
+│   └── <span class="dir">service/</span>   Usuario, Servicio, Reserva
+├── <span class="dir">src/main/resources/</span>
+│   └── <span class="key">application.properties</span>    <span class="soft">conexión PostgreSQL</span>
+├── <span class="dir">src/test/</span>
+│   ├── java/.../SistemaReservaApplicationTests.java
+│   └── resources/application.properties   <span class="soft">H2 solo tests</span>
+└── <span class="dir">frontend/</span>
+    ├── <span class="dir">src/app/core/</span>
+    │   ├── <span class="dir">guards/</span>       auth, admin, guest
+    │   ├── <span class="dir">interceptors/</span> auth, error
+    │   ├── <span class="dir">models/</span>       models.ts
+    │   ├── <span class="dir">services/</span>     auth, reserva, toast
+    │   └── <span class="dir">validators/</span>   fechas y contraseñas
+    ├── <span class="dir">src/app/features/</span>
+    │   ├── <span class="dir">admin/</span>        panel CRUD
+    │   ├── <span class="dir">auth/</span>         login y registro
+    │   ├── <span class="dir">catalogo/</span>     suites + calendario
+    │   ├── <span class="dir">nosotros/</span>     historia
+    │   └── <span class="dir">reservas/</span>     wizard y mis reservas
+    ├── src/app/<span class="key">app.routes.ts</span>      <span class="soft">rutas + guards</span>
+    ├── src/app/<span class="key">app.config.ts</span>      <span class="soft">HttpClient + interceptores</span>
+    └── src/environments/environment.ts <span class="soft">URL de la API</span></div>
+
+  <div class="grid2 mt3">
+    <table class="t compact">
+      <thead><tr><th>Carpeta</th><th>Qué contiene</th></tr></thead>
+      <tbody>
+        <tr><td><code>controller</code></td><td>Entrada HTTP, rutas, códigos de estado.</td></tr>
+        <tr><td><code>service</code></td><td>Reglas de negocio y transacciones.</td></tr>
+        <tr><td><code>repository</code></td><td>Consultas JPA/JPQL y acceso a datos.</td></tr>
+        <tr><td><code>model</code></td><td>Entidades que se convierten en tablas.</td></tr>
+        <tr><td><code>dto</code></td><td>Contrato JSON; evita exponer entidades.</td></tr>
+        <tr><td><code>security</code></td><td>JWT, filtro y reglas de autorización.</td></tr>
+        <tr><td><code>exception</code></td><td>Respuestas de error uniformes.</td></tr>
+        <tr><td><code>config</code></td><td>Datos iniciales de demostración.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tint">
+      <div class="eyebrow">Rutas rápidas</div>
+      <table class="t compact mt2">
+        <tbody>
+          <tr><td>¿Dónde se evita la sobreventa?</td><td><code>ReservaService.java</code> + <code>ReservaRepository.java</code></td></tr>
+          <tr><td>¿Dónde se configura PostgreSQL?</td><td><code>application.properties</code> + <code>docker-compose.yml</code></td></tr>
+          <tr><td>¿Dónde se valida el registro?</td><td><code>RegisterRequestDTO.java</code> + <code>registro.component.ts</code></td></tr>
+          <tr><td>¿Dónde está la seguridad?</td><td><code>SecurityConfig.java</code> + <code>JwtAuthenticationFilter.java</code></td></tr>
+          <tr><td>¿Dónde está el CRUD?</td><td><code>ServicioController.java</code> + <code>ServicioService.java</code></td></tr>
+          <tr><td>¿Dónde se consume la API?</td><td><code>reserva.service.ts</code> + <code>auth.service.ts</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     ARQUITECTURA Y FLUJO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">03</span> · Arquitectura</div>
+  </div>
+
+  <div class="kicker">Vista general</div>
+  <h2>Una petición, cuatro capas<span class="thin">.</span></h2>
+  <p class="lead">Angular no habla con PostgreSQL. Habla con la API; la API habla con JPA; JPA habla con PostgreSQL. Cada capa tiene una responsabilidad y un motivo para existir.</p>
+
+  <svg class="diagram mt3" viewBox="0 0 760 315" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a6a2f"/>
+      </marker>
+      <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+    </defs>
+
+    <!-- Angular -->
+    <rect x="8" y="42" width="196" height="220" rx="14" fill="#eef6f3" stroke="#cfe4dd"/>
+    <text x="24" y="68" font-size="11" font-weight="700" fill="#0b4f5c">ANGULAR 21</text>
+    <text x="24" y="82" font-size="7.5" fill="#61736f">SPA · standalone components</text>
+    <g font-size="7.8" fill="#17343a">
+      <rect x="24" y="96" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="114">Componentes + Signals</text>
+      <rect x="24" y="132" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="150">Reactive Forms + validadores</text>
+      <rect x="24" y="168" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="186">Guards de sesión y rol</text>
+      <rect x="24" y="204" width="164" height="28" rx="7" fill="#fff" stroke="#d7e4df"/>
+      <text x="36" y="222">HttpClient + interceptores</text>
+    </g>
+
+    <!-- Spring -->
+    <rect x="272" y="30" width="242" height="244" rx="14" fill="#0f2a30"/>
+    <text x="288" y="56" font-size="11" font-weight="700" fill="#f4efe3">SPRING BOOT 4</text>
+    <text x="288" y="70" font-size="7.5" fill="#b9cbc7">API REST · stateless · JWT</text>
+    <g font-size="7.6">
+      <rect x="288" y="84" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="99" fill="#e8f1ee" font-weight="700">Controller</text>
+      <text x="300" y="110" fill="#b9cbc7">HTTP, @Valid, ResponseEntity</text>
+      <rect x="288" y="126" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="141" fill="#e8f1ee" font-weight="700">Service</text>
+      <text x="300" y="152" fill="#b9cbc7">reglas, @Transactional, lock</text>
+      <rect x="288" y="168" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="183" fill="#e8f1ee" font-weight="700">Repository</text>
+      <text x="300" y="194" fill="#b9cbc7">JpaRepository + JPQL</text>
+      <rect x="288" y="210" width="210" height="34" rx="7" fill="#143f47" stroke="#2d6a72"/>
+      <text x="300" y="225" fill="#e8f1ee" font-weight="700">Entity / DTO</text>
+      <text x="300" y="236" fill="#b9cbc7">tablas ←→ contrato JSON</text>
+    </g>
+
+    <!-- PostgreSQL -->
+    <rect x="556" y="42" width="196" height="220" rx="14" fill="#f7f2e7" stroke="#eadfca"/>
+    <text x="572" y="68" font-size="11" font-weight="700" fill="#0b4f5c">POSTGRESQL 16</text>
+    <text x="572" y="82" font-size="7.5" fill="#61736f">Docker · volumen persistente</text>
+    <g font-size="7.8" fill="#17343a">
+      <rect x="572" y="96" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="114">4 tablas relacionales</text>
+      <rect x="572" y="132" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="150">PK · FK · UNIQUE · CHECK</text>
+      <rect x="572" y="168" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="186">Índices de disponibilidad</text>
+      <rect x="572" y="204" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
+      <text x="584" y="222">Transacciones ACID</text>
+    </g>
+
+    <!-- Flechas -->
+    <line x1="204" y1="150" x2="270" y2="150" stroke="#8a6a2f" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="210" y="142" font-size="6.8" fill="#8a6a2f">HTTP/JSON</text>
+    <text x="210" y="166" font-size="6.8" fill="#8a6a2f">Bearer JWT</text>
+    <line x1="514" y1="150" x2="554" y2="150" stroke="#0b4f5c" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <text x="520" y="142" font-size="6.8" fill="#0b4f5c">JDBC</text>
+  </svg>
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Recorrido de una reserva</h4>
+      <div class="steps small">
+        <div class="step">Angular valida el formulario y llama a <code>POST /api/reservas</code>.</div>
+        <div class="step">El controlador recibe el DTO, lo valida y obtiene el email del JWT.</div>
+        <div class="step">El servicio bloquea la suite, revisa solapamientos y calcula el total.</div>
+        <div class="step">El repositorio guarda la reserva; PostgreSQL aplica sus restricciones.</div>
+        <div class="step">La respuesta vuelve como DTO JSON y Angular muestra el código de reserva.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Por qué no todo en el controlador</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><b>Controller</b></td><td>Solo HTTP: rutas, entrada, salida y códigos.</td></tr>
+          <tr><td><b>Service</b></td><td>Reglas que no deben depender de la pantalla.</td></tr>
+          <tr><td><b>Repository</b></td><td>Consultas y persistencia, sin lógica de negocio.</td></tr>
+          <tr><td><b>DTO</b></td><td>Contrato estable; no expone <code>password</code> ni entidades.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
+</section>
+
+<!-- ============================================================
+     PORTADILLA PARTE 1
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">01</div>
+  <div class="kicker">Parte 1 · 3.5 minutos</div>
+  <h2>Los datos y el<br>modelo.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:135mm;">Antes de hablar de pantallas, veamos dónde viven los datos: PostgreSQL, el modelo relacional, las entidades JPA y las consultas que alimentan la API.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta</span>
+      <b>Cruz</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>PostgreSQL + Docker:</b> contenedor, conexión y persistencia.</li>
+    <li><b>Modelo:</b> cuatro tablas, PK, FK, UNIQUE y CHECK.</li>
+    <li><b>JPA:</b> entidades, relaciones LAZY y repositorios.</li>
+    <li><b>Demo:</b> <code>pgAdmin</code>, <code>\d reservas</code> y datos reales.</li>
+  </ul>
+
+  <div class="part-quote">“PostgreSQL no es un archivo: es la última barrera de integridad.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 1 · Cruz</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     POSTGRESQL + DOCKER
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · PostgreSQL + Docker</div>
+  </div>
+
+  <div class="kicker">Base de datos</div>
+  <h2>PostgreSQL real, no una base de juguete<span class="thin">.</span></h2>
+  <p class="lead">La aplicación usa PostgreSQL 16. Docker solo empaqueta el servidor y pgAdmin; no es un reemplazo de la base. Así el entorno es reproducible: el mismo comando funciona en tu Mac y en la de tus compañeros.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="docker-compose.yml">docker-compose.yml · líneas 1–18</span><span class="badge">YAML</span></div><div class="code" data-lang="conf"><div class="cl"><span class="ln">1</span><span class="lc">services:</span></div><div class="cl hl"><span class="ln">2</span><span class="lc">  postgres:</span></div><div class="cl hl"><span class="ln">3</span><span class="lc">    image: postgres:16-alpine</span></div><div class="cl"><span class="ln">4</span><span class="lc">    container_name: andes-suites-postgres</span></div><div class="cl"><span class="ln">5</span><span class="lc">    restart: unless-stopped</span></div><div class="cl"><span class="ln">6</span><span class="lc">    environment:</span></div><div class="cl hl"><span class="ln">7</span><span class="lc">      POSTGRES_DB: andes_suites</span></div><div class="cl hl"><span class="ln">8</span><span class="lc">      POSTGRES_USER: andes</span></div><div class="cl hl"><span class="ln">9</span><span class="lc">      POSTGRES_PASSWORD: andes123</span></div><div class="cl"><span class="ln">10</span><span class="lc">    ports:</span></div><div class="cl"><span class="ln">11</span><span class="lc">      - "5432:5432"</span></div><div class="cl hl"><span class="ln">12</span><span class="lc">    volumes:</span></div><div class="cl hl"><span class="ln">13</span><span class="lc">      - andes_suites_data:/var/lib/postgresql/data</span></div><div class="cl"><span class="ln">14</span><span class="lc">    healthcheck:</span></div><div class="cl"><span class="ln">15</span><span class="lc">      test: ["CMD-SHELL", "pg_isready -U andes -d andes_suites"]</span></div><div class="cl"><span class="ln">16</span><span class="lc">      interval: 5s</span></div><div class="cl"><span class="ln">17</span><span class="lc">      timeout: 5s</span></div><div class="cl"><span class="ln">18</span><span class="lc">      retries: 10</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/resources/application.properties">src/main/resources/application.properties · líneas 12–31</span><span class="badge">PROPS</span></div><div class="code" data-lang="conf"><div class="cl hl"><span class="ln">12</span><span class="lc">spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/andes_suites}</span></div><div class="cl hl"><span class="ln">13</span><span class="lc">spring.datasource.username=${DB_USER:andes}</span></div><div class="cl hl"><span class="ln">14</span><span class="lc">spring.datasource.password=${DB_PASSWORD:andes123}</span></div><div class="cl hl"><span class="ln">15</span><span class="lc">spring.datasource.driver-class-name=org.postgresql.Driver</span></div><div class="cl"><span class="ln">16</span><span class="lc"></span></div><div class="cl"><span class="ln">17</span><span class="lc"># Pool de conexiones HikariCP (configuracion recomendada)</span></div><div class="cl"><span class="ln">18</span><span class="lc">spring.datasource.hikari.maximum-pool-size=10</span></div><div class="cl"><span class="ln">19</span><span class="lc">spring.datasource.hikari.minimum-idle=2</span></div><div class="cl"><span class="ln">20</span><span class="lc">spring.datasource.hikari.connection-timeout=30000</span></div><div class="cl"><span class="ln">21</span><span class="lc"></span></div><div class="cl"><span class="ln">22</span><span class="lc"># ==========================================================</span></div><div class="cl"><span class="ln">23</span><span class="lc"># JPA / Hibernate</span></div><div class="cl"><span class="ln">24</span><span class="lc"># ddl-auto=update crea y actualiza las tablas automaticamente.</span></div><div class="cl"><span class="ln">25</span><span class="lc"># En produccion real se usaria Flyway/Liquibase con ddl-auto=validate.</span></div><div class="cl"><span class="ln">26</span><span class="lc"># ==========================================================</span></div><div class="cl hl"><span class="ln">27</span><span class="lc">spring.jpa.hibernate.ddl-auto=update</span></div><div class="cl"><span class="ln">28</span><span class="lc">spring.jpa.show-sql=true</span></div><div class="cl"><span class="ln">29</span><span class="lc">spring.jpa.properties.hibernate.format_sql=true</span></div><div class="cl hl"><span class="ln">30</span><span class="lc">spring.jpa.open-in-view=false</span></div><div class="cl"><span class="ln">31</span><span class="lc">spring.jpa.properties.hibernate.jdbc.time_zone=UTC</span></div></div></div>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:18%">Recurso</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td><b>Contenedor</b></td><td><code>andes-suites-postgres</code> · imagen <code>postgres:16-alpine</code> · volumen <code>andes_suites_data</code></td></tr>
+      <tr><td><b>Conexión</b></td><td><code>localhost:5432</code> · BD <code>andes_suites</code> · usuario <code>andes</code> / <code>andes123</code></td></tr>
+      <tr><td><b>pgAdmin</b></td><td><code>localhost:5050</code> · <code>admin@andessuites.com</code> / <code>admin123</code> · host <code>postgres</code></td></tr>
+    </tbody>
+  </table>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:34%">Comando</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><code>docker compose up -d</code></td><td>Levanta PostgreSQL y pgAdmin en segundo plano.</td></tr>
+      <tr><td><code>docker compose ps</code></td><td>Muestra si están <i>healthy</i> y los puertos publicados.</td></tr>
+      <tr><td><code>docker compose down -v</code></td><td>Borra contenedores <b>y datos</b>; al volver a subir, <code>DataInitializer</code> repuebla.</td></tr>
+      <tr><td><code>docker exec -it andes-suites-postgres psql -U andes -d andes_suites</code></td><td>Abre psql para ver tablas y ejecutar SQL.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     MODELO RELACIONAL + ENTIDAD
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Modelo y JPA</div>
+  </div>
+
+  <div class="kicker">Modelo de datos</div>
+  <h2>Cuatro tablas, tres relaciones<span class="thin">.</span></h2>
+  <p class="lead">El modelo es pequeño a propósito: una reserva relaciona un usuario con un servicio. La categoría clasifica el servicio. No hay relaciones bidireccionales innecesarias.</p>
+
+  <svg class="diagram mt2" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="crow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 1 1 L 11 6 L 1 11 M 5 1 L 11 6 L 5 11" fill="none" stroke="#8a6a2f" stroke-width="1.4"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="30" width="160" height="118" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+    <text x="22" y="50" font-size="9" font-weight="700" fill="#0b4f5c">USUARIOS</text>
+    <text x="22" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="22" y="80" font-size="7" fill="#17343a">email · varchar(120) UQ</text>
+    <text x="22" y="94" font-size="7" fill="#17343a">password · varchar(100)</text>
+    <text x="22" y="108" font-size="7" fill="#17343a">rol · ADMIN / CLIENTE</text>
+    <text x="22" y="122" font-size="7" fill="#17343a">nombre, apellido, telefono</text>
+
+    <rect x="10" y="168" width="160" height="40" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+    <text x="22" y="185" font-size="9" font-weight="700" fill="#7a5a1e">CATEGORIAS</text>
+    <text x="22" y="199" font-size="7" fill="#17343a">id PK · nombre UQ · descripción</text>
+
+    <rect x="300" y="30" width="160" height="118" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+    <text x="312" y="50" font-size="9" font-weight="700" fill="#7a5a1e">SERVICIOS</text>
+    <text x="312" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="312" y="80" font-size="7" fill="#17343a">nombre · varchar(80) UQ</text>
+    <text x="312" y="94" font-size="7" fill="#17343a">precio · double precision</text>
+    <text x="312" y="108" font-size="7" fill="#17343a">capacidad · integer</text>
+    <text x="312" y="122" font-size="7" fill="#17343a">categoria_id · FK</text>
+
+    <rect x="590" y="30" width="160" height="118" rx="9" fill="#f6dedb" stroke="#9d3e37"/>
+    <text x="602" y="50" font-size="9" font-weight="700" fill="#9d3e37">RESERVAS</text>
+    <text x="602" y="66" font-size="7" fill="#17343a">id · bigint PK</text>
+    <text x="602" y="80" font-size="7" fill="#17343a">fecha_entrada · date</text>
+    <text x="602" y="94" font-size="7" fill="#17343a">fecha_salida · date</text>
+    <text x="602" y="108" font-size="7" fill="#17343a">total · double precision</text>
+    <text x="602" y="122" font-size="7" fill="#17343a">usuario_id · FK · servicio_id · FK</text>
+
+    <line x1="170" y1="188" x2="300" y2="100" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="204" y="150" font-size="7" fill="#8a6a2f">1 categoría → N servicios</text>
+    <polyline points="90,148 90,158 670,158 670,148" fill="none" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="345" y="154" font-size="7" fill="#8a6a2f">1 usuario → N reservas</text>
+    <line x1="460" y1="95" x2="590" y2="95" stroke="#8a6a2f" stroke-width="1.5" marker-end="url(#crow)"/>
+    <text x="470" y="108" font-size="7" fill="#8a6a2f">1 servicio → N reservas</text>
+  </svg>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/model/Reserva.java">.../model/Reserva.java · líneas 9–19</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl hl"><span class="ln">9</span><span class="lc">@Entity</span></div><div class="cl hl"><span class="ln">10</span><span class="lc">@Table(name = "reservas", indexes = {</span></div><div class="cl"><span class="ln">11</span><span class="lc">        @Index(name = "idx_reserva_servicio_fechas", columnList = "servicio_id, fecha_entrada, fecha_salida"),</span></div><div class="cl"><span class="ln">12</span><span class="lc">        @Index(name = "idx_reserva_usuario", columnList = "usuario_id")</span></div><div class="cl"><span class="ln">13</span><span class="lc">})</span></div><div class="cl hl"><span class="ln">14</span><span class="lc">@Check(constraints = "fecha_salida &gt; fecha_entrada AND total &gt;= 0 AND estado IN ('CONFIRMADA', 'CANCELADA')")</span></div><div class="cl"><span class="ln">15</span><span class="lc">public class Reserva {</span></div><div class="cl"><span class="ln">16</span><span class="lc"></span></div><div class="cl"><span class="ln">17</span><span class="lc">    @Id</span></div><div class="cl hl"><span class="ln">18</span><span class="lc">    @GeneratedValue(strategy = GenerationType.IDENTITY)</span></div><div class="cl"><span class="ln">19</span><span class="lc">    private Long id;</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/model/Reserva.java">.../model/Reserva.java · líneas 40–48</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">40</span><span class="lc">    // Relación ManyToOne con Usuario. Lazy: el DTO se arma dentro de la transacción.</span></div><div class="cl hl"><span class="ln">41</span><span class="lc">    @ManyToOne(fetch = FetchType.LAZY, optional = false)</span></div><div class="cl hl"><span class="ln">42</span><span class="lc">    @JoinColumn(name = "usuario_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reserva_usuario"))</span></div><div class="cl"><span class="ln">43</span><span class="lc">    private Usuario usuario;</span></div><div class="cl"><span class="ln">44</span><span class="lc"></span></div><div class="cl"><span class="ln">45</span><span class="lc">    // Relación ManyToOne con Servicio</span></div><div class="cl hl"><span class="ln">46</span><span class="lc">    @ManyToOne(fetch = FetchType.LAZY, optional = false)</span></div><div class="cl hl"><span class="ln">47</span><span class="lc">    @JoinColumn(name = "servicio_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reserva_servicio"))</span></div><div class="cl"><span class="ln">48</span><span class="lc">    private Servicio servicio;</span></div></div></div>
+
+  <div class="grid2 mt2">
+    <table class="t compact">
+      <thead><tr><th>Anotación</th><th>Qué genera</th></tr></thead>
+      <tbody>
+        <tr><td><code>@Entity</code></td><td>Clase administrada por JPA.</td></tr>
+        <tr><td><code>@Table</code></td><td>Tabla, índices y unique.</td></tr>
+        <tr><td><code>@Id</code></td><td>Clave primaria.</td></tr>
+        <tr><td><code>@GeneratedValue(IDENTITY)</code></td><td>Columna identity de PostgreSQL.</td></tr>
+        <tr><td><code>@ManyToOne(LAZY)</code></td><td>FK que se carga dentro de la transacción.</td></tr>
+        <tr><td><code>@JoinColumn</code></td><td>Nombre de la columna FK y constraint.</td></tr>
+        <tr><td><code>@Check</code></td><td>Restricción real en PostgreSQL.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>Respuesta corta:</b> “Uso <code>ManyToOne</code> porque una reserva pertenece a un usuario y a un servicio. No necesito una lista de reservas dentro de <code>Usuario</code>, así que evito relaciones bidireccionales y consultas accidentales”.
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     PgADMIN / TABLAS REALES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Lo que se ve en pgAdmin</div>
+  </div>
+
+  <div class="kicker">Evidencia en la base</div>
+  <h2>Tablas reales, restricciones reales<span class="thin">.</span></h2>
+  <p class="lead">Esto es lo que debe mostrar Cruz: no un diagrama, sino la base de datos creada por Hibernate y poblada por <code>DataInitializer</code>.</p>
+
+  <div class="code-wrap mt2">
+    <div class="code-head">
+      <span class="path">psql → \d reservas</span><span class="badge">POSTGRES</span>
+    </div>
+    <div class="psql">                    Table "public.reservas"
+ Column         | Type                          | Nullable
+----------------+-------------------------------+----------
+ id             | bigint                        | not null
+ estado         | character varying(20)         | not null
+ fecha_creacion | timestamp(6) without time zone  | not null
+ fecha_entrada  | date                          | not null
+ fecha_salida   | date                          | not null
+ notas          | character varying(500)        |
+ total          | double precision              | not null
+ servicio_id    | bigint                        | not null
+ usuario_id     | bigint                        | not null
+Indexes:
+  "reservas_pkey" PRIMARY KEY, btree (id)
+  "idx_reserva_servicio_fechas" btree (servicio_id, fecha_entrada, fecha_salida)
+  "idx_reserva_usuario" btree (usuario_id)
+Check constraints:
+  "reservas_check" CHECK (fecha_salida > fecha_entrada AND total >= 0
+    AND estado IN ('CONFIRMADA','CANCELADA'))
+Foreign-key constraints:
+  "fk_reserva_servicio" FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+  "fk_reserva_usuario" FOREIGN KEY (usuario_id) REFERENCES usuarios(id)</div>
+  </div>
+
+  <div class="grid2 mt2">
+    <div class="stack">
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Suite</th><th class="num">Precio</th><th class="num">Cap.</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Suite Cordillera</td><td class="num">320</td><td class="num">2</td></tr>
+          <tr><td>2</td><td>Suite Andina</td><td class="num">480</td><td class="num">3</td></tr>
+          <tr><td>3</td><td>Suite Cumbre Presidencial</td><td class="num">750</td><td class="num">4</td></tr>
+          <tr><td>4</td><td>Circuito Spa &amp; Aguas Termales</td><td class="num">150</td><td class="num">2</td></tr>
+          <tr><td>5</td><td>Cena Degustación de Altura</td><td class="num">120</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Usuario</th><th>Rol</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>admin@andessuites.com</td><td><span class="pill dark">ADMIN</span></td></tr>
+          <tr><td>2</td><td>cliente@andessuites.com</td><td><span class="pill teal">CLIENTE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack">
+      <table class="t compact">
+        <thead><tr><th>id</th><th>Entrada</th><th>Salida</th><th class="num">Total</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>30/11/2026</td><td>03/12/2026</td><td class="num">1440</td><td><span class="pill green">CONFIRMADA</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout teal">
+        <b>Datos reales:</b> estas filas salen de PostgreSQL, no de un mock. Si reinicias el backend, se mantienen; si haces <code>down -v</code>, <code>DataInitializer</code> vuelve a sembrar.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3 mt3">
+    <div class="card tint">
+      <h4>1. Mostrar tablas</h4>
+      <p class="small"><code>\dt</code> → categorias, reservas, servicios, usuarios. Son 4 tablas, no 20.</p>
+    </div>
+    <div class="card tint">
+      <h4>2. Mostrar restricciones</h4>
+      <p class="small"><code>\d reservas</code> → PK, FK, índices y <code>CHECK</code>. Eso es lo que H2 no refleja igual.</p>
+    </div>
+    <div class="card tint">
+      <h4>3. Mostrar datos</h4>
+      <p class="small"><code>SELECT * FROM servicios;</code> y <code>SELECT * FROM reservas;</code>. Los datos persisten al reiniciar.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Si el profesor pregunta “¿por qué no se ve la tabla en pgAdmin?”</b> La respuesta es el host: pgAdmin corre dentro de Docker, así que el servidor se registra con host <code>postgres</code>, puerto <code>5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>. Si usas pgAdmin Desktop, el host es <code>localhost</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     REPOSITORIOS / JPQL
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · Repositorios y JPQL</div>
+  </div>
+
+  <div class="kicker">Acceso a datos</div>
+  <h2>El puente entre Java y SQL<span class="thin">.</span></h2>
+  <p class="lead">Spring Data JPA crea la implementación del repositorio. Tú solo declaras la interfaz; Hibernate traduce JPQL a SQL y enlaza los parámetros. Eso evita concatenar cadenas y previene inyección SQL.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/repository/ServicioRepository.java">.../repository/ServicioRepository.java · líneas 44–60</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">44</span><span class="lc">    // Consulta JPQL: servicios disponibles que no se cruzan con ninguna reserva activa.</span></div><div class="cl"><span class="ln">45</span><span class="lc">    // Es la base del filtro "disponibles entre estas fechas".</span></div><div class="cl hl"><span class="ln">46</span><span class="lc">    @Query("""</span></div><div class="cl"><span class="ln">47</span><span class="lc">            SELECT s FROM Servicio s</span></div><div class="cl hl"><span class="ln">48</span><span class="lc">            WHERE s.disponible = true</span></div><div class="cl hl"><span class="ln">49</span><span class="lc">              AND NOT EXISTS (</span></div><div class="cl"><span class="ln">50</span><span class="lc">                  SELECT r FROM Reserva r</span></div><div class="cl"><span class="ln">51</span><span class="lc">                  WHERE r.servicio = s</span></div><div class="cl"><span class="ln">52</span><span class="lc">                    AND r.estado &lt;&gt; 'CANCELADA'</span></div><div class="cl hl"><span class="ln">53</span><span class="lc">                    AND r.fechaEntrada &lt; :fechaSalida</span></div><div class="cl hl"><span class="ln">54</span><span class="lc">                    AND r.fechaSalida &gt; :fechaEntrada</span></div><div class="cl"><span class="ln">55</span><span class="lc">              )</span></div><div class="cl"><span class="ln">56</span><span class="lc">            ORDER BY s.precio ASC</span></div><div class="cl"><span class="ln">57</span><span class="lc">            """)</span></div><div class="cl hl"><span class="ln">58</span><span class="lc">    List&lt;Servicio&gt; buscarDisponiblesEnRango(</span></div><div class="cl"><span class="ln">59</span><span class="lc">            @Param("fechaEntrada") LocalDate fechaEntrada,</span></div><div class="cl"><span class="ln">60</span><span class="lc">            @Param("fechaSalida") LocalDate fechaSalida);</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/repository/ReservaRepository.java">.../repository/ReservaRepository.java · líneas 22–33</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">22</span><span class="lc">    // Consulta JPQL: rangos activos de un servicio desde una fecha.</span></div><div class="cl"><span class="ln">23</span><span class="lc">    // Se usa para pintar los días ocupados en el calendario.</span></div><div class="cl hl"><span class="ln">24</span><span class="lc">    @Query("""</span></div><div class="cl"><span class="ln">25</span><span class="lc">            SELECT r FROM Reserva r</span></div><div class="cl"><span class="ln">26</span><span class="lc">            WHERE r.servicio.id = :servicioId</span></div><div class="cl hl"><span class="ln">27</span><span class="lc">              AND r.estado &lt;&gt; 'CANCELADA'</span></div><div class="cl hl"><span class="ln">28</span><span class="lc">              AND r.fechaSalida &gt;= :desde</span></div><div class="cl"><span class="ln">29</span><span class="lc">            ORDER BY r.fechaEntrada ASC</span></div><div class="cl"><span class="ln">30</span><span class="lc">            """)</span></div><div class="cl hl"><span class="ln">31</span><span class="lc">    List&lt;Reserva&gt; findReservasActivasPorServicio(</span></div><div class="cl"><span class="ln">32</span><span class="lc">            @Param("servicioId") Long servicioId,</span></div><div class="cl"><span class="ln">33</span><span class="lc">            @Param("desde") LocalDate desde);</span></div></div></div>
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Consulta derivada vs JPQL</h4>
+      <table class="t compact">
+        <thead><tr><th>Tipo</th><th>Ejemplo real</th><th>Quién la escribe</th></tr></thead>
+        <tbody>
+          <tr><td><b>Derivada</b></td><td><code>findByEmail</code>, <code>findByDisponibleTrue</code>, <code>existsByServicioId</code></td><td>Spring genera el SQL por el nombre del método.</td></tr>
+          <tr><td><b>JPQL</b></td><td><code>buscarDisponiblesEnRango</code>, <code>findReservasActivasPorServicio</code></td><td>Se escribe con entidades y campos, no con tablas.</td></tr>
+          <tr><td><b>Nativa</b></td><td>No se usa en este proyecto.</td><td>Sería SQL puro de PostgreSQL.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>¿Qué hace <code>NOT EXISTS</code>?</h4>
+      <p class="small">Devuelve las suites disponibles que <b>no</b> tienen ninguna reserva activa que se cruce con el rango pedido. Es el filtro del catálogo: “muéstrame lo que puedo reservar entre estas fechas”.</p>
+      <div class="callout teal mt2">
+        <b>Parámetros:</b> <code>:fechaEntrada</code> y <code>:fechaSalida</code> no se pegan al SQL; Hibernate los envía como parámetros preparados. Eso es seguridad, no solo estilo.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+<!-- ============================================================
+     PORTADILLA PARTE 2
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">02</div>
+  <div class="kicker">Parte 2 · 3.5 minutos</div>
+  <h2>La API y la puerta<br>de entrada.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:135mm;">Cómo Spring Boot recibe una petición HTTP, valida los datos, aplica seguridad y devuelve JSON; y cómo Angular consume esa API sin repetir lógica.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta</span>
+      <b>Sebastián</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>Capas y CRUD:</b> Controller → Service → Repository.</li>
+    <li><b>DTOs y validación:</b> Bean Validation + reglas de negocio + errores uniformes.</li>
+    <li><b>REST y JWT:</b> verbos, códigos, roles, stateless.</li>
+    <li><b>Angular:</b> rutas, guards, signals, interceptores y formularios.</li>
+  </ul>
+
+  <div class="part-quote">“La API no expone entidades: expone contratos.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 2 · Sebastián</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPRING BOOT: CAPAS + CRUD
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Spring Boot y CRUD</div>
+  </div>
+
+  <div class="kicker">Spring Boot</div>
+  <h2>El CRUD, pero con reglas<span class="thin">.</span></h2>
+  <p class="lead">El controlador solo traduce HTTP. El servicio decide; el repositorio persiste. Por eso el CRUD de servicios no se limita a <code>save()</code>: valida duplicados y protege el historial de reservas.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/controller/ServicioController.java">.../controller/ServicioController.java · líneas 26–45</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">26</span><span class="lc">    // 1. Listar todos los servicios (o solo disponibles con ?soloDisponibles=true)</span></div><div class="cl hl"><span class="ln">27</span><span class="lc">    @GetMapping</span></div><div class="cl hl"><span class="ln">28</span><span class="lc">    public ResponseEntity&lt;List&lt;ServicioDTO&gt;&gt; listar(</span></div><div class="cl hl"><span class="ln">29</span><span class="lc">            @RequestParam(required = false, defaultValue = "false") boolean soloDisponibles) {</span></div><div class="cl"><span class="ln">30</span><span class="lc">        List&lt;ServicioDTO&gt; servicios = soloDisponibles</span></div><div class="cl"><span class="ln">31</span><span class="lc">                ? servicioService.listarDisponibles()</span></div><div class="cl"><span class="ln">32</span><span class="lc">                : servicioService.listarTodos();</span></div><div class="cl hl"><span class="ln">33</span><span class="lc">        return ResponseEntity.ok(servicios);</span></div><div class="cl"><span class="ln">34</span><span class="lc">    }</span></div><div class="cl"><span class="ln">35</span><span class="lc"></span></div><div class="cl"><span class="ln">36</span><span class="lc">    // 2. Obtener un servicio por ID</span></div><div class="cl hl"><span class="ln">37</span><span class="lc">    @GetMapping("/{id}")</span></div><div class="cl hl"><span class="ln">38</span><span class="lc">    public ResponseEntity&lt;?&gt; obtenerPorId(@PathVariable Long id) {</span></div><div class="cl"><span class="ln">39</span><span class="lc">        try {</span></div><div class="cl hl"><span class="ln">40</span><span class="lc">            ServicioDTO servicio = servicioService.obtenerPorId(id);</span></div><div class="cl"><span class="ln">41</span><span class="lc">            return ResponseEntity.ok(servicio);</span></div><div class="cl"><span class="ln">42</span><span class="lc">        } catch (IllegalArgumentException e) {</span></div><div class="cl"><span class="ln">43</span><span class="lc">            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", e.getMessage()));</span></div><div class="cl"><span class="ln">44</span><span class="lc">        }</span></div><div class="cl"><span class="ln">45</span><span class="lc">    }</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/service/ServicioService.java">.../service/ServicioService.java · líneas 106–131</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">106</span><span class="lc">    // Crear un nuevo servicio</span></div><div class="cl hl"><span class="ln">107</span><span class="lc">    @Transactional</span></div><div class="cl"><span class="ln">108</span><span class="lc">    public ServicioDTO crear(ServicioDTO dto) {</span></div><div class="cl"><span class="ln">109</span><span class="lc">        validarDatosServicio(dto);</span></div><div class="cl"><span class="ln">110</span><span class="lc"></span></div><div class="cl"><span class="ln">111</span><span class="lc">        String nombre = dto.getNombre().trim();</span></div><div class="cl hl"><span class="ln">112</span><span class="lc">        if (servicioRepository.existsByNombreIgnoreCase(nombre)) {</span></div><div class="cl"><span class="ln">113</span><span class="lc">            throw new IllegalArgumentException("Ya existe un servicio con el nombre: " + nombre);</span></div><div class="cl"><span class="ln">114</span><span class="lc">        }</span></div><div class="cl"><span class="ln">115</span><span class="lc"></span></div><div class="cl"><span class="ln">116</span><span class="lc">        Categoria categoria = categoriaRepository.findById(dto.getCategoriaId())</span></div><div class="cl"><span class="ln">117</span><span class="lc">                .orElseThrow(() -&gt; new IllegalArgumentException("Categoría no encontrada con ID: " + dto.getCategoriaId()));</span></div><div class="cl"><span class="ln">118</span><span class="lc"></span></div><div class="cl hl"><span class="ln">119</span><span class="lc">        Servicio servicio = new Servicio(</span></div><div class="cl"><span class="ln">120</span><span class="lc">                nombre,</span></div><div class="cl"><span class="ln">121</span><span class="lc">                normalizarTexto(dto.getDescripcion()),</span></div><div class="cl"><span class="ln">122</span><span class="lc">                dto.getPrecio(),</span></div><div class="cl"><span class="ln">123</span><span class="lc">                dto.getCapacidad() != null ? dto.getCapacidad() : 2,</span></div><div class="cl"><span class="ln">124</span><span class="lc">                normalizarTexto(dto.getImagenUrl()),</span></div><div class="cl"><span class="ln">125</span><span class="lc">                dto.getDisponible() != null ? dto.getDisponible() : true,</span></div><div class="cl"><span class="ln">126</span><span class="lc">                categoria</span></div><div class="cl"><span class="ln">127</span><span class="lc">        );</span></div><div class="cl"><span class="ln">128</span><span class="lc"></span></div><div class="cl hl"><span class="ln">129</span><span class="lc">        Servicio guardado = servicioRepository.save(servicio);</span></div><div class="cl"><span class="ln">130</span><span class="lc">        return convertirADTO(guardado);</span></div><div class="cl"><span class="ln">131</span><span class="lc">    }</span></div></div></div>
+
+  <table class="t mt3 compact">
+    <thead><tr><th style="width:9%">Verbo</th><th style="width:25%">Ruta</th><th style="width:25%">Método Java</th><th>Qué hace</th><th style="width:13%">Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios</code></td><td><code>listar()</code></td><td>Lista todo o solo disponibles con <code>?soloDisponibles=true</code>.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/{id}</code></td><td><code>obtenerPorId()</code></td><td>Detalle de una suite o servicio.</td><td>200 / 404</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/buscar</code></td><td><code>buscar()</code></td><td>Filtra por precio, texto o fechas.</td><td>200 / 400</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/servicios</code></td><td><code>crear()</code></td><td>Crea una suite; valida nombre único y categoría.</td><td>201 / 400</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/servicios/{id}</code></td><td><code>actualizar()</code></td><td>Actualiza datos y categoría.</td><td>200 / 400</td></tr>
+      <tr><td><span class="pill red">DELETE</span></td><td><code>/api/servicios/{id}</code></td><td><code>eliminar()</code></td><td>Borra solo si no tiene reservas; si tiene, 409.</td><td>200 / 409</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     DTOS / VALIDACIÓN / ERRORES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · DTOs y validación</div>
+  </div>
+
+  <div class="kicker">Contrato y validación</div>
+  <h2>Validar antes de guardar<span class="thin">.</span></h2>
+  <p class="lead">Bean Validation se ejecuta con <code>@Valid</code> antes de entrar al método. Si falla, el controlador ni siquiera toca el servicio. Pero las reglas que dependen de la base —email único, solapamiento— viven en el servicio.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/dto/RegisterRequestDTO.java">.../dto/RegisterRequestDTO.java · líneas 8–30</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">8</span><span class="lc">// DTO para recibir los datos de registro de un usuario</span></div><div class="cl"><span class="ln">9</span><span class="lc">public class RegisterRequestDTO {</span></div><div class="cl"><span class="ln">10</span><span class="lc"></span></div><div class="cl hl"><span class="ln">11</span><span class="lc">    @NotBlank(message = "El nombre es requerido")</span></div><div class="cl hl"><span class="ln">12</span><span class="lc">    @Size(min = 2, max = 60, message = "El nombre debe tener entre 2 y 60 caracteres")</span></div><div class="cl hl"><span class="ln">13</span><span class="lc">    @Pattern(regexp = "^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\\s]+$", message = "El nombre solo puede contener letras y espacios")</span></div><div class="cl"><span class="ln">14</span><span class="lc">    private String nombre;</span></div><div class="cl"><span class="ln">15</span><span class="lc"></span></div><div class="cl"><span class="ln">16</span><span class="lc">    @Size(max = 60, message = "El apellido no puede superar los 60 caracteres")</span></div><div class="cl"><span class="ln">17</span><span class="lc">    @Pattern(regexp = "^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\\s]+$", message = "El apellido solo puede contener letras y espacios")</span></div><div class="cl"><span class="ln">18</span><span class="lc">    private String apellido;</span></div><div class="cl"><span class="ln">19</span><span class="lc"></span></div><div class="cl hl"><span class="ln">20</span><span class="lc">    @NotBlank(message = "El email es requerido")</span></div><div class="cl hl"><span class="ln">21</span><span class="lc">    @Email(message = "El formato de correo no es valido")</span></div><div class="cl hl"><span class="ln">22</span><span class="lc">    @Size(max = 120, message = "El email no puede superar los 120 caracteres")</span></div><div class="cl"><span class="ln">23</span><span class="lc">    private String email;</span></div><div class="cl"><span class="ln">24</span><span class="lc"></span></div><div class="cl hl"><span class="ln">25</span><span class="lc">    @NotBlank(message = "La contraseña es requerida")</span></div><div class="cl hl"><span class="ln">26</span><span class="lc">    @Size(min = 6, max = 72, message = "La contraseña debe tener entre 6 y 72 caracteres")</span></div><div class="cl"><span class="ln">27</span><span class="lc">    private String password;</span></div><div class="cl"><span class="ln">28</span><span class="lc"></span></div><div class="cl hl"><span class="ln">29</span><span class="lc">    @Pattern(regexp = "^[0-9]{9}$", message = "El teléfono debe tener exactamente 9 dígitos")</span></div><div class="cl"><span class="ln">30</span><span class="lc">    private String telefono;</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/dto/ReservaDTO.java">.../dto/ReservaDTO.java · líneas 10–26</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">10</span><span class="lc">// DTO para solicitar la creación de una reserva</span></div><div class="cl"><span class="ln">11</span><span class="lc">public class ReservaDTO {</span></div><div class="cl"><span class="ln">12</span><span class="lc"></span></div><div class="cl hl"><span class="ln">13</span><span class="lc">    @NotNull(message = "El ID del servicio es obligatorio")</span></div><div class="cl hl"><span class="ln">14</span><span class="lc">    @Positive(message = "El ID del servicio debe ser un número positivo")</span></div><div class="cl"><span class="ln">15</span><span class="lc">    private Long servicioId;</span></div><div class="cl"><span class="ln">16</span><span class="lc"></span></div><div class="cl hl"><span class="ln">17</span><span class="lc">    @NotNull(message = "La fecha de entrada es obligatoria")</span></div><div class="cl hl"><span class="ln">18</span><span class="lc">    @FutureOrPresent(message = "La fecha de entrada no puede ser en el pasado")</span></div><div class="cl"><span class="ln">19</span><span class="lc">    private LocalDate fechaEntrada;</span></div><div class="cl"><span class="ln">20</span><span class="lc"></span></div><div class="cl hl"><span class="ln">21</span><span class="lc">    @NotNull(message = "La fecha de salida es obligatoria")</span></div><div class="cl hl"><span class="ln">22</span><span class="lc">    @Future(message = "La fecha de salida debe ser posterior a hoy")</span></div><div class="cl"><span class="ln">23</span><span class="lc">    private LocalDate fechaSalida;</span></div><div class="cl"><span class="ln">24</span><span class="lc"></span></div><div class="cl hl"><span class="ln">25</span><span class="lc">    @Size(max = 500, message = "Las notas no pueden superar los 500 caracteres")</span></div><div class="cl"><span class="ln">26</span><span class="lc">    private String notas;</span></div></div></div>
+
+  <table class="t mt2 compact">
+    <thead><tr><th>Regla</th><th>Angular</th><th>Backend</th><th>PostgreSQL</th><th>Quién manda</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>required + email</td><td>@Email</td><td>UNIQUE, NOT NULL</td><td>PostgreSQL</td></tr>
+      <tr><td>Contraseña</td><td>min/max length</td><td>@Size 6–72</td><td>hash varchar(100)</td><td>Bean Validation</td></tr>
+      <tr><td>Fechas</td><td>validador de rango</td><td>@FutureOrPresent + servicio</td><td>CHECK</td><td>Servicio</td></tr>
+      <tr><td>Sobreventa</td><td>calendario bloquea</td><td>consulta + lock</td><td>transacción e índices</td><td>Servicio</td></tr>
+      <tr><td>Precio</td><td>min(1)</td><td>@Positive</td><td>CHECK precio &gt; 0</td><td>PostgreSQL</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout mt2">
+    <b>Pregunta probable:</b> “¿Qué pasa si el frontend se salta la validación?” — Nada grave: el backend vuelve a validar con Bean Validation, el servicio aplica las reglas de negocio y PostgreSQL rechaza lo que viole un <code>CHECK</code> o un <code>UNIQUE</code>. El frontend solo mejora la experiencia.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     MANEJO DE ERRORES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Errores uniformes</div>
+  </div>
+
+  <div class="kicker">Excepciones</div>
+  <h2>Un solo formato de error<span class="thin">.</span></h2>
+  <p class="lead">Angular no debería adivinar si el error viene de validación, de permisos o de la base. <code>GlobalExceptionHandler</code> centraliza la traducción a un JSON uniforme.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/exception/GlobalExceptionHandler.java">.../exception/GlobalExceptionHandler.java · líneas 19–45</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl hl"><span class="ln">19</span><span class="lc">    @ExceptionHandler(MethodArgumentNotValidException.class)</span></div><div class="cl"><span class="ln">20</span><span class="lc">    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; manejarValidacion(MethodArgumentNotValidException ex) {</span></div><div class="cl"><span class="ln">21</span><span class="lc">        String mensaje = ex.getBindingResult().getFieldErrors().stream()</span></div><div class="cl"><span class="ln">22</span><span class="lc">                .findFirst()</span></div><div class="cl"><span class="ln">23</span><span class="lc">                .map(error -&gt; error.getField() + ": " + error.getDefaultMessage())</span></div><div class="cl"><span class="ln">24</span><span class="lc">                .orElse("Los datos enviados no son válidos");</span></div><div class="cl"><span class="ln">25</span><span class="lc"></span></div><div class="cl"><span class="ln">26</span><span class="lc">        return ResponseEntity.badRequest().body(Map.of("error", mensaje));</span></div><div class="cl"><span class="ln">27</span><span class="lc">    }</span></div><div class="cl"><span class="ln">28</span><span class="lc"></span></div><div class="cl"><span class="ln">29</span><span class="lc">    @ExceptionHandler(HttpMessageNotReadableException.class)</span></div><div class="cl"><span class="ln">30</span><span class="lc">    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; manejarFormatoInvalido(HttpMessageNotReadableException ex) {</span></div><div class="cl"><span class="ln">31</span><span class="lc">        return ResponseEntity.status(HttpStatus.BAD_REQUEST)</span></div><div class="cl"><span class="ln">32</span><span class="lc">                .body(Map.of("error", "El formato de los datos enviados no es válido. Revisa las fechas."));</span></div><div class="cl"><span class="ln">33</span><span class="lc">    }</span></div><div class="cl"><span class="ln">34</span><span class="lc"></span></div><div class="cl"><span class="ln">35</span><span class="lc">    // Errores de reglas de negocio o datos duplicados detectados en los servicios.</span></div><div class="cl hl"><span class="ln">36</span><span class="lc">    @ExceptionHandler(IllegalArgumentException.class)</span></div><div class="cl"><span class="ln">37</span><span class="lc">    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; manejarArgumentoInvalido(IllegalArgumentException ex) {</span></div><div class="cl"><span class="ln">38</span><span class="lc">        return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));</span></div><div class="cl"><span class="ln">39</span><span class="lc">    }</span></div><div class="cl"><span class="ln">40</span><span class="lc"></span></div><div class="cl"><span class="ln">41</span><span class="lc">    // Conflictos: sobreventa, cancelación fuera de plazo, servicio con reservas, etc.</span></div><div class="cl hl"><span class="ln">42</span><span class="lc">    @ExceptionHandler(IllegalStateException.class)</span></div><div class="cl"><span class="ln">43</span><span class="lc">    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; manejarEstadoInvalido(IllegalStateException ex) {</span></div><div class="cl"><span class="ln">44</span><span class="lc">        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", ex.getMessage()));</span></div><div class="cl"><span class="ln">45</span><span class="lc">    }</span></div></div></div>
+
+  <div class="split mt2">
+    <div class="card tint">
+      <h4>Contrato de error</h4>
+      <div class="psql" style="border-radius:7px;font-size:6.9pt;line-height:1.45;">HTTP 400
+{
+  "error": "notas: Las notas no pueden
+            superar los 500 caracteres"
+}
+
+HTTP 409
+{
+  "error": "La suite ya está reservada
+            en el rango de fechas..."
+}</div>
+    </div>
+    <table class="t compact">
+      <thead><tr><th>Excepción</th><th>HTTP</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>MethodArgumentNotValid</code></td><td><b>400</b></td><td>Campo inválido</td></tr>
+        <tr><td><code>IllegalArgumentException</code></td><td><b>400</b></td><td>Dato de negocio inválido</td></tr>
+        <tr><td><code>IllegalStateException</code></td><td><b>409</b></td><td>Suite ocupada / ya cancelada</td></tr>
+        <tr><td><code>SecurityException</code></td><td><b>403</b></td><td>No es el dueño</td></tr>
+        <tr><td><code>DataIntegrityViolation</code></td><td><b>409</b></td><td>UNIQUE / CHECK / FK</td></tr>
+        <tr><td><code>HttpMessageNotReadable</code></td><td><b>400</b></td><td>JSON o fecha mal formada</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout mt2">
+    <b>Pregunta probable:</b> “¿Por qué no devuelves el stack trace?” — Porque filtraría detalles internos. El usuario recibe un mensaje útil; el detalle técnico queda en los logs del servidor.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     REST: CONTRATO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · API REST</div>
+  </div>
+
+  <div class="kicker">REST</div>
+  <h2>Recursos, verbos y códigos<span class="thin">.</span></h2>
+  <p class="lead">La API es stateless: no guarda sesión. Cada petición protegida lleva su JWT. El recurso está en la URL y la acción en el verbo HTTP.</p>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:8%">Verbo</th><th style="width:30%">Ruta</th><th style="width:22%">Acceso</th><th>Qué devuelve</th><th style="width:12%">Éxito</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/auth/register</code></td><td>Público</td><td>Usuario creado + token JWT.</td><td>201</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/auth/login</code></td><td>Público</td><td>Token + datos de sesión.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/auth/perfil</code></td><td>Autenticado</td><td>Perfil sin contraseña.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/auth/usuarios</code></td><td>ADMIN</td><td>Listado de usuarios.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios</code></td><td>Público</td><td>Catálogo completo o disponible.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/buscar</code></td><td>Público</td><td>Filtro por precio, texto o fechas.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/{id}/ocupacion</code></td><td>Público</td><td>Rangos ocupados para el calendario.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/servicios</code></td><td>ADMIN</td><td>Suite creada.</td><td>201</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/servicios/{id}</code></td><td>ADMIN</td><td>Suite actualizada.</td><td>200</td></tr>
+      <tr><td><span class="pill red">DELETE</span></td><td><code>/api/servicios/{id}</code></td><td>ADMIN</td><td>Mensaje de eliminación.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/categorias</code></td><td>Público</td><td>Categorías para el formulario.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/reservas</code></td><td>Autenticado</td><td>Reserva creada con total.</td><td>201</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/reservas/mis-reservas</code></td><td>Autenticado</td><td>Reservas del usuario.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/reservas</code></td><td>ADMIN</td><td>Todas las reservas.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/reservas/{id}/cancelar</code></td><td>Dueño o ADMIN</td><td>Reserva en estado CANCELADA.</td><td>200</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Códigos que debes defender</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><b>200</b></td><td>Consulta o actualización correcta.</td></tr>
+          <tr><td><b>201</b></td><td>Recurso creado (usuario, suite, reserva).</td></tr>
+          <tr><td><b>400</b></td><td>Datos inválidos o fechas incorrectas.</td></tr>
+          <tr><td><b>401</b></td><td>Falta token o expiró.</td></tr>
+          <tr><td><b>403</b></td><td>Token válido, pero sin rol suficiente.</td></tr>
+          <tr><td><b>404</b></td><td>El recurso no existe.</td></tr>
+          <tr><td><b>409</b></td><td>Conflicto: suite ocupada, reserva ya cancelada, suite con reservas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>Qué significa “stateless”</h4>
+      <p class="small">El servidor no guarda una sesión en memoria. El estado viaja en el JWT: email y rol. Eso permite escalar y evita <code>JSESSIONID</code>.</p>
+      <div class="callout teal mt2">
+        <b>CSRF deshabilitado</b> porque no usamos cookies de sesión. Si usáramos cookies, tendríamos que volver a activarlo.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     REST: EJEMPLOS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · REST en acción</div>
+  </div>
+
+  <div class="kicker">Prueba en vivo</div>
+  <h2>Un login y una reserva por HTTP<span class="thin">.</span></h2>
+  <p class="lead">Si el frontend falla, la API se puede demostrar con <code>curl</code>. Esto también sirve para explicar que Angular es solo un cliente más.</p>
+
+  <div class="code-wrap mt2">
+    <div class="code-head"><span class="path">Terminal · login + reserva</span><span class="badge">BASH</span></div>
+    <div class="psql" style="border-radius:0 0 9px 9px;font-size:6.7pt;line-height:1.5;">TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"cliente@andessuites.com","password":"cliente123"}' \
+  | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+
+curl -X POST http://localhost:8080/api/reservas \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"servicioId":1,"fechaEntrada":"2026-12-10","fechaSalida":"2026-12-12"}'
+
+# 201 Created
+{"id":2,"servicioNombre":"Suite Cordillera","total":640.0,"estado":"CONFIRMADA"}</div>
+  </div>
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <span class="pill green">201</span>
+      <h4 class="mt2">Reserva creada</h4>
+      <p class="small">El backend calcula el total: 2 noches × 320 = 640. No confía en el total que envíe el cliente.</p>
+    </div>
+    <div class="card">
+      <span class="pill red">409</span>
+      <h4 class="mt2">Suite ocupada</h4>
+      <p class="small"><code>{"error":"La suite ya está reservada..."}</code> La transacción y el lock impiden la sobreventa.</p>
+    </div>
+    <div class="card">
+      <span class="pill red">400</span>
+      <h4 class="mt2">Datos inválidos</h4>
+      <p class="small"><code>{"error":"notas: Las notas no pueden superar..."}</code> Bean Validation respondió antes del servicio.</p>
+    </div>
+  </div>
+
+  <div class="split mt3">
+    <div class="card tint">
+      <h4>Autenticación vs autorización</h4>
+      <p class="small"><b>Autenticación:</b> quién eres. Ocurre en el login y se prueba con el JWT.</p>
+      <p class="small"><b>Autorización:</b> qué puedes hacer. Ocurre en <code>SecurityConfig</code> con <code>hasRole("ADMIN")</code> y en los guards de Angular.</p>
+    </div>
+    <div class="card">
+      <h4>Regla de oro</h4>
+      <p class="small">El frontend puede ocultar un botón, pero la seguridad real está en el backend. Si alguien llama directamente a la API con un token de cliente, recibe <b>403</b> en las rutas de administración.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Pregunta probable:</b> “¿Por qué el login devuelve 200 y el registro 201?” — Porque el login no crea un recurso: autentica y devuelve un token. El registro sí crea un usuario, por eso <code>201 Created</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     JWT / SEGURIDAD
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · JWT y roles</div>
+  </div>
+
+  <div class="kicker">Seguridad</div>
+  <h2>Un token, dos roles, cero sesiones<span class="thin">.</span></h2>
+  <p class="lead">El login genera un JWT firmado con HS256. El token lleva el email y el rol. En cada petición, un filtro lo valida y coloca la autenticación en el <code>SecurityContext</code>.</p>
+
+  <svg class="diagram mt2" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="jarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+    </defs>
+    <g font-size="7.3">
+      <rect x="8" y="42" width="125" height="58" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="20" y="62" font-weight="700" fill="#0b4f5c">1. Login</text>
+      <text x="20" y="76">Angular envía</text>
+      <text x="20" y="88">email + password</text>
+
+      <rect x="178" y="42" width="145" height="58" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="190" y="62" font-weight="700" fill="#7a5a1e">2. Token</text>
+      <text x="190" y="76">JwtUtil firma</text>
+      <text x="190" y="88">sub=email · rol</text>
+
+      <rect x="368" y="42" width="145" height="58" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="380" y="62" font-weight="700" fill="#0b4f5c">3. Storage</text>
+      <text x="380" y="76">Angular guarda</text>
+      <text x="380" y="88">el token</text>
+
+      <rect x="558" y="42" width="190" height="58" rx="9" fill="#0f2a30"/>
+      <text x="570" y="62" font-weight="700" fill="#f4efe3">4. Cada petición</text>
+      <text x="570" y="76" fill="#b9cbc7">Authorization: Bearer…</text>
+      <text x="570" y="88" fill="#b9cbc7">Filtro → SecurityContext</text>
+    </g>
+    <line x1="133" y1="71" x2="176" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <line x1="323" y1="71" x2="366" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <line x1="513" y1="71" x2="556" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <text x="80" y="145" font-size="7" fill="#61736f">El token expira en 24 h (86 400 000 ms). Si expira, la API responde 401.</text>
+  </svg>
+
+  <div class="mt2">
+    <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/security/SecurityConfig.java">.../security/SecurityConfig.java · líneas 52–86</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">52</span><span class="lc">        http</span></div><div class="cl"><span class="ln">53</span><span class="lc">                // Deshabilitar CSRF para APIs REST con JWT</span></div><div class="cl hl"><span class="ln">54</span><span class="lc">                .csrf(csrf -&gt; csrf.disable())</span></div><div class="cl"><span class="ln">55</span><span class="lc">                // Habilitar CORS</span></div><div class="cl"><span class="ln">56</span><span class="lc">                .cors(cors -&gt; cors.configurationSource(corsConfigurationSource()))</span></div><div class="cl"><span class="ln">57</span><span class="lc">                // Sesiones sin estado (Stateless) porque usamos JWT</span></div><div class="cl hl"><span class="ln">58</span><span class="lc">                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span></div><div class="cl"><span class="ln">59</span><span class="lc">                // Respuestas JSON uniformes para sesión ausente o permisos insuficientes</span></div><div class="cl"><span class="ln">60</span><span class="lc">                .exceptionHandling(exception -&gt; exception</span></div><div class="cl"><span class="ln">61</span><span class="lc">                        .authenticationEntryPoint((request, response, authException) -&gt;</span></div><div class="cl"><span class="ln">62</span><span class="lc">                                escribirError(response, HttpServletResponse.SC_UNAUTHORIZED,</span></div><div class="cl"><span class="ln">63</span><span class="lc">                                        "No autenticado. Inicia sesión para continuar."))</span></div><div class="cl"><span class="ln">64</span><span class="lc">                        .accessDeniedHandler((request, response, accessDeniedException) -&gt;</span></div><div class="cl"><span class="ln">65</span><span class="lc">                                escribirError(response, HttpServletResponse.SC_FORBIDDEN,</span></div><div class="cl"><span class="ln">66</span><span class="lc">                                        "No tienes permisos para realizar esta acción.")))</span></div><div class="cl"><span class="ln">67</span><span class="lc">                // Reglas de autorización</span></div><div class="cl"><span class="ln">68</span><span class="lc">                .authorizeHttpRequests(auth -&gt; auth</span></div><div class="cl"><span class="ln">69</span><span class="lc">                        // Rutas públicas de autenticación</span></div><div class="cl hl"><span class="ln">70</span><span class="lc">                        .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()</span></div><div class="cl"><span class="ln">71</span><span class="lc">                        // Catálogo público de servicios y categorías (GET)</span></div><div class="cl"><span class="ln">72</span><span class="lc">                        .requestMatchers(HttpMethod.GET, "/api/servicios/**", "/api/categorias/**").permitAll()</span></div><div class="cl"><span class="ln">73</span><span class="lc">                        // Rutas exclusivas para ADMIN (crear, modificar o borrar servicios, listar usuarios y todas las reservas)</span></div><div class="cl hl"><span class="ln">74</span><span class="lc">                        .requestMatchers(HttpMethod.POST, "/api/servicios/**").hasRole("ADMIN")</span></div><div class="cl"><span class="ln">75</span><span class="lc">                        .requestMatchers(HttpMethod.PUT, "/api/servicios/**").hasRole("ADMIN")</span></div><div class="cl"><span class="ln">76</span><span class="lc">                        .requestMatchers(HttpMethod.DELETE, "/api/servicios/**").hasRole("ADMIN")</span></div><div class="cl"><span class="ln">77</span><span class="lc">                        .requestMatchers("/api/auth/usuarios").hasRole("ADMIN")</span></div><div class="cl hl"><span class="ln">78</span><span class="lc">                        .requestMatchers(HttpMethod.GET, "/api/reservas").hasRole("ADMIN")</span></div><div class="cl"><span class="ln">79</span><span class="lc">                        // Rutas para usuarios autenticados (Cliente o Admin)</span></div><div class="cl"><span class="ln">80</span><span class="lc">                        .requestMatchers("/api/auth/perfil").authenticated()</span></div><div class="cl hl"><span class="ln">81</span><span class="lc">                        .requestMatchers("/api/reservas/**").authenticated()</span></div><div class="cl"><span class="ln">82</span><span class="lc">                        // Cualquier otra petición debe estar autenticada</span></div><div class="cl"><span class="ln">83</span><span class="lc">                        .anyRequest().authenticated()</span></div><div class="cl"><span class="ln">84</span><span class="lc">                )</span></div><div class="cl"><span class="ln">85</span><span class="lc">                // Agregar filtro JWT antes del filtro de autenticación por defecto</span></div><div class="cl hl"><span class="ln">86</span><span class="lc">                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);</span></div></div></div>
+  </div>
+
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Rutas públicas vs protegidas</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><code>/api/auth/login</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>/api/auth/register</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>GET /api/servicios/**</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>POST/PUT/DELETE /api/servicios/**</code></td><td><span class="pill dark">ADMIN</span></td></tr>
+          <tr><td><code>/api/reservas/**</code></td><td><span class="pill teal">Autenticado</span></td></tr>
+          <tr><td><code>GET /api/reservas</code></td><td><span class="pill dark">ADMIN</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>401 vs 403</h4>
+      <p class="small"><b>401 Unauthorized:</b> no hay token o expiró. “No sé quién eres”.</p>
+      <p class="small"><b>403 Forbidden:</b> hay token, pero el rol no alcanza. “Sé quién eres, pero no puedes”.</p>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     JWT FILTER / UTIL
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Filtro JWT</div>
+  </div>
+
+  <div class="kicker">Cómo se valida</div>
+  <h2>Del encabezado al <span class="mono" style="font-size:15pt;">SecurityContext</span><span class="thin">.</span></h2>
+  <p class="lead">El filtro se ejecuta antes del filtro de autenticación de Spring. Si el token es válido, construye un <code>UsernamePasswordAuthenticationToken</code> con el rol y lo deja disponible para el resto de la petición.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/security/JwtAuthenticationFilter.java">.../security/JwtAuthenticationFilter.java · líneas 31–54</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">31</span><span class="lc">        String authHeader = request.getHeader("Authorization");</span></div><div class="cl"><span class="ln">32</span><span class="lc"></span></div><div class="cl hl"><span class="ln">33</span><span class="lc">        if (authHeader != null &amp;&amp; authHeader.startsWith("Bearer ")) {</span></div><div class="cl"><span class="ln">34</span><span class="lc">            String token = authHeader.substring(7);</span></div><div class="cl"><span class="ln">35</span><span class="lc"></span></div><div class="cl hl"><span class="ln">36</span><span class="lc">            if (jwtUtil.validarToken(token)) {</span></div><div class="cl"><span class="ln">37</span><span class="lc">                String email = jwtUtil.obtenerEmail(token);</span></div><div class="cl"><span class="ln">38</span><span class="lc">                String rol = jwtUtil.obtenerRol(token);</span></div><div class="cl"><span class="ln">39</span><span class="lc"></span></div><div class="cl"><span class="ln">40</span><span class="lc">                if (email != null &amp;&amp; SecurityContextHolder.getContext().getAuthentication() == null) {</span></div><div class="cl"><span class="ln">41</span><span class="lc">                    // Spring Security maneja roles con prefijo ROLE_</span></div><div class="cl hl"><span class="ln">42</span><span class="lc">                    String roleName = rol != null &amp;&amp; rol.startsWith("ROLE_") ? rol : "ROLE_" + rol;</span></div><div class="cl"><span class="ln">43</span><span class="lc">                    List&lt;SimpleGrantedAuthority&gt; authorities = Collections.singletonList(new SimpleGrantedAuthority(roleName));</span></div><div class="cl"><span class="ln">44</span><span class="lc"></span></div><div class="cl"><span class="ln">45</span><span class="lc">                    UsernamePasswordAuthenticationToken authToken =</span></div><div class="cl"><span class="ln">46</span><span class="lc">                            new UsernamePasswordAuthenticationToken(email, null, authorities);</span></div><div class="cl"><span class="ln">47</span><span class="lc">                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));</span></div><div class="cl"><span class="ln">48</span><span class="lc"></span></div><div class="cl hl"><span class="ln">49</span><span class="lc">                    SecurityContextHolder.getContext().setAuthentication(authToken);</span></div><div class="cl"><span class="ln">50</span><span class="lc">                }</span></div><div class="cl"><span class="ln">51</span><span class="lc">            }</span></div><div class="cl"><span class="ln">52</span><span class="lc">        }</span></div><div class="cl"><span class="ln">53</span><span class="lc"></span></div><div class="cl hl"><span class="ln">54</span><span class="lc">        filterChain.doFilter(request, response);</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/security/JwtUtil.java">.../security/JwtUtil.java · líneas 32–44</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">32</span><span class="lc">    // Generar un token con el email como subject y el rol como claim</span></div><div class="cl"><span class="ln">33</span><span class="lc">    public String generarToken(String email, String rol) {</span></div><div class="cl"><span class="ln">34</span><span class="lc">        Date ahora = new Date();</span></div><div class="cl"><span class="ln">35</span><span class="lc">        Date expiracion = new Date(ahora.getTime() + jwtExpirationMs);</span></div><div class="cl"><span class="ln">36</span><span class="lc"></span></div><div class="cl hl"><span class="ln">37</span><span class="lc">        return Jwts.builder()</span></div><div class="cl hl"><span class="ln">38</span><span class="lc">                .setSubject(email)</span></div><div class="cl hl"><span class="ln">39</span><span class="lc">                .claim("rol", rol)</span></div><div class="cl"><span class="ln">40</span><span class="lc">                .setIssuedAt(ahora)</span></div><div class="cl"><span class="ln">41</span><span class="lc">                .setExpiration(expiracion)</span></div><div class="cl hl"><span class="ln">42</span><span class="lc">                .signWith(signingKey, SignatureAlgorithm.HS256)</span></div><div class="cl hl"><span class="ln">43</span><span class="lc">                .compact();</span></div><div class="cl"><span class="ln">44</span><span class="lc">    }</span></div></div></div>
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <h4>1. Extraer</h4>
+      <p class="small">Lee <code>Authorization</code> y quita el prefijo <code>Bearer </code>.</p>
+    </div>
+    <div class="card">
+      <h4>2. Validar</h4>
+      <p class="small"><code>validarToken</code> verifica firma y expiración. Si falla, no autentica.</p>
+    </div>
+    <div class="card">
+      <h4>3. Autorizar</h4>
+      <p class="small">Agrega <code>ROLE_ADMIN</code> o <code>ROLE_CLIENTE</code> y continúa la cadena.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>¿Dónde se guarda el token?</b> En <code>localStorage</code>, con las claves <code>andes_token</code> y <code>andes_user</code>. Es cómodo para una demo; en producción se recomienda cookie <code>httpOnly</code> + refresh token para reducir el riesgo de XSS.
+  </div>
+
+  <div class="callout teal mt2">
+    <b>Pregunta probable:</b> “¿Por qué no usas <code>UserDetailsService</code>?” — Porque el token ya trae el email y el rol firmados. El filtro no necesita consultar la base en cada petición; valida la firma y construye la autenticación. Si el rol cambiara en la base, el token seguiría con el rol anterior hasta expirar.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: RUTAS Y GUARDS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: rutas</div>
+  </div>
+
+  <div class="kicker">Frontend</div>
+  <h2>Rutas con carga diferida y guards<span class="thin">.</span></h2>
+  <p class="lead">Cada pantalla se descarga solo cuando se navega a ella. Los guards no son la seguridad real: son la experiencia. El backend sigue siendo el que autoriza.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/app.routes.ts">frontend/.../app.routes.ts · líneas 8–42</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">8</span><span class="lc">export const routes: Routes = [</span></div><div class="cl"><span class="ln">9</span><span class="lc">  {</span></div><div class="cl"><span class="ln">10</span><span class="lc">    path: '',</span></div><div class="cl"><span class="ln">11</span><span class="lc">    title: 'Andes Suites | Catálogo de suites',</span></div><div class="cl hl"><span class="ln">12</span><span class="lc">    loadComponent: () =&gt; import('./features/catalogo/catalogo.component').then((m) =&gt; m.CatalogoComponent)</span></div><div class="cl"><span class="ln">13</span><span class="lc">  },</span></div><div class="cl"><span class="ln">14</span><span class="lc">  {</span></div><div class="cl"><span class="ln">15</span><span class="lc">    path: 'nosotros',</span></div><div class="cl"><span class="ln">16</span><span class="lc">    title: 'Nuestra historia | Andes Suites',</span></div><div class="cl"><span class="ln">17</span><span class="lc">    loadComponent: () =&gt; import('./features/nosotros/nosotros.component').then((m) =&gt; m.NosotrosComponent)</span></div><div class="cl"><span class="ln">18</span><span class="lc">  },</span></div><div class="cl"><span class="ln">19</span><span class="lc">  {</span></div><div class="cl"><span class="ln">20</span><span class="lc">    path: 'login',</span></div><div class="cl"><span class="ln">21</span><span class="lc">    title: 'Iniciar sesión | Andes Suites',</span></div><div class="cl hl"><span class="ln">22</span><span class="lc">    canActivate: [guestGuard],</span></div><div class="cl"><span class="ln">23</span><span class="lc">    loadComponent: () =&gt; import('./features/auth/login/login.component').then((m) =&gt; m.LoginComponent)</span></div><div class="cl"><span class="ln">24</span><span class="lc">  },</span></div><div class="cl"><span class="ln">25</span><span class="lc">  {</span></div><div class="cl"><span class="ln">26</span><span class="lc">    path: 'registro',</span></div><div class="cl"><span class="ln">27</span><span class="lc">    title: 'Crear cuenta | Andes Suites',</span></div><div class="cl"><span class="ln">28</span><span class="lc">    canActivate: [guestGuard],</span></div><div class="cl"><span class="ln">29</span><span class="lc">    loadComponent: () =&gt; import('./features/auth/registro/registro.component').then((m) =&gt; m.RegistroComponent)</span></div><div class="cl"><span class="ln">30</span><span class="lc">  },</span></div><div class="cl"><span class="ln">31</span><span class="lc">  {</span></div><div class="cl"><span class="ln">32</span><span class="lc">    path: 'mis-reservas',</span></div><div class="cl"><span class="ln">33</span><span class="lc">    title: 'Mis reservas | Andes Suites',</span></div><div class="cl hl"><span class="ln">34</span><span class="lc">    canActivate: [authGuard],</span></div><div class="cl"><span class="ln">35</span><span class="lc">    loadComponent: () =&gt; import('./features/reservas/mis-reservas.component').then((m) =&gt; m.MisReservasComponent)</span></div><div class="cl"><span class="ln">36</span><span class="lc">  },</span></div><div class="cl"><span class="ln">37</span><span class="lc">  {</span></div><div class="cl"><span class="ln">38</span><span class="lc">    path: 'admin',</span></div><div class="cl"><span class="ln">39</span><span class="lc">    title: 'Panel administrativo | Andes Suites',</span></div><div class="cl hl"><span class="ln">40</span><span class="lc">    canActivate: [adminGuard],</span></div><div class="cl"><span class="ln">41</span><span class="lc">    loadComponent: () =&gt; import('./features/admin/admin.component').then((m) =&gt; m.AdminComponent)</span></div><div class="cl"><span class="ln">42</span><span class="lc">  },</span></div></div></div>
+
+  <div class="grid2 mt2">
+    <table class="t compact">
+      <thead><tr><th>Ruta</th><th>Componente</th><th>Guard</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>Catálogo</td><td><span class="pill green">Público</span></td></tr>
+        <tr><td><code>/nosotros</code></td><td>Historia</td><td><span class="pill green">Público</span></td></tr>
+        <tr><td><code>/login</code></td><td>Login</td><td><code>guestGuard</code></td></tr>
+        <tr><td><code>/registro</code></td><td>Registro</td><td><code>guestGuard</code></td></tr>
+        <tr><td><code>/mis-reservas</code></td><td>Mis reservas</td><td><code>authGuard</code></td></tr>
+        <tr><td><code>/admin</code></td><td>Panel admin</td><td><code>adminGuard</code></td></tr>
+        <tr><td><code>**</code></td><td>404</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="card tint">
+      <h4>Qué devuelve un guard</h4>
+      <p class="small"><code>true</code> deja pasar; un <code>UrlTree</code> redirige. <code>adminGuard</code> exige sesión y rol; si el usuario es cliente, lo manda al catálogo.</p>
+      <p class="small"><b>Lazy loading:</b> <code>loadComponent: () => import(...)</code>. El panel admin solo se descarga si un admin entra.</p>
+      <p class="small"><b>Pregunta:</b> “¿Si el backend ya protege, para qué el guard?” — Para no mostrar una pantalla que fallará con 403. Es UX, no seguridad.</p>
+    </div>
+  </div>
+
+  <div class="callout mt2">
+    <b>adminGuard.ts · 10–21:</b> si no hay sesión, redirige a <code>/login</code> con <code>returnUrl</code>; si el rol no es ADMIN, redirige al catálogo.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: SERVICIOS / INTERCEPTORES / SIGNALS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: datos</div>
+  </div>
+
+  <div class="kicker">HttpClient</div>
+  <h2>Un interceptor pone el token; los componentes no lo repiten<span class="thin">.</span></h2>
+  <p class="lead">Los servicios devuelven <code>Observable&lt;T&gt;</code> tipados. Los interceptores centralizan dos cosas: la cabecera JWT y la traducción de errores.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/core/services/auth.service.ts">frontend/.../core/services/auth.service.ts · líneas 15–33</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">15</span><span class="lc">  // Signal con la sesión actual: la navbar y los guards se actualizan solos.</span></div><div class="cl hl"><span class="ln">16</span><span class="lc">  private readonly _usuario = signal&lt;AuthResponse | null&gt;(this.leerUsuario());</span></div><div class="cl"><span class="ln">17</span><span class="lc">  readonly usuario = this._usuario.asReadonly();</span></div><div class="cl hl"><span class="ln">18</span><span class="lc">  readonly isLoggedIn = computed(() =&gt; this._usuario() !== null);</span></div><div class="cl hl"><span class="ln">19</span><span class="lc">  readonly isAdmin = computed(() =&gt; this._usuario()?.rol === 'ADMIN');</span></div><div class="cl"><span class="ln">20</span><span class="lc"></span></div><div class="cl"><span class="ln">21</span><span class="lc">  constructor(private http: HttpClient) {}</span></div><div class="cl"><span class="ln">22</span><span class="lc"></span></div><div class="cl hl"><span class="ln">23</span><span class="lc">  login(credenciales: LoginRequest): Observable&lt;AuthResponse&gt; {</span></div><div class="cl hl"><span class="ln">24</span><span class="lc">    return this.http.post&lt;AuthResponse&gt;(`${this.apiUrl}/login`, credenciales).pipe(</span></div><div class="cl"><span class="ln">25</span><span class="lc">      tap((respuesta) =&gt; this.guardarSesion(respuesta))</span></div><div class="cl"><span class="ln">26</span><span class="lc">    );</span></div><div class="cl"><span class="ln">27</span><span class="lc">  }</span></div><div class="cl"><span class="ln">28</span><span class="lc"></span></div><div class="cl"><span class="ln">29</span><span class="lc">  register(datos: RegistroRequest): Observable&lt;AuthResponse&gt; {</span></div><div class="cl"><span class="ln">30</span><span class="lc">    return this.http.post&lt;AuthResponse&gt;(`${this.apiUrl}/register`, datos).pipe(</span></div><div class="cl"><span class="ln">31</span><span class="lc">      tap((respuesta) =&gt; this.guardarSesion(respuesta))</span></div><div class="cl"><span class="ln">32</span><span class="lc">    );</span></div><div class="cl"><span class="ln">33</span><span class="lc">  }</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/core/interceptors/auth.interceptor.ts">frontend/.../core/interceptors/auth.interceptor.ts · líneas 7–19</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">7</span><span class="lc">export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {</span></div><div class="cl hl"><span class="ln">8</span><span class="lc">  const authService = inject(AuthService);</span></div><div class="cl hl"><span class="ln">9</span><span class="lc">  const token = authService.getToken();</span></div><div class="cl"><span class="ln">10</span><span class="lc">  const esRutaPublica = req.url.includes('/auth/login') || req.url.includes('/auth/register');</span></div><div class="cl"><span class="ln">11</span><span class="lc"></span></div><div class="cl hl"><span class="ln">12</span><span class="lc">  if (!token || esRutaPublica) {</span></div><div class="cl"><span class="ln">13</span><span class="lc">    return next(req);</span></div><div class="cl"><span class="ln">14</span><span class="lc">  }</span></div><div class="cl"><span class="ln">15</span><span class="lc"></span></div><div class="cl hl"><span class="ln">16</span><span class="lc">  return next(req.clone({</span></div><div class="cl hl"><span class="ln">17</span><span class="lc">    setHeaders: { Authorization: `Bearer ${token}` }</span></div><div class="cl"><span class="ln">18</span><span class="lc">  }));</span></div><div class="cl"><span class="ln">19</span><span class="lc">};</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/core/services/reserva.service.ts">frontend/.../core/services/reserva.service.ts · líneas 60–63</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">60</span><span class="lc">  // Reservas del usuario autenticado</span></div><div class="cl hl"><span class="ln">61</span><span class="lc">  crearReserva(reserva: CrearReservaRequest): Observable&lt;Reserva&gt; {</span></div><div class="cl hl"><span class="ln">62</span><span class="lc">    return this.http.post&lt;Reserva&gt;(`${this.apiUrl}/reservas`, reserva);</span></div><div class="cl"><span class="ln">63</span><span class="lc">  }</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/core/services/reserva.service.ts">frontend/.../core/services/reserva.service.ts · líneas 73–75</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl hl"><span class="ln">73</span><span class="lc">  cancelarReserva(id: number): Observable&lt;Reserva&gt; {</span></div><div class="cl"><span class="ln">74</span><span class="lc">    return this.http.put&lt;Reserva&gt;(`${this.apiUrl}/reservas/${id}/cancelar`, {});</span></div><div class="cl"><span class="ln">75</span><span class="lc">  }</span></div></div></div>
+
+  <div class="callout teal mt2">
+    <b>En cada petición:</b> el componente llama al servicio Angular → el servicio arma la URL → <code>authInterceptor</code> agrega <code>Bearer</code> → <code>errorInterceptor</code> traduce el error → el componente actualiza un signal. <b>Signals:</b> <code>usuario</code>, <code>isLoggedIn</code> e <code>isAdmin</code> son <code>signal</code>/<code>computed</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: FORMULARIOS Y CALENDARIO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: formularios</div>
+  </div>
+
+  <div class="kicker">Reactive Forms</div>
+  <h2>Validar en el navegador, revalidar en el servidor<span class="thin">.</span></h2>
+  <p class="lead">Angular valida para que el usuario no espere; el backend valida porque el navegador no es confiable. El calendario bloquea días, pero el servicio vuelve a comprobar el solapamiento.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/features/auth/registro/registro.component.ts">frontend/.../features/auth/registro/registro.component.ts · líneas 24–43</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">24</span><span class="lc">      nombre: [</span></div><div class="cl"><span class="ln">25</span><span class="lc">        '',</span></div><div class="cl"><span class="ln">26</span><span class="lc">        [</span></div><div class="cl hl"><span class="ln">27</span><span class="lc">          Validators.required,</span></div><div class="cl hl"><span class="ln">28</span><span class="lc">          Validators.minLength(2),</span></div><div class="cl hl"><span class="ln">29</span><span class="lc">          Validators.maxLength(60),</span></div><div class="cl hl"><span class="ln">30</span><span class="lc">          Validators.pattern(/^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\s]+$/)</span></div><div class="cl"><span class="ln">31</span><span class="lc">        ]</span></div><div class="cl"><span class="ln">32</span><span class="lc">      ],</span></div><div class="cl"><span class="ln">33</span><span class="lc">      apellido: [</span></div><div class="cl"><span class="ln">34</span><span class="lc">        '',</span></div><div class="cl"><span class="ln">35</span><span class="lc">        [Validators.maxLength(60), Validators.pattern(/^[a-zA-ZÁÉÍÓÚÜáéíóúüÑñ\s]+$/)]</span></div><div class="cl"><span class="ln">36</span><span class="lc">      ],</span></div><div class="cl hl"><span class="ln">37</span><span class="lc">      email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],</span></div><div class="cl hl"><span class="ln">38</span><span class="lc">      telefono: ['', [Validators.pattern(/^[0-9]{9}$/)]],</span></div><div class="cl hl"><span class="ln">39</span><span class="lc">      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(72)]],</span></div><div class="cl hl"><span class="ln">40</span><span class="lc">      confirmarPassword: ['', [Validators.required, Validators.maxLength(72)]],</span></div><div class="cl"><span class="ln">41</span><span class="lc">      aceptaTerminos: [false, [Validators.requiredTrue]]</span></div><div class="cl"><span class="ln">42</span><span class="lc">    },</span></div><div class="cl hl"><span class="ln">43</span><span class="lc">    { validators: passwordsIgualesValidator }</span></div></div></div>
+
+  <div class="grid2 mt2">
+    <img class="shot" src="login.png" alt="Pantalla de login de Andes Suites">
+    <div class="card tint">
+      <h4>El doble control</h4>
+      <p class="small"><b>Frontend:</b> el calendario deshabilita días pasados/ocupados y valida que el rango no cruce una reserva.</p>
+      <p class="small"><b>Backend:</b> vuelve a validar fechas, disponibilidad y solapamiento dentro de una transacción.</p>
+      <p class="small"><b>PostgreSQL:</b> <code>CHECK (fecha_salida &gt; fecha_entrada)</code> como última barrera.</p>
+      <p class="small"><b>Login real:</b> formulario reactivo con errores bajo cada campo.</p>
+    </div>
+  </div>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts">frontend/.../features/catalogo/date-range-calendar/date-range-calendar.component.ts · líneas 156–162</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">156</span><span class="lc">  private estaOcupado(iso: string): boolean {</span></div><div class="cl hl"><span class="ln">157</span><span class="lc">    return this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt;= iso &amp;&amp; iso &lt; rango.fechaSalida);</span></div><div class="cl"><span class="ln">158</span><span class="lc">  }</span></div><div class="cl"><span class="ln">159</span><span class="lc"></span></div><div class="cl"><span class="ln">160</span><span class="lc">  private rangoLibre(entrada: string, salida: string): boolean {</span></div><div class="cl hl"><span class="ln">161</span><span class="lc">    return !this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt; salida &amp;&amp; rango.fechaSalida &gt; entrada);</span></div><div class="cl"><span class="ln">162</span><span class="lc">  }</span></div></div></div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+<!-- ============================================================
+     PORTADILLA PARTE 3
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">03</div>
+  <div class="kicker">Parte 3 · 4.5 minutos · cierre</div>
+  <h2>La regla que<br>sostiene el sistema.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:138mm;">Dos personas, la misma suite, las mismas fechas. La parte más delicada no es guardar: es garantizar que la segunda reciba un <b style="color:#e2b86b;">409</b> y no una sobreventa.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta y cierra</span>
+      <b>Luis</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>Flujo de reserva:</b> validaciones, total y persistencia.</li>
+    <li><b>Solapamiento:</b> la consulta que compara rangos.</li>
+    <li><b>Concurrencia:</b> transacción + bloqueo pesimista.</li>
+    <li><b>Cancelación y cierre:</b> reglas, demo y mejoras.</li>
+  </ul>
+
+  <div class="part-quote">“La regla no vive en la pantalla: vive en la transacción.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 3 · Luis</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESERVA PASO A PASO
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Flujo de reserva</div>
+  </div>
+
+  <div class="kicker">El corazón</div>
+  <h2>Una reserva, seis decisiones<span class="thin">.</span></h2>
+  <p class="lead">Este método es el que más preguntas va a generar. Cada línea resaltada tiene un porqué: validar, bloquear, contar, calcular y guardar.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/service/ReservaService.java">.../service/ReservaService.java · líneas 35–75</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl hl"><span class="ln">35</span><span class="lc">    @Transactional</span></div><div class="cl"><span class="ln">36</span><span class="lc">    public ReservaResponseDTO crearReserva(String userEmail, ReservaDTO dto) {</span></div><div class="cl"><span class="ln">37</span><span class="lc">        if (dto == null || dto.getServicioId() == null) {</span></div><div class="cl"><span class="ln">38</span><span class="lc">            throw new IllegalArgumentException("Debes indicar el servicio que deseas reservar");</span></div><div class="cl"><span class="ln">39</span><span class="lc">        }</span></div><div class="cl"><span class="ln">40</span><span class="lc"></span></div><div class="cl"><span class="ln">41</span><span class="lc">        LocalDate fechaEntrada = dto.getFechaEntrada();</span></div><div class="cl"><span class="ln">42</span><span class="lc">        LocalDate fechaSalida = dto.getFechaSalida();</span></div><div class="cl"><span class="ln">43</span><span class="lc"></span></div><div class="cl"><span class="ln">44</span><span class="lc">        if (fechaEntrada == null || fechaSalida == null) {</span></div><div class="cl"><span class="ln">45</span><span class="lc">            throw new IllegalArgumentException("Debes indicar la fecha de entrada y la fecha de salida");</span></div><div class="cl"><span class="ln">46</span><span class="lc">        }</span></div><div class="cl"><span class="ln">47</span><span class="lc"></span></div><div class="cl"><span class="ln">48</span><span class="lc">        // Regla de negocio: no se permiten reservas en el pasado.</span></div><div class="cl hl"><span class="ln">49</span><span class="lc">        if (fechaEntrada.isBefore(LocalDate.now())) {</span></div><div class="cl"><span class="ln">50</span><span class="lc">            throw new IllegalArgumentException("La fecha de entrada no puede ser anterior a hoy");</span></div><div class="cl"><span class="ln">51</span><span class="lc">        }</span></div><div class="cl"><span class="ln">52</span><span class="lc"></span></div><div class="cl hl"><span class="ln">53</span><span class="lc">        if (!fechaSalida.isAfter(fechaEntrada)) {</span></div><div class="cl"><span class="ln">54</span><span class="lc">            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la fecha de entrada");</span></div><div class="cl"><span class="ln">55</span><span class="lc">        }</span></div><div class="cl"><span class="ln">56</span><span class="lc"></span></div><div class="cl"><span class="ln">57</span><span class="lc">        Usuario usuario = usuarioRepository.findByEmail(userEmail)</span></div><div class="cl"><span class="ln">58</span><span class="lc">                .orElseThrow(() -&gt; new IllegalArgumentException("Usuario no encontrado con email: " + userEmail));</span></div><div class="cl"><span class="ln">59</span><span class="lc"></span></div><div class="cl"><span class="ln">60</span><span class="lc">        // Bloquea la fila de la suite hasta terminar la transacción.</span></div><div class="cl"><span class="ln">61</span><span class="lc">        // Evita que dos clientes pasen la validación de solapamiento al mismo tiempo.</span></div><div class="cl hl"><span class="ln">62</span><span class="lc">        Servicio servicio = servicioRepository.findByIdParaReservar(dto.getServicioId())</span></div><div class="cl"><span class="ln">63</span><span class="lc">                .orElseThrow(() -&gt; new IllegalArgumentException("Servicio no encontrado con ID: " + dto.getServicioId()));</span></div><div class="cl"><span class="ln">64</span><span class="lc"></span></div><div class="cl"><span class="ln">65</span><span class="lc">        if (!Boolean.TRUE.equals(servicio.getDisponible())) {</span></div><div class="cl"><span class="ln">66</span><span class="lc">            throw new IllegalStateException("El servicio o suite seleccionado no se encuentra disponible actualmente");</span></div><div class="cl"><span class="ln">67</span><span class="lc">        }</span></div><div class="cl"><span class="ln">68</span><span class="lc"></span></div><div class="cl"><span class="ln">69</span><span class="lc">        // Regla de negocio: evita la sobreventa de una misma suite en fechas cruzadas.</span></div><div class="cl hl"><span class="ln">70</span><span class="lc">        long reservasSolapadas = reservaRepository.contarReservasSolapadas(</span></div><div class="cl"><span class="ln">71</span><span class="lc">                servicio.getId(), fechaEntrada, fechaSalida);</span></div><div class="cl hl"><span class="ln">72</span><span class="lc">        if (reservasSolapadas &gt; 0) {</span></div><div class="cl"><span class="ln">73</span><span class="lc">            throw new IllegalStateException(</span></div><div class="cl"><span class="ln">74</span><span class="lc">                    "La suite ya está reservada en el rango de fechas seleccionado. Elige otras fechas.");</span></div><div class="cl"><span class="ln">75</span><span class="lc">        }</span></div></div></div>
+
+  <svg class="diagram mt2" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="sarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+      <marker id="sarrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#c49a4a"/>
+      </marker>
+    </defs>
+    <g font-size="7.2">
+      <rect x="8" y="24" width="110" height="34" rx="7" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="22" y="45" font-weight="700" fill="#0b4f5c">Angular</text>
+      <rect x="168" y="24" width="110" height="34" rx="7" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="182" y="45" font-weight="700" fill="#0b4f5c">Controller</text>
+      <rect x="328" y="24" width="110" height="34" rx="7" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="342" y="45" font-weight="700" fill="#7a5a1e">Service</text>
+      <rect x="488" y="24" width="110" height="34" rx="7" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="502" y="45" font-weight="700" fill="#7a5a1e">Repository</text>
+      <rect x="648" y="24" width="104" height="34" rx="7" fill="#0f2a30"/>
+      <text x="660" y="45" font-weight="700" fill="#f4efe3">PostgreSQL</text>
+
+      <line x1="63" y1="58" x2="63" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="223" y1="58" x2="223" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="383" y1="58" x2="383" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="543" y1="58" x2="543" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="700" y1="58" x2="700" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+
+      <line x1="63" y1="76" x2="220" y2="76" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="70" y="71" fill="#0b4f5c">POST /api/reservas + JWT</text>
+      <line x1="223" y1="98" x2="380" y2="98" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="230" y="93" fill="#0b4f5c">@Valid + email del token</text>
+      <line x1="383" y1="120" x2="540" y2="120" stroke="#c49a4a" stroke-width="1.7" marker-end="url(#sarrowGold)"/>
+      <text x="390" y="115" fill="#8a6a2f" font-weight="700">findByIdParaReservar() · FOR UPDATE</text>
+      <line x1="543" y1="142" x2="698" y2="142" stroke="#c49a4a" stroke-width="1.5" marker-end="url(#sarrowGold)"/>
+      <text x="550" y="137" fill="#8a6a2f">SELECT ... FOR UPDATE</text>
+      <line x1="698" y1="164" x2="543" y2="164" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="560" y="159" fill="#0b4f5c">fila bloqueada</text>
+      <line x1="540" y1="184" x2="383" y2="184" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="410" y="179" fill="#0b4f5c">contar solapamientos → save()</text>
+    </g>
+  </svg>
+
+  <div class="grid3 mt2">
+    <div class="callout teal"><b>1.</b> Valida fechas antes de tocar la base: rápido y barato.</div>
+    <div class="callout"><b>2.</b> Bloquea la suite: la fila queda “reservada” para esta transacción.</div>
+    <div class="callout teal"><b>3.</b> Cuenta solapamientos y guarda; si algo falla, rollback.</div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     SOLAPAMIENTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Solapamiento</div>
+  </div>
+
+  <div class="kicker">La consulta clave</div>
+  <h2>Si la salida es el día 6, el día 6 está libre<span class="thin">.</span></h2>
+  <p class="lead">La regla es <b>check-out exclusivo</b>: una reserva ocupa desde la entrada hasta el día anterior a la salida. Por eso una reserva que termina el 6 no choca con otra que empieza el 6.</p>
+
+  <div class="split mt2">
+    <div>
+      <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/repository/ReservaRepository.java">.../repository/ReservaRepository.java · líneas 35–48</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">35</span><span class="lc">    // Consulta JPQL: cuenta reservas activas que se cruzan con el rango solicitado.</span></div><div class="cl"><span class="ln">36</span><span class="lc">    // Dos rangos se solapan cuando la entrada existente es anterior a la salida nueva</span></div><div class="cl"><span class="ln">37</span><span class="lc">    // y la salida existente es posterior a la entrada nueva.</span></div><div class="cl hl"><span class="ln">38</span><span class="lc">    @Query("""</span></div><div class="cl"><span class="ln">39</span><span class="lc">            SELECT COUNT(r) FROM Reserva r</span></div><div class="cl"><span class="ln">40</span><span class="lc">            WHERE r.servicio.id = :servicioId</span></div><div class="cl"><span class="ln">41</span><span class="lc">              AND r.estado &lt;&gt; 'CANCELADA'</span></div><div class="cl hl"><span class="ln">42</span><span class="lc">              AND r.fechaEntrada &lt; :fechaSalida</span></div><div class="cl hl"><span class="ln">43</span><span class="lc">              AND r.fechaSalida &gt; :fechaEntrada</span></div><div class="cl"><span class="ln">44</span><span class="lc">            """)</span></div><div class="cl hl"><span class="ln">45</span><span class="lc">    long contarReservasSolapadas(</span></div><div class="cl"><span class="ln">46</span><span class="lc">            @Param("servicioId") Long servicioId,</span></div><div class="cl"><span class="ln">47</span><span class="lc">            @Param("fechaEntrada") LocalDate fechaEntrada,</span></div><div class="cl"><span class="ln">48</span><span class="lc">            @Param("fechaSalida") LocalDate fechaSalida);</span></div></div></div>
+    </div>
+    <div class="card tint">
+      <h4>Dos rangos se cruzan si…</h4>
+      <p class="small"><code>entrada_existente &lt; salida_nueva</code><br>y<br><code>salida_existente &gt; entrada_nueva</code></p>
+      <p class="small">Ambas condiciones se cumplen a la vez. Si una falla, no hay solapamiento.</p>
+      <div class="callout teal mt2"><b>Ojo:</b> no se usa <code>&lt;=</code> ni <code>&gt;=</code>. Ese detalle es el que permite reservar el mismo día del check-out.</div>
+    </div>
+  </div>
+
+  <svg class="diagram mt3" viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="7.2">
+      <text x="10" y="16" font-weight="700" fill="#0b2b32">Ejemplo: reserva existente del día 3 al 6</text>
+      <g stroke="#d6cec0" stroke-width="0.8">
+        <line x1="120" y1="30" x2="120" y2="190"/><line x1="180" y1="30" x2="180" y2="190"/>
+        <line x1="240" y1="30" x2="240" y2="190"/><line x1="300" y1="30" x2="300" y2="190"/>
+        <line x1="360" y1="30" x2="360" y2="190"/><line x1="420" y1="30" x2="420" y2="190"/>
+        <line x1="480" y1="30" x2="480" y2="190"/><line x1="540" y1="30" x2="540" y2="190"/>
+        <line x1="600" y1="30" x2="600" y2="190"/><line x1="660" y1="30" x2="660" y2="190"/>
+      </g>
+      <g fill="#7b8b86" text-anchor="middle">
+        <text x="120" y="205">1</text><text x="180" y="205">2</text><text x="240" y="205">3</text>
+        <text x="300" y="205">4</text><text x="360" y="205">5</text><text x="420" y="205">6</text>
+        <text x="480" y="205">7</text><text x="540" y="205">8</text><text x="600" y="205">9</text><text x="660" y="205">10</text>
+      </g>
+
+      <rect x="240" y="40" width="180" height="24" rx="5" fill="#0b4f5c"/>
+      <text x="250" y="56" fill="#fff" font-weight="700">Existente [3, 6)</text>
+
+      <rect x="300" y="82" width="120" height="22" rx="5" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="310" y="97" fill="#9d3e37">Nueva [4, 5) → 409</text>
+
+      <rect x="120" y="124" width="120" height="22" rx="5" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="130" y="139" fill="#2f6b4f">Nueva [1, 3) → OK</text>
+
+      <rect x="420" y="166" width="120" height="22" rx="5" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="430" y="181" fill="#2f6b4f">Nueva [6, 8) → OK</text>
+    </g>
+  </svg>
+
+  <table class="t mt2 compact">
+    <thead><tr><th>Caso</th><th><code>entradaExistente &lt; salidaNueva</code></th><th><code>salidaExistente &gt; entradaNueva</code></th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Nueva [4, 5)</td><td class="ok">3 &lt; 5 ✔</td><td class="ok">6 &gt; 4 ✔</td><td><span class="pill red">Se cruza</span></td></tr>
+      <tr><td>Nueva [1, 3)</td><td class="no">3 &lt; 3 ✘</td><td class="ok">6 &gt; 1 ✔</td><td><span class="pill green">Libre</span></td></tr>
+      <tr><td>Nueva [6, 8)</td><td class="ok">3 &lt; 8 ✔</td><td class="no">6 &gt; 6 ✘</td><td><span class="pill green">Libre</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout teal mt2">
+    <b>Pregunta trampa:</b> “¿Por qué no usas <code>BETWEEN</code>?” — Porque <code>BETWEEN</code> incluye los extremos y bloquearía el día de check-out. La regla del hotel es que ese día la suite vuelve a estar libre.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     TOTAL Y CANCELACIÓN
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Total y cancelación</div>
+  </div>
+
+  <div class="kicker">Después de validar</div>
+  <h2>El total se calcula en el servidor<span class="thin">; la cancelación tiene fecha límite.</span></h2>
+  <p class="lead">El cliente no envía el precio. El backend cuenta las noches, multiplica por el precio vigente de la suite y guarda el total. Cancelar no borra: cambia el estado y libera las fechas.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/service/ReservaService.java">.../service/ReservaService.java · líneas 80–99</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">80</span><span class="lc">        }</span></div><div class="cl"><span class="ln">81</span><span class="lc"></span></div><div class="cl hl"><span class="ln">82</span><span class="lc">        double total = noches * servicio.getPrecio();</span></div><div class="cl"><span class="ln">83</span><span class="lc"></span></div><div class="cl hl"><span class="ln">84</span><span class="lc">        String notas = dto.getNotas() == null ? null : dto.getNotas().trim();</span></div><div class="cl"><span class="ln">85</span><span class="lc">        if (notas != null &amp;&amp; notas.isEmpty()) {</span></div><div class="cl"><span class="ln">86</span><span class="lc">            notas = null;</span></div><div class="cl"><span class="ln">87</span><span class="lc">        }</span></div><div class="cl"><span class="ln">88</span><span class="lc"></span></div><div class="cl hl"><span class="ln">89</span><span class="lc">        Reserva nuevaReserva = new Reserva(</span></div><div class="cl"><span class="ln">90</span><span class="lc">                fechaEntrada,</span></div><div class="cl"><span class="ln">91</span><span class="lc">                fechaSalida,</span></div><div class="cl"><span class="ln">92</span><span class="lc">                total,</span></div><div class="cl"><span class="ln">93</span><span class="lc">                "CONFIRMADA",</span></div><div class="cl"><span class="ln">94</span><span class="lc">                notas,</span></div><div class="cl"><span class="ln">95</span><span class="lc">                usuario,</span></div><div class="cl"><span class="ln">96</span><span class="lc">                servicio</span></div><div class="cl"><span class="ln">97</span><span class="lc">        );</span></div><div class="cl"><span class="ln">98</span><span class="lc"></span></div><div class="cl hl"><span class="ln">99</span><span class="lc">        Reserva guardada = reservaRepository.save(nuevaReserva);</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/service/ReservaService.java">.../service/ReservaService.java · líneas 120–143</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl hl"><span class="ln">120</span><span class="lc">    @Transactional</span></div><div class="cl"><span class="ln">121</span><span class="lc">    public ReservaResponseDTO cancelarReserva(Long reservaId, String userEmail, boolean esAdmin) {</span></div><div class="cl"><span class="ln">122</span><span class="lc">        Reserva reserva = reservaRepository.findById(reservaId)</span></div><div class="cl"><span class="ln">123</span><span class="lc">                .orElseThrow(() -&gt; new IllegalArgumentException("Reserva no encontrada con ID: " + reservaId));</span></div><div class="cl"><span class="ln">124</span><span class="lc"></span></div><div class="cl"><span class="ln">125</span><span class="lc">        // Verificar que pertenezca al usuario o que sea admin</span></div><div class="cl hl"><span class="ln">126</span><span class="lc">        if (!esAdmin &amp;&amp; !reserva.getUsuario().getEmail().equalsIgnoreCase(userEmail)) {</span></div><div class="cl"><span class="ln">127</span><span class="lc">            throw new SecurityException("No tiene permisos para cancelar esta reserva");</span></div><div class="cl"><span class="ln">128</span><span class="lc">        }</span></div><div class="cl"><span class="ln">129</span><span class="lc"></span></div><div class="cl"><span class="ln">130</span><span class="lc">        // Evita cancelar dos veces la misma reserva.</span></div><div class="cl hl"><span class="ln">131</span><span class="lc">        if ("CANCELADA".equalsIgnoreCase(reserva.getEstado())) {</span></div><div class="cl"><span class="ln">132</span><span class="lc">            throw new IllegalStateException("La reserva ya se encuentra cancelada");</span></div><div class="cl"><span class="ln">133</span><span class="lc">        }</span></div><div class="cl"><span class="ln">134</span><span class="lc"></span></div><div class="cl"><span class="ln">135</span><span class="lc">        // Regla de negocio: solo se cancela antes del día de check-in.</span></div><div class="cl hl"><span class="ln">136</span><span class="lc">        if (!LocalDate.now().isBefore(reserva.getFechaEntrada())) {</span></div><div class="cl"><span class="ln">137</span><span class="lc">            throw new IllegalStateException(</span></div><div class="cl"><span class="ln">138</span><span class="lc">                    "No se puede cancelar una reserva que ya inició o finalizó");</span></div><div class="cl"><span class="ln">139</span><span class="lc">        }</span></div><div class="cl"><span class="ln">140</span><span class="lc"></span></div><div class="cl hl"><span class="ln">141</span><span class="lc">        reserva.setEstado("CANCELADA");</span></div><div class="cl"><span class="ln">142</span><span class="lc">        Reserva actualizada = reservaRepository.save(reserva);</span></div><div class="cl"><span class="ln">143</span><span class="lc">        return convertirADTO(actualizada);</span></div></div></div>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:34%">Regla de negocio</th><th style="width:30%">Dónde se aplica</th><th>Respuesta si falla</th></tr></thead>
+    <tbody>
+      <tr><td>Entrada no puede ser pasada</td><td><code>@FutureOrPresent</code> + servicio</td><td><b>400</b> · “La fecha de entrada no puede ser anterior a hoy”</td></tr>
+      <tr><td>Salida posterior a entrada</td><td>Servicio + <code>CHECK</code> en PostgreSQL</td><td><b>400</b> · “La fecha de salida debe ser posterior…”</td></tr>
+      <tr><td>Suite disponible</td><td><code>crearReserva</code></td><td><b>409</b> · “El servicio no se encuentra disponible”</td></tr>
+      <tr><td>Sin solapamiento</td><td>JPQL + lock pesimista</td><td><b>409</b> · “La suite ya está reservada en ese rango”</td></tr>
+      <tr><td>Cancelar una sola vez y antes del check-in</td><td><code>cancelarReserva</code></td><td><b>409</b> · “ya inició” / “ya está cancelada”</td></tr>
+      <tr><td>Solo el dueño o un admin cancela</td><td><code>cancelarReserva</code> + controlador</td><td><b>403</b> · “No tiene permisos…”</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     CONCURRENCIA / LOCK
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Concurrencia</div>
+  </div>
+
+  <div class="kicker">La parte más difícil</div>
+  <h2>Dos clics a la vez, una sola reserva<span class="thin">.</span></h2>
+  <p class="lead">Sin bloqueo, dos transacciones pueden leer “0 reservas” y ambas insertar. El bloqueo pesimista serializa el acceso a la misma suite: la segunda espera y vuelve a contar.</p>
+
+  <div class="split mt2">
+    <div>
+      <div class="code-wrap"><div class="code-head"><span class="path" title="src/main/java/sistemaReserva/repository/ServicioRepository.java">.../repository/ServicioRepository.java · líneas 30–34</span><span class="badge">JAVA</span></div><div class="code" data-lang="java"><div class="cl"><span class="ln">30</span><span class="lc">    // Bloqueo pesimista: serializa las reservas de una misma suite.</span></div><div class="cl"><span class="ln">31</span><span class="lc">    // Así dos peticiones simultáneas no pueden pasar la validación de solapamiento a la vez.</span></div><div class="cl hl"><span class="ln">32</span><span class="lc">    @Lock(LockModeType.PESSIMISTIC_WRITE)</span></div><div class="cl"><span class="ln">33</span><span class="lc">    @Query("SELECT s FROM Servicio s WHERE s.id = :id")</span></div><div class="cl"><span class="ln">34</span><span class="lc">    Optional&lt;Servicio&gt; findByIdParaReservar(@Param("id") Long id);</span></div></div></div>
+    </div>
+    <div class="card tint">
+      <h4>Qué genera en PostgreSQL</h4>
+      <div class="psql" style="border-radius:7px;font-size:6.9pt;line-height:1.45;">SELECT s.*
+FROM servicios s
+WHERE s.id = ?
+FOR UPDATE;</div>
+      <p class="small mt2">La fila queda bloqueada hasta el <b>commit</b> o <b>rollback</b>. La segunda transacción espera y luego lee el estado actualizado.</p>
+    </div>
+  </div>
+
+  <svg class="diagram mt3" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="7.1">
+      <text x="10" y="15" font-weight="700" fill="#9d3e37">Sin bloqueo → sobreventa</text>
+      <text x="400" y="15" font-weight="700" fill="#2f6b4f">Con bloqueo → una espera</text>
+
+      <line x1="70" y1="28" x2="70" y2="228" stroke="#d6cec0"/>
+      <line x1="230" y1="28" x2="230" y2="228" stroke="#d6cec0"/>
+      <text x="45" y="242" fill="#61736f">Cliente A</text>
+      <text x="205" y="242" fill="#61736f">Cliente B</text>
+      <rect x="52" y="40" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="52" fill="#9d3e37">cuenta 0</text>
+      <rect x="52" y="66" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="78" fill="#9d3e37">INSERT</text>
+      <rect x="52" y="92" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="104" fill="#9d3e37">cuenta 0 (todavía)</text>
+      <rect x="52" y="118" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="130" fill="#9d3e37">INSERT</text>
+      <rect x="52" y="144" width="196" height="18" rx="4" fill="#9d3e37"/>
+      <text x="60" y="156" fill="#fff" font-weight="700">Dos reservas ✘</text>
+
+      <line x1="450" y1="28" x2="450" y2="228" stroke="#d6cec0"/>
+      <line x1="610" y1="28" x2="610" y2="228" stroke="#d6cec0"/>
+      <text x="425" y="242" fill="#61736f">Cliente A</text>
+      <text x="585" y="242" fill="#61736f">Cliente B</text>
+      <rect x="432" y="40" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="52" fill="#2f6b4f">LOCK · cuenta 0</text>
+      <rect x="432" y="66" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="78" fill="#2f6b4f">INSERT · commit</text>
+      <rect x="432" y="92" width="196" height="18" rx="4" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="440" y="104" fill="#7a5a1e">espera el lock…</text>
+      <rect x="432" y="118" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="130" fill="#2f6b4f">LOCK liberado · cuenta 1</text>
+      <rect x="432" y="144" width="196" height="18" rx="4" fill="#2f6b4f"/>
+      <text x="440" y="156" fill="#fff" font-weight="700">409 Conflicto ✔</text>
+    </g>
+  </svg>
+
+  <div class="grid2 mt2">
+    <div class="callout teal">
+      <b>@Transactional</b> es obligatorio: sin transacción, el lock se libera antes del INSERT y la protección desaparece. El método completo vive en una sola transacción.
+    </div>
+    <div class="callout">
+      <b>ACID:</b> atomicidad (todo o nada), consistencia (CHECK/FK), aislamiento (lock) y durabilidad (volumen de PostgreSQL).
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: WIZARD + CALENDARIO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Angular: wizard</div>
+  </div>
+
+  <div class="kicker">Cierre del flujo</div>
+  <h2>El calendario bloquea; el backend decide<span class="thin">.</span></h2>
+  <p class="lead">El wizard solo envía <code>servicioId</code>, fechas y notas. No envía precio ni total. La respuesta trae el id, el total y el estado; con eso Angular muestra el código <code>AND-000X</code>.</p>
+
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/features/reservas/reserva-wizard/reserva-wizard.component.ts">frontend/.../features/reservas/reserva-wizard/reserva-wizard.component.ts · líneas 142–165</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">142</span><span class="lc">  pagar(): void {</span></div><div class="cl"><span class="ln">143</span><span class="lc">    this.enviadoPago = true;</span></div><div class="cl"><span class="ln">144</span><span class="lc">    this.errorPago.set('');</span></div><div class="cl"><span class="ln">145</span><span class="lc"></span></div><div class="cl hl"><span class="ln">146</span><span class="lc">    if (this.pagoForm.invalid) {</span></div><div class="cl"><span class="ln">147</span><span class="lc">      this.pagoForm.markAllAsTouched();</span></div><div class="cl"><span class="ln">148</span><span class="lc">      return;</span></div><div class="cl"><span class="ln">149</span><span class="lc">    }</span></div><div class="cl"><span class="ln">150</span><span class="lc"></span></div><div class="cl"><span class="ln">151</span><span class="lc">    const rango = this.rango();</span></div><div class="cl"><span class="ln">152</span><span class="lc">    if (!rango) {</span></div><div class="cl"><span class="ln">153</span><span class="lc">      this.paso.set('fechas');</span></div><div class="cl"><span class="ln">154</span><span class="lc">      this.errorFechas.set('Vuelve a seleccionar tus fechas.');</span></div><div class="cl"><span class="ln">155</span><span class="lc">      return;</span></div><div class="cl"><span class="ln">156</span><span class="lc">    }</span></div><div class="cl"><span class="ln">157</span><span class="lc"></span></div><div class="cl hl"><span class="ln">158</span><span class="lc">    this.paso.set('procesando');</span></div><div class="cl"><span class="ln">159</span><span class="lc">    this.temporizador = setTimeout(() =&gt; {</span></div><div class="cl hl"><span class="ln">160</span><span class="lc">      this.reservaService.crearReserva({</span></div><div class="cl"><span class="ln">161</span><span class="lc">        servicioId: this.servicio.id!,</span></div><div class="cl"><span class="ln">162</span><span class="lc">        fechaEntrada: rango.entrada,</span></div><div class="cl"><span class="ln">163</span><span class="lc">        fechaSalida: rango.salida,</span></div><div class="cl"><span class="ln">164</span><span class="lc">        notas: this.notas.value.trim() || undefined</span></div><div class="cl"><span class="ln">165</span><span class="lc">      }).subscribe({</span></div></div></div>
+  <div class="code-wrap"><div class="code-head"><span class="path" title="frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts">frontend/.../features/catalogo/date-range-calendar/date-range-calendar.component.ts · líneas 156–162</span><span class="badge">TS</span></div><div class="code" data-lang="ts"><div class="cl"><span class="ln">156</span><span class="lc">  private estaOcupado(iso: string): boolean {</span></div><div class="cl hl"><span class="ln">157</span><span class="lc">    return this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt;= iso &amp;&amp; iso &lt; rango.fechaSalida);</span></div><div class="cl"><span class="ln">158</span><span class="lc">  }</span></div><div class="cl"><span class="ln">159</span><span class="lc"></span></div><div class="cl"><span class="ln">160</span><span class="lc">  private rangoLibre(entrada: string, salida: string): boolean {</span></div><div class="cl hl"><span class="ln">161</span><span class="lc">    return !this.ocupados().some((rango) =&gt; rango.fechaEntrada &lt; salida &amp;&amp; rango.fechaSalida &gt; entrada);</span></div><div class="cl"><span class="ln">162</span><span class="lc">  }</span></div></div></div>
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <h4>1. Elegir fechas</h4>
+      <p class="small">El calendario deshabilita pasado y ocupado; valida que el rango no cruce una reserva.</p>
+    </div>
+    <div class="card">
+      <h4>2. Simular pago</h4>
+      <p class="small">No se envían datos de tarjeta. Es una simulación académica; el foco es la reserva.</p>
+    </div>
+    <div class="card">
+      <h4>3. Confirmar</h4>
+      <p class="small">Si el backend responde 409, el wizard vuelve al paso de pago y muestra el mensaje.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Pregunta probable:</b> “¿Qué pasa si el usuario manipula el HTML y elige un día ocupado?” — El backend vuelve a validar el solapamiento y responde <b>409</b>. El calendario es una ayuda visual, no la garantía.
+  </div>
+
+  <div class="callout teal mt2">
+    <b>Pregunta probable:</b> “¿Qué pasa si el pago falla?” — En esta demo el pago es simulado y no afecta la reserva. En un sistema real, la reserva debería crearse en estado <code>PENDIENTE</code> y confirmarse con la pasarela; hoy se crea <code>CONFIRMADA</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+<!-- ============================================================
+     PREGUNTAS PARTE 1
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PREGUNTAS</span> · Parte 1 · Cruz</div>
+  </div>
+
+  <div class="kicker">Banco de preguntas</div>
+  <h2>PostgreSQL, JPA y modelo<span class="thin">.</span></h2>
+  <p class="lead">Respuestas cortas para no quedarse en blanco. Si la pregunta pide código, señala el archivo y la línea; no recites de memoria.</p>
+
+  <div class="grid2 mt2">
+    <div class="qa">
+      <div class="q"><span class="qn">1</span><span>¿Por qué PostgreSQL y no H2?</span></div>
+      <div class="a">Porque es el motor real: soporta CHECK, FK, índices, transacciones y bloqueos. H2 queda solo para tests rápidos. <span class="ref">application.properties 12–31</span></div>
+
+      <div class="q"><span class="qn">2</span><span>¿Cómo se conecta Spring Boot?</span></div>
+      <div class="a">Con <code>spring.datasource.url</code>, usuario, contraseña y el driver de PostgreSQL. HikariCP administra el pool. <span class="ref">application.properties 12–20</span></div>
+
+      <div class="q"><span class="qn">3</span><span>¿Qué hace <code>ddl-auto=update</code>?</span></div>
+      <div class="a">Hibernate crea o actualiza tablas a partir de las entidades. Es cómodo en desarrollo; en producción se usa Flyway con <code>validate</code>.</div>
+
+      <div class="q"><span class="qn">4</span><span>¿Dónde están las claves foráneas?</span></div>
+      <div class="a">En <code>reservas.usuario_id</code> y <code>reservas.servicio_id</code>, generadas por <code>@JoinColumn</code>. También <code>servicios.categoria_id</code>. <span class="ref">Reserva.java 40–48</span></div>
+
+      <div class="q"><span class="qn">5</span><span>¿Qué restricciones tiene <code>reservas</code>?</span></div>
+      <div class="a">PK, dos FK, índices por servicio/fechas y usuario, y un CHECK de fechas, total y estado. <span class="ref">Reserva.java 10–14</span></div>
+
+      <div class="q"><span class="qn">6</span><span>¿Por qué <code>ManyToOne</code> y no <code>OneToMany</code>?</span></div>
+      <div class="a">Porque la reserva pertenece a un usuario y a un servicio. No necesitamos una colección dentro de Usuario; evitamos bidireccionalidad y consultas accidentales.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><span class="qn">7</span><span>¿Qué es <code>FetchType.LAZY</code>?</span></div>
+      <div class="a">Hibernate carga la relación solo al acceder. Por eso el DTO se arma dentro del servicio transaccional; <code>open-in-view</code> está en false.</div>
+
+      <div class="q"><span class="qn">8</span><span>¿JPQL es lo mismo que SQL?</span></div>
+      <div class="a">No. JPQL usa entidades y atributos; Hibernate lo traduce al SQL de PostgreSQL. Los parámetros se enlazan, no se concatenan. <span class="ref">ReservaRepository 35–48</span></div>
+
+      <div class="q"><span class="qn">9</span><span>¿Qué hace <code>@GeneratedValue(IDENTITY)</code>?</span></div>
+      <div class="a">Delega el id a la columna identity de PostgreSQL: <code>bigint generated by default as identity</code>. <span class="ref">Reserva.java 17–19</span></div>
+
+      <div class="q"><span class="qn">10</span><span>¿Cómo se ve la base en pgAdmin?</span></div>
+      <div class="a">Host <code>postgres</code> (Docker), puerto 5432, BD <code>andes_suites</code>, usuario <code>andes</code>. Luego <code>\dt</code> y <code>\d reservas</code>.</div>
+
+      <div class="q"><span class="qn">11</span><span>¿Para qué creaste índices?</span></div>
+      <div class="a">Para acelerar la consulta de solapamiento por servicio y rango de fechas. <span class="ref">Reserva.java 10–13</span></div>
+
+      <div class="q"><span class="qn">12</span><span>¿Por qué los tests usan H2?</span></div>
+      <div class="a">Para que <code>mvnw test</code> corra sin PostgreSQL. La app real siempre usa PostgreSQL. <span class="ref">src/test/resources/application.properties</span></div>
+    </div>
+  </div>
+
+  <div class="callout close mt3">
+    <b>Si no sabes una línea:</b> “Esa línea delega en la capa de repositorio; el detalle exacto está en <code>ReservaRepository</code>, líneas 35–48”. Nunca inventes: ubica el archivo y explica la intención.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
+</section>
+
+<!-- ============================================================
+     PREGUNTAS PARTE 2
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PREGUNTAS</span> · Parte 2 · Sebastián</div>
+  </div>
+
+  <div class="kicker">Banco de preguntas</div>
+  <h2>REST, seguridad y Angular<span class="thin">.</span></h2>
+  <p class="lead">La mayoría de preguntas de esta parte son conceptuales. Responde con una definición corta y un ejemplo del proyecto.</p>
+
+  <div class="grid2 mt2">
+    <div class="qa">
+      <div class="q"><span class="qn">1</span><span>¿Qué es REST?</span></div>
+      <div class="a">Un estilo para exponer recursos por URL y operarlos con verbos HTTP, intercambiando JSON y sin estado en el servidor.</div>
+
+      <div class="q"><span class="qn">2</span><span>¿401 vs 403?</span></div>
+      <div class="a">401: no hay token o expiró. 403: hay token, pero el rol no alcanza. <span class="ref">SecurityConfig 60–66</span></div>
+
+      <div class="q"><span class="qn">3</span><span>¿Por qué 201 al registrar o reservar?</span></div>
+      <div class="a">Porque se crea un recurso nuevo: un usuario o una reserva. El login devuelve 200 porque no crea nada.</div>
+
+      <div class="q"><span class="qn">4</span><span>¿Qué hace <code>@Valid</code>?</span></div>
+      <div class="a">Ejecuta Bean Validation sobre el DTO antes de entrar al método. Si falla, responde 400 con el mensaje del campo. <span class="ref">ReservaController 27–28</span></div>
+
+      <div class="q"><span class="qn">5</span><span>¿Dónde se manejan los errores?</span></div>
+      <div class="a">En <code>GlobalExceptionHandler</code>, con <code>@RestControllerAdvice</code>. Todos los errores salen como <code>{"error":"..."}</code>. <span class="ref">GlobalExceptionHandler 19–57</span></div>
+
+      <div class="q"><span class="qn">6</span><span>¿Qué es un DTO y por qué usarlo?</span></div>
+      <div class="a">Es el contrato JSON. Evita exponer entidades, contraseñas o relaciones LAZY, y permite validar solo lo que el cliente debe enviar.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><span class="qn">7</span><span>¿Cómo funciona JWT?</span></div>
+      <div class="a">El servidor firma un token con email y rol; el cliente lo envía en <code>Authorization</code>; el filtro valida firma y expiración. <span class="ref">JwtUtil 32–44</span></div>
+
+      <div class="q"><span class="qn">8</span><span>¿Dónde se guarda el token?</span></div>
+      <div class="a">En <code>localStorage</code> (<code>andes_token</code>). En producción se recomienda cookie <code>httpOnly</code> + refresh token. <span class="ref">auth.service.ts 12–13</span></div>
+
+      <div class="q"><span class="qn">9</span><span>¿Para qué un guard si el backend protege?</span></div>
+      <div class="a">Para no mostrar una pantalla que fallará con 403 y redirigir con <code>returnUrl</code>. Es UX; la seguridad real está en Spring Security.</div>
+
+      <div class="q"><span class="qn">10</span><span>¿Qué hace un interceptor?</span></div>
+      <div class="a">Centraliza la cabecera JWT y la traducción de errores; los componentes no repiten esa lógica. <span class="ref">auth.interceptor.ts 7–19</span></div>
+
+      <div class="q"><span class="qn">11</span><span>¿Qué son signals?</span></div>
+      <div class="a">Estado reactivo. <code>usuario</code> es signal y <code>isAdmin</code> es computed; al cambiar la sesión, la navbar y los guards reaccionan.</div>
+
+      <div class="q"><span class="qn">12</span><span>¿Por qué componentes standalone?</span></div>
+      <div class="a">Menos boilerplate que NgModules, imports explícitos y mejor lazy loading. <span class="ref">app.routes.ts 8–42</span></div>
+    </div>
+  </div>
+
+  <div class="callout teal mt3">
+    <b>Pregunta trampa:</b> “¿El frontend es seguro?” — No. El frontend solo mejora la experiencia; cualquiera puede llamar a la API. La seguridad está en el JWT, los roles del backend y las restricciones de PostgreSQL.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     PREGUNTAS PARTE 3
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PREGUNTAS</span> · Parte 3 · Luis</div>
+  </div>
+
+  <div class="kicker">Banco de preguntas</div>
+  <h2>La lógica de reservas<span class="thin">.</span></h2>
+  <p class="lead">Si el profesor quiere profundizar, irá a estas preguntas. Todas se responden apuntando a <code>ReservaService</code>, <code>ReservaRepository</code> o <code>ServicioRepository</code>.</p>
+
+  <div class="grid2 mt2">
+    <div class="qa">
+      <div class="q"><span class="qn">1</span><span>¿Cómo evitas la sobreventa?</span></div>
+      <div class="a">Transacción + bloqueo pesimista de la suite + consulta de solapamiento antes del INSERT. <span class="ref">ReservaService 35–75</span></div>
+
+      <div class="q"><span class="qn">2</span><span>¿Qué hace <code>findByIdParaReservar</code>?</span></div>
+      <div class="a">Ejecuta <code>SELECT ... FOR UPDATE</code> sobre la suite. La fila queda bloqueada hasta el commit o rollback. <span class="ref">ServicioRepository 30–34</span></div>
+
+      <div class="q"><span class="qn">3</span><span>¿Qué pasa si dos reservan a la vez?</span></div>
+      <div class="a">La segunda espera el lock, vuelve a contar y encuentra 1 reserva; recibe 409. No se inserta la segunda.</div>
+
+      <div class="q"><span class="qn">4</span><span>¿Por qué no basta validar en Angular?</span></div>
+      <div class="a">Porque el cliente puede modificar la petición. El backend revalida fechas, disponibilidad y solapamiento; PostgreSQL aplica CHECK/FK.</div>
+
+      <div class="q"><span class="qn">5</span><span>¿Cómo se calcula el total?</span></div>
+      <div class="a"><code>ChronoUnit.DAYS.between(entrada, salida) × precio</code>, en el servidor. El cliente no envía el total. <span class="ref">ReservaService 77–82</span></div>
+
+      <div class="q"><span class="qn">6</span><span>¿Por qué el check-out es exclusivo?</span></div>
+      <div class="a">Porque el día de salida la suite vuelve a estar libre. Por eso se usa <code>&lt;</code> y <code>&gt;</code>, no <code>&lt;=</code>/<code>&gt;=</code>. <span class="ref">ReservaRepository 42–43</span></div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><span class="qn">7</span><span>¿Por qué no se borra una reserva?</span></div>
+      <div class="a">Se cambia el estado a CANCELADA para conservar historial y auditoría. Las consultas de disponibilidad excluyen ese estado.</div>
+
+      <div class="q"><span class="qn">8</span><span>¿Cuándo se puede cancelar?</span></div>
+      <div class="a">Antes del check-in, una sola vez y solo el dueño o un ADMIN. <span class="ref">ReservaService 119–144</span></div>
+
+      <div class="q"><span class="qn">9</span><span>¿Qué pasa si borro una suite con reservas?</span></div>
+      <div class="a">El servicio responde 409 y sugiere marcarla como no disponible. No se rompe el historial. <span class="ref">ServicioService 163–178</span></div>
+
+      <div class="q"><span class="qn">10</span><span>¿Qué pasa si falla el INSERT?</span></div>
+      <div class="a"><code>@Transactional</code> hace rollback: no queda una reserva a medias ni un lock liberado incorrectamente.</div>
+
+      <div class="q"><span class="qn">11</span><span>¿Qué es ACID?</span></div>
+      <div class="a">Atomicidad, consistencia, aislamiento y durabilidad. El lock cubre el aislamiento; los CHECK/FK, la consistencia.</div>
+
+      <div class="q"><span class="qn">12</span><span>¿Qué mejorarías?</span></div>
+      <div class="a">Flyway, BigDecimal para dinero, número de huéspedes, refresh tokens, JOIN FETCH para evitar N+1 y pruebas de concurrencia.</div>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Si te preguntan por una línea exacta:</b> primero di qué intención tiene (“aquí bloqueo la suite para que nadie más la lea”), luego señala el archivo y la línea. La intención vale más que memorizar el texto.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     PREGUNTAS CRUZADAS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PREGUNTAS</span> · Todos</div>
+  </div>
+
+  <div class="kicker">Preguntas cruzadas</div>
+  <h2>Las que puede responder cualquiera<span class="thin">.</span></h2>
+  <p class="lead">Estas preguntas conectan las tres partes. Si el profesor no recuerda quién hizo qué, cualquiera debe poder contestar sin contradicciones.</p>
+
+  <div class="grid2 mt2">
+    <div class="qa">
+      <div class="q"><span class="qn">1</span><span>¿Por qué Docker?</span></div>
+      <div class="a">Para que PostgreSQL y pgAdmin se levanten igual en cualquier laptop. La app no está dockerizada; solo la base. No hace falta Dockerfile.</div>
+
+      <div class="q"><span class="qn">2</span><span>¿Qué pasa si borro la base?</span></div>
+      <div class="a"><code>docker compose down -v</code> elimina el volumen. Al subir de nuevo y reiniciar el backend, <code>DataInitializer</code> repuebla categorías, suites y usuarios.</div>
+
+      <div class="q"><span class="qn">3</span><span>¿Puedo registrarme como ADMIN?</span></div>
+      <div class="a">No. El servicio ignora el rol enviado y siempre crea CLIENTE. Los admin salen de <code>DataInitializer</code>. <span class="ref">UsuarioService 50–60</span></div>
+
+      <div class="q"><span class="qn">4</span><span>¿Qué pasa si expira el token?</span></div>
+      <div class="a">La API responde 401; el <code>errorInterceptor</code> borra la sesión y redirige al login. <span class="ref">error.interceptor.ts 19–26</span></div>
+
+      <div class="q"><span class="qn">5</span><span>¿Por qué no devuelves entidades?</span></div>
+      <div class="a">Porque una entidad puede tener relaciones LAZY, campos sensibles o un contrato inestable. El DTO controla exactamente qué se serializa.</div>
+
+      <div class="q"><span class="qn">6</span><span>¿Qué pasa si cambia el precio?</span></div>
+      <div class="a">La reserva guarda el total calculado al momento de crearse. Cambiar el precio de la suite no altera reservas pasadas.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><span class="qn">7</span><span>¿Cómo reinicio la demo?</span></div>
+      <div class="a"><code>docker compose down -v</code>, <code>docker compose up -d</code>, reiniciar backend. El frontend se recarga solo.</div>
+
+      <div class="q"><span class="qn">8</span><span>¿Qué pasa si el backend está caído?</span></div>
+      <div class="a">El frontend recibe status 0 y muestra “No se pudo conectar con el servidor”. <span class="ref">error.interceptor.ts 17–18</span></div>
+
+      <div class="q"><span class="qn">9</span><span>¿Qué es N+1?</span></div>
+      <div class="a">Una consulta por cada relación al listar. Aquí es posible al listar reservas con usuario/servicio LAZY; se corrige con JOIN FETCH o @EntityGraph.</div>
+
+      <div class="q"><span class="qn">10</span><span>¿Qué pasa con fechas pasadas?</span></div>
+      <div class="a">Bean Validation responde 400 con <code>@FutureOrPresent</code>; el servicio también lo comprueba. <span class="ref">ReservaDTO 17–19</span></div>
+
+      <div class="q"><span class="qn">11</span><span>¿Por qué Double y no BigDecimal?</span></div>
+      <div class="a">Double fue suficiente para la demo, pero para dinero real conviene BigDecimal por redondeo. Lo reconozco como mejora.</div>
+
+      <div class="q"><span class="qn">12</span><span>¿Puedo tener dos suites con el mismo nombre?</span></div>
+      <div class="a">No. El servicio lo valida y PostgreSQL tiene <code>uk_servicio_nombre</code>. Devuelve 400/409. <span class="ref">Servicio.java 8–14</span></div>
+    </div>
+  </div>
+
+  <div class="callout teal mt3">
+    <b>Regla de coherencia:</b> si una pregunta cruza partes, responde solo tu parte y pasa la palabra: “Eso lo explica Cruz en el modelo” o “Luis lo detalla en la transacción”. Eso se ve como dominio del conjunto, no como evasión.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Equipo completo</span></div>
+</section>
+
+<!-- ============================================================
+     REPARTO FINAL / DEMO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">CIERRE</span> · Reparto y demo</div>
+  </div>
+
+  <div class="kicker">Guion de 12 minutos</div>
+  <h2>Quién dice qué y en qué orden<span class="thin">.</span></h2>
+  <p class="lead">El orden sigue el flujo real: primero los datos, luego la API y al final la regla crítica. No se pisa el tema del otro.</p>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:12%">Minuto</th><th style="width:10%">Quién</th><th style="width:45%">Demo / acción</th><th>Frase de transición</th></tr></thead>
+    <tbody>
+      <tr><td><b>0:00–3:30</b></td><td><b>Cruz</b></td><td>Abrir pgAdmin o psql: <code>\dt</code>, <code>\d reservas</code>, <code>SELECT * FROM servicios;</code>. Señalar el modelo y las entidades.</td><td>“Con los datos y el modelo claros, Sebastián muestra cómo se exponen por REST.”</td></tr>
+      <tr><td><b>3:30–7:00</b></td><td><b>Sebastián</b></td><td>Login admin, panel, crear una suite, editar precio e intentar borrar una con reservas. Mostrar 201 y 409. Señalar el guard y el interceptor.</td><td>“Con la API y la seguridad resueltas, Luis explica la regla que evita la sobreventa.”</td></tr>
+      <tr><td><b>7:00–11:30</b></td><td><b>Luis</b></td><td>Como cliente: reservar una suite libre. Intentar las mismas fechas en otra pestaña → 409. Cancelar antes del check-in. Mostrar el código y el estado.</td><td>“Eso es todo: datos íntegros, API segura y una transacción que impide la sobreventa.”</td></tr>
+      <tr><td><b>11:30–12:00</b></td><td><b>Luis</b></td><td>Cierre: 16 pruebas, PostgreSQL real, mejoras (Flyway, BigDecimal, refresh tokens).</td><td>“Gracias. ¿Preguntas?”</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid3 mt3">
+    <div class="card tint">
+      <div class="eyebrow">Cruz · respaldo</div>
+      <p class="small mt2">Si pgAdmin no abre: <code>docker exec -it andes-suites-postgres psql -U andes -d andes_suites</code>. Si no hay Docker: muestra las capturas de esta guía y explica el esquema.</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Sebastián · respaldo</div>
+      <p class="small mt2">Si el panel falla: usa Postman o <code>curl</code> con el token. Login → GET servicios → POST servicio → DELETE con reservas (409).</p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Luis · respaldo</div>
+      <p class="small mt2">Si el navegador falla: muestra el <code>curl</code> de la reserva y el 409. Si no hay API: explica la consulta de solapamiento y el lock en el código.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Ensayo recomendado:</b> una pasada completa con cronómetro, otra solo con las transiciones y una tercera respondiendo preguntas al azar de este manual. El objetivo es 12 minutos, no 20.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Equipo completo</span></div>
+</section>
+
+<!-- ============================================================
+     CHECKLIST FINAL
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">CIERRE</span> · Checklist y problemas</div>
+  </div>
+
+  <div class="kicker">Antes de presentar</div>
+  <h2>Checklist de 10 minutos<span class="thin">.</span></h2>
+
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Entorno</h4>
+      <ul class="check small">
+        <li>Docker Desktop abierto.</li>
+        <li><code>docker compose ps</code> → postgres <i>healthy</i> y pgAdmin <i>up</i>.</li>
+        <li>Backend en <code>localhost:8080</code> sin errores.</li>
+        <li>Frontend en <code>localhost:4200</code>.</li>
+        <li>pgAdmin con el servidor <code>postgres</code> ya registrado.</li>
+        <li>Login admin y cliente probados.</li>
+        <li><code>./mvnw test</code> → 16 pruebas OK.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Discurso</h4>
+      <ul class="check small">
+        <li>Cada uno sabe su frase de entrada y salida.</li>
+        <li>Luis no empieza hasta que Sebastián termine.</li>
+        <li>Tienen a mano las fechas libres para la demo.</li>
+        <li>Sabes señalar archivo + línea, no recitar.</li>
+        <li>Plan B: curl, psql y capturas del manual.</li>
+        <li>Cierre con mejoras, no con disculpas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="t mt4 compact">
+    <thead><tr><th style="width:30%">Síntoma</th><th style="width:34%">Causa probable</th><th>Solución rápida</th></tr></thead>
+    <tbody>
+      <tr><td>Connection refused :5432</td><td>PostgreSQL no está corriendo</td><td><code>docker compose up -d</code></td></tr>
+      <tr><td>Port 8080 already in use</td><td>Backend ya corriendo</td><td><code>lsof -ti:8080 | xargs kill</code></td></tr>
+      <tr><td>Port 4200 already in use</td><td>Angular ya corriendo</td><td>Cerrar el proceso o <code>npm start -- --port 4300</code></td></tr>
+      <tr><td>401 en el frontend</td><td>Token expirado o ausente</td><td>Volver a iniciar sesión</td></tr>
+      <tr><td>403 en admin</td><td>Usuario sin rol ADMIN</td><td>Usar <code>admin@andessuites.com</code></td></tr>
+      <tr><td>409 al reservar</td><td>La suite ya está ocupada</td><td>Elegir otras fechas; es el comportamiento correcto</td></tr>
+      <tr><td>pgAdmin no ve tablas</td><td>Host incorrecto</td><td>Host <code>postgres</code>, puerto 5432</td></tr>
+      <tr><td>Datos extraños en la demo</td><td>BD con pruebas anteriores</td><td><code>docker compose down -v</code> y reiniciar backend</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout teal mt4">
+    <b>Frase final de Luis:</b> “La conclusión es simple: el frontend valida para el usuario, el backend decide por seguridad y PostgreSQL garantiza la integridad. Ninguna capa sola alcanza; las tres juntas hacen que el sistema no venda dos veces la misma suite.”
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Equipo completo</span></div>
+</section>
+
+<script>
+/* Resaltado de sintaxis sin dependencias externas.
+   Se ejecuta antes de imprimir el PDF con Edge/Chrome. */
+(function () {
+  const escapeHtml = (s) => s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const tokenRe = /(\/\/[^\n]*|#[^\n]*|"[^"\n]*"|'[^'\n]*'|@[A-Za-z_]\w*|\b(?:abstract|async|await|boolean|break|case|catch|class|const|continue|default|delete|do|double|else|enum|export|extends|false|final|finally|float|for|from|function|if|implements|import|in|instanceof|int|interface|let|long|new|null|of|package|private|protected|public|readonly|record|return|sealed|short|static|super|switch|synchronized|this|throw|throws|true|try|typeof|var|void|volatile|while|String|LocalDate|LocalDateTime|List|Optional|Long|Integer|Double|Boolean)\b|\b\d+(?:\.\d+)?\b)/g;
+
+  function highlight(text, lang) {
+    const safe = escapeHtml(text);
+    if (lang === 'conf') {
+      return safe.replace(/(#[^\n]*)/g, '<span class="tok-com">$1</span>');
+    }
+    return safe.replace(tokenRe, (m) => {
+      if (m.startsWith('//') || m.startsWith('#')) return '<span class="tok-com">' + m + '</span>';
+      if (m.startsWith('"') || m.startsWith("'")) return '<span class="tok-str">' + m + '</span>';
+      if (m.startsWith('@')) return '<span class="tok-ann">' + m + '</span>';
+      if (/^\d/.test(m)) return '<span class="tok-num">' + m + '</span>';
+      return '<span class="tok-key">' + m + '</span>';
+    });
+  }
+
+  document.querySelectorAll('.code').forEach((code) => {
+    const lang = code.dataset.lang || 'java';
+    code.querySelectorAll('.lc').forEach((line) => {
+      line.innerHTML = highlight(line.textContent, lang);
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

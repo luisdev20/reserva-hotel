@@ -1,0 +1,316 @@
+<!-- ============================================================
+     PORTADILLA PARTE 3
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">03</div>
+  <div class="kicker">Parte 3 · 4.5 minutos · cierre</div>
+  <h2>La regla que<br>sostiene el sistema.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:138mm;">Dos personas, la misma suite, las mismas fechas. La parte más delicada no es guardar: es garantizar que la segunda reciba un <b style="color:#e2b86b;">409</b> y no una sobreventa.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta y cierra</span>
+      <b>Luis</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>Flujo de reserva:</b> validaciones, total y persistencia.</li>
+    <li><b>Solapamiento:</b> la consulta que compara rangos.</li>
+    <li><b>Concurrencia:</b> transacción + bloqueo pesimista.</li>
+    <li><b>Cancelación y cierre:</b> reglas, demo y mejoras.</li>
+  </ul>
+
+  <div class="part-quote">“La regla no vive en la pantalla: vive en la transacción.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 3 · Luis</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESERVA PASO A PASO
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Flujo de reserva</div>
+  </div>
+
+  <div class="kicker">El corazón</div>
+  <h2>Una reserva, seis decisiones<span class="thin">.</span></h2>
+  <p class="lead">Este método es el que más preguntas va a generar. Cada línea resaltada tiene un porqué: validar, bloquear, contar, calcular y guardar.</p>
+
+  @@CODE|src/main/java/sistemaReserva/service/ReservaService.java|35|75|35,49,53,62,70,72@@
+
+  <svg class="diagram mt2" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="sarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+      <marker id="sarrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#c49a4a"/>
+      </marker>
+    </defs>
+    <g font-size="7.2">
+      <rect x="8" y="24" width="110" height="34" rx="7" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="22" y="45" font-weight="700" fill="#0b4f5c">Angular</text>
+      <rect x="168" y="24" width="110" height="34" rx="7" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="182" y="45" font-weight="700" fill="#0b4f5c">Controller</text>
+      <rect x="328" y="24" width="110" height="34" rx="7" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="342" y="45" font-weight="700" fill="#7a5a1e">Service</text>
+      <rect x="488" y="24" width="110" height="34" rx="7" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="502" y="45" font-weight="700" fill="#7a5a1e">Repository</text>
+      <rect x="648" y="24" width="104" height="34" rx="7" fill="#0f2a30"/>
+      <text x="660" y="45" font-weight="700" fill="#f4efe3">PostgreSQL</text>
+
+      <line x1="63" y1="58" x2="63" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="223" y1="58" x2="223" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="383" y1="58" x2="383" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="543" y1="58" x2="543" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+      <line x1="700" y1="58" x2="700" y2="192" stroke="#c8d8d3" stroke-dasharray="3 3"/>
+
+      <line x1="63" y1="76" x2="220" y2="76" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="70" y="71" fill="#0b4f5c">POST /api/reservas + JWT</text>
+      <line x1="223" y1="98" x2="380" y2="98" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="230" y="93" fill="#0b4f5c">@Valid + email del token</text>
+      <line x1="383" y1="120" x2="540" y2="120" stroke="#c49a4a" stroke-width="1.7" marker-end="url(#sarrowGold)"/>
+      <text x="390" y="115" fill="#8a6a2f" font-weight="700">findByIdParaReservar() · FOR UPDATE</text>
+      <line x1="543" y1="142" x2="698" y2="142" stroke="#c49a4a" stroke-width="1.5" marker-end="url(#sarrowGold)"/>
+      <text x="550" y="137" fill="#8a6a2f">SELECT ... FOR UPDATE</text>
+      <line x1="698" y1="164" x2="543" y2="164" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="560" y="159" fill="#0b4f5c">fila bloqueada</text>
+      <line x1="540" y1="184" x2="383" y2="184" stroke="#0b4f5c" stroke-width="1.5" marker-end="url(#sarrow)"/>
+      <text x="410" y="179" fill="#0b4f5c">contar solapamientos → save()</text>
+    </g>
+  </svg>
+
+  <div class="grid3 mt2">
+    <div class="callout teal"><b>1.</b> Valida fechas antes de tocar la base: rápido y barato.</div>
+    <div class="callout"><b>2.</b> Bloquea la suite: la fila queda “reservada” para esta transacción.</div>
+    <div class="callout teal"><b>3.</b> Cuenta solapamientos y guarda; si algo falla, rollback.</div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     SOLAPAMIENTO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Solapamiento</div>
+  </div>
+
+  <div class="kicker">La consulta clave</div>
+  <h2>Si la salida es el día 6, el día 6 está libre<span class="thin">.</span></h2>
+  <p class="lead">La regla es <b>check-out exclusivo</b>: una reserva ocupa desde la entrada hasta el día anterior a la salida. Por eso una reserva que termina el 6 no choca con otra que empieza el 6.</p>
+
+  <div class="split mt2">
+    <div>
+      @@CODE|src/main/java/sistemaReserva/repository/ReservaRepository.java|35|48|38,42,43,45@@
+    </div>
+    <div class="card tint">
+      <h4>Dos rangos se cruzan si…</h4>
+      <p class="small"><code>entrada_existente &lt; salida_nueva</code><br>y<br><code>salida_existente &gt; entrada_nueva</code></p>
+      <p class="small">Ambas condiciones se cumplen a la vez. Si una falla, no hay solapamiento.</p>
+      <div class="callout teal mt2"><b>Ojo:</b> no se usa <code>&lt;=</code> ni <code>&gt;=</code>. Ese detalle es el que permite reservar el mismo día del check-out.</div>
+    </div>
+  </div>
+
+  <svg class="diagram mt3" viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="7.2">
+      <text x="10" y="16" font-weight="700" fill="#0b2b32">Ejemplo: reserva existente del día 3 al 6</text>
+      <g stroke="#d6cec0" stroke-width="0.8">
+        <line x1="120" y1="30" x2="120" y2="190"/><line x1="180" y1="30" x2="180" y2="190"/>
+        <line x1="240" y1="30" x2="240" y2="190"/><line x1="300" y1="30" x2="300" y2="190"/>
+        <line x1="360" y1="30" x2="360" y2="190"/><line x1="420" y1="30" x2="420" y2="190"/>
+        <line x1="480" y1="30" x2="480" y2="190"/><line x1="540" y1="30" x2="540" y2="190"/>
+        <line x1="600" y1="30" x2="600" y2="190"/><line x1="660" y1="30" x2="660" y2="190"/>
+      </g>
+      <g fill="#7b8b86" text-anchor="middle">
+        <text x="120" y="205">1</text><text x="180" y="205">2</text><text x="240" y="205">3</text>
+        <text x="300" y="205">4</text><text x="360" y="205">5</text><text x="420" y="205">6</text>
+        <text x="480" y="205">7</text><text x="540" y="205">8</text><text x="600" y="205">9</text><text x="660" y="205">10</text>
+      </g>
+
+      <rect x="240" y="40" width="180" height="24" rx="5" fill="#0b4f5c"/>
+      <text x="250" y="56" fill="#fff" font-weight="700">Existente [3, 6)</text>
+
+      <rect x="300" y="82" width="120" height="22" rx="5" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="310" y="97" fill="#9d3e37">Nueva [4, 5) → 409</text>
+
+      <rect x="120" y="124" width="120" height="22" rx="5" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="130" y="139" fill="#2f6b4f">Nueva [1, 3) → OK</text>
+
+      <rect x="420" y="166" width="120" height="22" rx="5" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="430" y="181" fill="#2f6b4f">Nueva [6, 8) → OK</text>
+    </g>
+  </svg>
+
+  <table class="t mt2 compact">
+    <thead><tr><th>Caso</th><th><code>entradaExistente &lt; salidaNueva</code></th><th><code>salidaExistente &gt; entradaNueva</code></th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Nueva [4, 5)</td><td class="ok">3 &lt; 5 ✔</td><td class="ok">6 &gt; 4 ✔</td><td><span class="pill red">Se cruza</span></td></tr>
+      <tr><td>Nueva [1, 3)</td><td class="no">3 &lt; 3 ✘</td><td class="ok">6 &gt; 1 ✔</td><td><span class="pill green">Libre</span></td></tr>
+      <tr><td>Nueva [6, 8)</td><td class="ok">3 &lt; 8 ✔</td><td class="no">6 &gt; 6 ✘</td><td><span class="pill green">Libre</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout teal mt2">
+    <b>Pregunta trampa:</b> “¿Por qué no usas <code>BETWEEN</code>?” — Porque <code>BETWEEN</code> incluye los extremos y bloquearía el día de check-out. La regla del hotel es que ese día la suite vuelve a estar libre.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     TOTAL Y CANCELACIÓN
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Total y cancelación</div>
+  </div>
+
+  <div class="kicker">Después de validar</div>
+  <h2>El total se calcula en el servidor<span class="thin">; la cancelación tiene fecha límite.</span></h2>
+  <p class="lead">El cliente no envía el precio. El backend cuenta las noches, multiplica por el precio vigente de la suite y guarda el total. Cancelar no borra: cambia el estado y libera las fechas.</p>
+
+  @@CODE|src/main/java/sistemaReserva/service/ReservaService.java|80|99|82,84,89,99@@
+  @@CODE|src/main/java/sistemaReserva/service/ReservaService.java|120|143|120,126,131,136,141@@
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:34%">Regla de negocio</th><th style="width:30%">Dónde se aplica</th><th>Respuesta si falla</th></tr></thead>
+    <tbody>
+      <tr><td>Entrada no puede ser pasada</td><td><code>@FutureOrPresent</code> + servicio</td><td><b>400</b> · “La fecha de entrada no puede ser anterior a hoy”</td></tr>
+      <tr><td>Salida posterior a entrada</td><td>Servicio + <code>CHECK</code> en PostgreSQL</td><td><b>400</b> · “La fecha de salida debe ser posterior…”</td></tr>
+      <tr><td>Suite disponible</td><td><code>crearReserva</code></td><td><b>409</b> · “El servicio no se encuentra disponible”</td></tr>
+      <tr><td>Sin solapamiento</td><td>JPQL + lock pesimista</td><td><b>409</b> · “La suite ya está reservada en ese rango”</td></tr>
+      <tr><td>Cancelar una sola vez y antes del check-in</td><td><code>cancelarReserva</code></td><td><b>409</b> · “ya inició” / “ya está cancelada”</td></tr>
+      <tr><td>Solo el dueño o un admin cancela</td><td><code>cancelarReserva</code> + controlador</td><td><b>403</b> · “No tiene permisos…”</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     CONCURRENCIA / LOCK
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Concurrencia</div>
+  </div>
+
+  <div class="kicker">La parte más difícil</div>
+  <h2>Dos clics a la vez, una sola reserva<span class="thin">.</span></h2>
+  <p class="lead">Sin bloqueo, dos transacciones pueden leer “0 reservas” y ambas insertar. El bloqueo pesimista serializa el acceso a la misma suite: la segunda espera y vuelve a contar.</p>
+
+  <div class="split mt2">
+    <div>
+      @@CODE|src/main/java/sistemaReserva/repository/ServicioRepository.java|30|34|32@@
+    </div>
+    <div class="card tint">
+      <h4>Qué genera en PostgreSQL</h4>
+      <div class="psql" style="border-radius:7px;font-size:6.9pt;line-height:1.45;">SELECT s.*
+FROM servicios s
+WHERE s.id = ?
+FOR UPDATE;</div>
+      <p class="small mt2">La fila queda bloqueada hasta el <b>commit</b> o <b>rollback</b>. La segunda transacción espera y luego lee el estado actualizado.</p>
+    </div>
+  </div>
+
+  <svg class="diagram mt3" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="7.1">
+      <text x="10" y="15" font-weight="700" fill="#9d3e37">Sin bloqueo → sobreventa</text>
+      <text x="400" y="15" font-weight="700" fill="#2f6b4f">Con bloqueo → una espera</text>
+
+      <line x1="70" y1="28" x2="70" y2="228" stroke="#d6cec0"/>
+      <line x1="230" y1="28" x2="230" y2="228" stroke="#d6cec0"/>
+      <text x="45" y="242" fill="#61736f">Cliente A</text>
+      <text x="205" y="242" fill="#61736f">Cliente B</text>
+      <rect x="52" y="40" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="52" fill="#9d3e37">cuenta 0</text>
+      <rect x="52" y="66" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="78" fill="#9d3e37">INSERT</text>
+      <rect x="52" y="92" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="104" fill="#9d3e37">cuenta 0 (todavía)</text>
+      <rect x="52" y="118" width="196" height="18" rx="4" fill="#f6dedb" stroke="#9d3e37"/>
+      <text x="60" y="130" fill="#9d3e37">INSERT</text>
+      <rect x="52" y="144" width="196" height="18" rx="4" fill="#9d3e37"/>
+      <text x="60" y="156" fill="#fff" font-weight="700">Dos reservas ✘</text>
+
+      <line x1="450" y1="28" x2="450" y2="228" stroke="#d6cec0"/>
+      <line x1="610" y1="28" x2="610" y2="228" stroke="#d6cec0"/>
+      <text x="425" y="242" fill="#61736f">Cliente A</text>
+      <text x="585" y="242" fill="#61736f">Cliente B</text>
+      <rect x="432" y="40" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="52" fill="#2f6b4f">LOCK · cuenta 0</text>
+      <rect x="432" y="66" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="78" fill="#2f6b4f">INSERT · commit</text>
+      <rect x="432" y="92" width="196" height="18" rx="4" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="440" y="104" fill="#7a5a1e">espera el lock…</text>
+      <rect x="432" y="118" width="196" height="18" rx="4" fill="#dcefe1" stroke="#2f6b4f"/>
+      <text x="440" y="130" fill="#2f6b4f">LOCK liberado · cuenta 1</text>
+      <rect x="432" y="144" width="196" height="18" rx="4" fill="#2f6b4f"/>
+      <text x="440" y="156" fill="#fff" font-weight="700">409 Conflicto ✔</text>
+    </g>
+  </svg>
+
+  <div class="grid2 mt2">
+    <div class="callout teal">
+      <b>@Transactional</b> es obligatorio: sin transacción, el lock se libera antes del INSERT y la protección desaparece. El método completo vive en una sola transacción.
+    </div>
+    <div class="callout">
+      <b>ACID:</b> atomicidad (todo o nada), consistencia (CHECK/FK), aislamiento (lock) y durabilidad (volumen de PostgreSQL).
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: WIZARD + CALENDARIO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 3 · LUIS</span> · Angular: wizard</div>
+  </div>
+
+  <div class="kicker">Cierre del flujo</div>
+  <h2>El calendario bloquea; el backend decide<span class="thin">.</span></h2>
+  <p class="lead">El wizard solo envía <code>servicioId</code>, fechas y notas. No envía precio ni total. La respuesta trae el id, el total y el estado; con eso Angular muestra el código <code>AND-000X</code>.</p>
+
+  @@CODE|frontend/src/app/features/reservas/reserva-wizard/reserva-wizard.component.ts|142|165|146,158,160@@
+  @@CODE|frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts|156|162|157,161@@
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <h4>1. Elegir fechas</h4>
+      <p class="small">El calendario deshabilita pasado y ocupado; valida que el rango no cruce una reserva.</p>
+    </div>
+    <div class="card">
+      <h4>2. Simular pago</h4>
+      <p class="small">No se envían datos de tarjeta. Es una simulación académica; el foco es la reserva.</p>
+    </div>
+    <div class="card">
+      <h4>3. Confirmar</h4>
+      <p class="small">Si el backend responde 409, el wizard vuelve al paso de pago y muestra el mensaje.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Pregunta probable:</b> “¿Qué pasa si el usuario manipula el HTML y elige un día ocupado?” — El backend vuelve a validar el solapamiento y responde <b>409</b>. El calendario es una ayuda visual, no la garantía.
+  </div>
+
+  <div class="callout teal mt2">
+    <b>Pregunta probable:</b> “¿Qué pasa si el pago falla?” — En esta demo el pago es simulado y no afecta la reserva. En un sistema real, la reserva debería crearse en estado <code>PENDIENTE</code> y confirmarse con la pasarela; hoy se crea <code>CONFIRMADA</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 3 · Luis</span></div>
+</section>

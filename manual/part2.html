@@ -1,0 +1,487 @@
+<!-- ============================================================
+     PORTADILLA PARTE 2
+     ============================================================ -->
+<section class="page part-cover">
+  <div class="big-num">02</div>
+  <div class="kicker">Parte 2 · 3.5 minutos</div>
+  <h2>La API y la puerta<br>de entrada.</h2>
+  <p class="lead" style="color:#c9d8d4;max-width:135mm;">Cómo Spring Boot recibe una petición HTTP, valida los datos, aplica seguridad y devuelve JSON; y cómo Angular consume esa API sin repetir lógica.</p>
+
+  <div class="who">
+    <div>
+      <span>Presenta</span>
+      <b>Sebastián</b>
+    </div>
+  </div>
+
+  <ul class="agenda clean">
+    <li><b>Capas y CRUD:</b> Controller → Service → Repository.</li>
+    <li><b>DTOs y validación:</b> Bean Validation + reglas de negocio + errores uniformes.</li>
+    <li><b>REST y JWT:</b> verbos, códigos, roles, stateless.</li>
+    <li><b>Angular:</b> rutas, guards, signals, interceptores y formularios.</li>
+  </ul>
+
+  <div class="part-quote">“La API no expone entidades: expone contratos.”</div>
+
+  <div class="cover-foot">
+    <span>Andes Suites · Manual de exposición</span>
+    <span>Parte 2 · Sebastián</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPRING BOOT: CAPAS + CRUD
+     ============================================================ -->
+<section class="page tight-code">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Spring Boot y CRUD</div>
+  </div>
+
+  <div class="kicker">Spring Boot</div>
+  <h2>El CRUD, pero con reglas<span class="thin">.</span></h2>
+  <p class="lead">El controlador solo traduce HTTP. El servicio decide; el repositorio persiste. Por eso el CRUD de servicios no se limita a <code>save()</code>: valida duplicados y protege el historial de reservas.</p>
+
+  @@CODE|src/main/java/sistemaReserva/controller/ServicioController.java|26|45|27,28,29,33,37,38,40@@
+  @@CODE|src/main/java/sistemaReserva/service/ServicioService.java|106|131|107,112,119,129@@
+
+  <table class="t mt3 compact">
+    <thead><tr><th style="width:9%">Verbo</th><th style="width:25%">Ruta</th><th style="width:25%">Método Java</th><th>Qué hace</th><th style="width:13%">Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios</code></td><td><code>listar()</code></td><td>Lista todo o solo disponibles con <code>?soloDisponibles=true</code>.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/{id}</code></td><td><code>obtenerPorId()</code></td><td>Detalle de una suite o servicio.</td><td>200 / 404</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/buscar</code></td><td><code>buscar()</code></td><td>Filtra por precio, texto o fechas.</td><td>200 / 400</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/servicios</code></td><td><code>crear()</code></td><td>Crea una suite; valida nombre único y categoría.</td><td>201 / 400</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/servicios/{id}</code></td><td><code>actualizar()</code></td><td>Actualiza datos y categoría.</td><td>200 / 400</td></tr>
+      <tr><td><span class="pill red">DELETE</span></td><td><code>/api/servicios/{id}</code></td><td><code>eliminar()</code></td><td>Borra solo si no tiene reservas; si tiene, 409.</td><td>200 / 409</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     DTOS / VALIDACIÓN / ERRORES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · DTOs y validación</div>
+  </div>
+
+  <div class="kicker">Contrato y validación</div>
+  <h2>Validar antes de guardar<span class="thin">.</span></h2>
+  <p class="lead">Bean Validation se ejecuta con <code>@Valid</code> antes de entrar al método. Si falla, el controlador ni siquiera toca el servicio. Pero las reglas que dependen de la base —email único, solapamiento— viven en el servicio.</p>
+
+  @@CODE|src/main/java/sistemaReserva/dto/RegisterRequestDTO.java|8|30|11,12,13,20,21,22,25,26,29@@
+  @@CODE|src/main/java/sistemaReserva/dto/ReservaDTO.java|10|26|13,14,17,18,21,22,25@@
+
+  <table class="t mt2 compact">
+    <thead><tr><th>Regla</th><th>Angular</th><th>Backend</th><th>PostgreSQL</th><th>Quién manda</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>required + email</td><td>@Email</td><td>UNIQUE, NOT NULL</td><td>PostgreSQL</td></tr>
+      <tr><td>Contraseña</td><td>min/max length</td><td>@Size 6–72</td><td>hash varchar(100)</td><td>Bean Validation</td></tr>
+      <tr><td>Fechas</td><td>validador de rango</td><td>@FutureOrPresent + servicio</td><td>CHECK</td><td>Servicio</td></tr>
+      <tr><td>Sobreventa</td><td>calendario bloquea</td><td>consulta + lock</td><td>transacción e índices</td><td>Servicio</td></tr>
+      <tr><td>Precio</td><td>min(1)</td><td>@Positive</td><td>CHECK precio &gt; 0</td><td>PostgreSQL</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout mt2">
+    <b>Pregunta probable:</b> “¿Qué pasa si el frontend se salta la validación?” — Nada grave: el backend vuelve a validar con Bean Validation, el servicio aplica las reglas de negocio y PostgreSQL rechaza lo que viole un <code>CHECK</code> o un <code>UNIQUE</code>. El frontend solo mejora la experiencia.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     MANEJO DE ERRORES
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Errores uniformes</div>
+  </div>
+
+  <div class="kicker">Excepciones</div>
+  <h2>Un solo formato de error<span class="thin">.</span></h2>
+  <p class="lead">Angular no debería adivinar si el error viene de validación, de permisos o de la base. <code>GlobalExceptionHandler</code> centraliza la traducción a un JSON uniforme.</p>
+
+  @@CODE|src/main/java/sistemaReserva/exception/GlobalExceptionHandler.java|19|45|19,36,42@@
+
+  <div class="split mt2">
+    <div class="card tint">
+      <h4>Contrato de error</h4>
+      <div class="psql" style="border-radius:7px;font-size:6.9pt;line-height:1.45;">HTTP 400
+{
+  "error": "notas: Las notas no pueden
+            superar los 500 caracteres"
+}
+
+HTTP 409
+{
+  "error": "La suite ya está reservada
+            en el rango de fechas..."
+}</div>
+    </div>
+    <table class="t compact">
+      <thead><tr><th>Excepción</th><th>HTTP</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>MethodArgumentNotValid</code></td><td><b>400</b></td><td>Campo inválido</td></tr>
+        <tr><td><code>IllegalArgumentException</code></td><td><b>400</b></td><td>Dato de negocio inválido</td></tr>
+        <tr><td><code>IllegalStateException</code></td><td><b>409</b></td><td>Suite ocupada / ya cancelada</td></tr>
+        <tr><td><code>SecurityException</code></td><td><b>403</b></td><td>No es el dueño</td></tr>
+        <tr><td><code>DataIntegrityViolation</code></td><td><b>409</b></td><td>UNIQUE / CHECK / FK</td></tr>
+        <tr><td><code>HttpMessageNotReadable</code></td><td><b>400</b></td><td>JSON o fecha mal formada</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout mt2">
+    <b>Pregunta probable:</b> “¿Por qué no devuelves el stack trace?” — Porque filtraría detalles internos. El usuario recibe un mensaje útil; el detalle técnico queda en los logs del servidor.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     REST: CONTRATO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · API REST</div>
+  </div>
+
+  <div class="kicker">REST</div>
+  <h2>Recursos, verbos y códigos<span class="thin">.</span></h2>
+  <p class="lead">La API es stateless: no guarda sesión. Cada petición protegida lleva su JWT. El recurso está en la URL y la acción en el verbo HTTP.</p>
+
+  <table class="t mt2 compact">
+    <thead><tr><th style="width:8%">Verbo</th><th style="width:30%">Ruta</th><th style="width:22%">Acceso</th><th>Qué devuelve</th><th style="width:12%">Éxito</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/auth/register</code></td><td>Público</td><td>Usuario creado + token JWT.</td><td>201</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/auth/login</code></td><td>Público</td><td>Token + datos de sesión.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/auth/perfil</code></td><td>Autenticado</td><td>Perfil sin contraseña.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/auth/usuarios</code></td><td>ADMIN</td><td>Listado de usuarios.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios</code></td><td>Público</td><td>Catálogo completo o disponible.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/buscar</code></td><td>Público</td><td>Filtro por precio, texto o fechas.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/servicios/{id}/ocupacion</code></td><td>Público</td><td>Rangos ocupados para el calendario.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/servicios</code></td><td>ADMIN</td><td>Suite creada.</td><td>201</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/servicios/{id}</code></td><td>ADMIN</td><td>Suite actualizada.</td><td>200</td></tr>
+      <tr><td><span class="pill red">DELETE</span></td><td><code>/api/servicios/{id}</code></td><td>ADMIN</td><td>Mensaje de eliminación.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/categorias</code></td><td>Público</td><td>Categorías para el formulario.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">POST</span></td><td><code>/api/reservas</code></td><td>Autenticado</td><td>Reserva creada con total.</td><td>201</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/reservas/mis-reservas</code></td><td>Autenticado</td><td>Reservas del usuario.</td><td>200</td></tr>
+      <tr><td><span class="pill teal">GET</span></td><td><code>/api/reservas</code></td><td>ADMIN</td><td>Todas las reservas.</td><td>200</td></tr>
+      <tr><td><span class="pill gold">PUT</span></td><td><code>/api/reservas/{id}/cancelar</code></td><td>Dueño o ADMIN</td><td>Reserva en estado CANCELADA.</td><td>200</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2 mt3">
+    <div class="card">
+      <h4>Códigos que debes defender</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><b>200</b></td><td>Consulta o actualización correcta.</td></tr>
+          <tr><td><b>201</b></td><td>Recurso creado (usuario, suite, reserva).</td></tr>
+          <tr><td><b>400</b></td><td>Datos inválidos o fechas incorrectas.</td></tr>
+          <tr><td><b>401</b></td><td>Falta token o expiró.</td></tr>
+          <tr><td><b>403</b></td><td>Token válido, pero sin rol suficiente.</td></tr>
+          <tr><td><b>404</b></td><td>El recurso no existe.</td></tr>
+          <tr><td><b>409</b></td><td>Conflicto: suite ocupada, reserva ya cancelada, suite con reservas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>Qué significa “stateless”</h4>
+      <p class="small">El servidor no guarda una sesión en memoria. El estado viaja en el JWT: email y rol. Eso permite escalar y evita <code>JSESSIONID</code>.</p>
+      <div class="callout teal mt2">
+        <b>CSRF deshabilitado</b> porque no usamos cookies de sesión. Si usáramos cookies, tendríamos que volver a activarlo.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     REST: EJEMPLOS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · REST en acción</div>
+  </div>
+
+  <div class="kicker">Prueba en vivo</div>
+  <h2>Un login y una reserva por HTTP<span class="thin">.</span></h2>
+  <p class="lead">Si el frontend falla, la API se puede demostrar con <code>curl</code>. Esto también sirve para explicar que Angular es solo un cliente más.</p>
+
+  <div class="code-wrap mt2">
+    <div class="code-head"><span class="path">Terminal · login + reserva</span><span class="badge">BASH</span></div>
+    <div class="psql" style="border-radius:0 0 9px 9px;font-size:6.7pt;line-height:1.5;">TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"cliente@andessuites.com","password":"cliente123"}' \
+  | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+
+curl -X POST http://localhost:8080/api/reservas \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"servicioId":1,"fechaEntrada":"2026-12-10","fechaSalida":"2026-12-12"}'
+
+# 201 Created
+{"id":2,"servicioNombre":"Suite Cordillera","total":640.0,"estado":"CONFIRMADA"}</div>
+  </div>
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <span class="pill green">201</span>
+      <h4 class="mt2">Reserva creada</h4>
+      <p class="small">El backend calcula el total: 2 noches × 320 = 640. No confía en el total que envíe el cliente.</p>
+    </div>
+    <div class="card">
+      <span class="pill red">409</span>
+      <h4 class="mt2">Suite ocupada</h4>
+      <p class="small"><code>{"error":"La suite ya está reservada..."}</code> La transacción y el lock impiden la sobreventa.</p>
+    </div>
+    <div class="card">
+      <span class="pill red">400</span>
+      <h4 class="mt2">Datos inválidos</h4>
+      <p class="small"><code>{"error":"notas: Las notas no pueden superar..."}</code> Bean Validation respondió antes del servicio.</p>
+    </div>
+  </div>
+
+  <div class="split mt3">
+    <div class="card tint">
+      <h4>Autenticación vs autorización</h4>
+      <p class="small"><b>Autenticación:</b> quién eres. Ocurre en el login y se prueba con el JWT.</p>
+      <p class="small"><b>Autorización:</b> qué puedes hacer. Ocurre en <code>SecurityConfig</code> con <code>hasRole("ADMIN")</code> y en los guards de Angular.</p>
+    </div>
+    <div class="card">
+      <h4>Regla de oro</h4>
+      <p class="small">El frontend puede ocultar un botón, pero la seguridad real está en el backend. Si alguien llama directamente a la API con un token de cliente, recibe <b>403</b> en las rutas de administración.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>Pregunta probable:</b> “¿Por qué el login devuelve 200 y el registro 201?” — Porque el login no crea un recurso: autentica y devuelve un token. El registro sí crea un usuario, por eso <code>201 Created</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     JWT / SEGURIDAD
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · JWT y roles</div>
+  </div>
+
+  <div class="kicker">Seguridad</div>
+  <h2>Un token, dos roles, cero sesiones<span class="thin">.</span></h2>
+  <p class="lead">El login genera un JWT firmado con HS256. El token lleva el email y el rol. En cada petición, un filtro lo valida y coloca la autenticación en el <code>SecurityContext</code>.</p>
+
+  <svg class="diagram mt2" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="jarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b4f5c"/>
+      </marker>
+    </defs>
+    <g font-size="7.3">
+      <rect x="8" y="42" width="125" height="58" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="20" y="62" font-weight="700" fill="#0b4f5c">1. Login</text>
+      <text x="20" y="76">Angular envía</text>
+      <text x="20" y="88">email + password</text>
+
+      <rect x="178" y="42" width="145" height="58" rx="9" fill="#f7f2e7" stroke="#c49a4a"/>
+      <text x="190" y="62" font-weight="700" fill="#7a5a1e">2. Token</text>
+      <text x="190" y="76">JwtUtil firma</text>
+      <text x="190" y="88">sub=email · rol</text>
+
+      <rect x="368" y="42" width="145" height="58" rx="9" fill="#eef6f3" stroke="#0b4f5c"/>
+      <text x="380" y="62" font-weight="700" fill="#0b4f5c">3. Storage</text>
+      <text x="380" y="76">Angular guarda</text>
+      <text x="380" y="88">el token</text>
+
+      <rect x="558" y="42" width="190" height="58" rx="9" fill="#0f2a30"/>
+      <text x="570" y="62" font-weight="700" fill="#f4efe3">4. Cada petición</text>
+      <text x="570" y="76" fill="#b9cbc7">Authorization: Bearer…</text>
+      <text x="570" y="88" fill="#b9cbc7">Filtro → SecurityContext</text>
+    </g>
+    <line x1="133" y1="71" x2="176" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <line x1="323" y1="71" x2="366" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <line x1="513" y1="71" x2="556" y2="71" stroke="#0b4f5c" stroke-width="1.6" marker-end="url(#jarrow)"/>
+    <text x="80" y="145" font-size="7" fill="#61736f">El token expira en 24 h (86 400 000 ms). Si expira, la API responde 401.</text>
+  </svg>
+
+  <div class="mt2">
+    @@CODE|src/main/java/sistemaReserva/security/SecurityConfig.java|52|86|54,58,70,74,78,81,86@@
+  </div>
+
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Rutas públicas vs protegidas</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><code>/api/auth/login</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>/api/auth/register</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>GET /api/servicios/**</code></td><td><span class="pill green">Público</span></td></tr>
+          <tr><td><code>POST/PUT/DELETE /api/servicios/**</code></td><td><span class="pill dark">ADMIN</span></td></tr>
+          <tr><td><code>/api/reservas/**</code></td><td><span class="pill teal">Autenticado</span></td></tr>
+          <tr><td><code>GET /api/reservas</code></td><td><span class="pill dark">ADMIN</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>401 vs 403</h4>
+      <p class="small"><b>401 Unauthorized:</b> no hay token o expiró. “No sé quién eres”.</p>
+      <p class="small"><b>403 Forbidden:</b> hay token, pero el rol no alcanza. “Sé quién eres, pero no puedes”.</p>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     JWT FILTER / UTIL
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Filtro JWT</div>
+  </div>
+
+  <div class="kicker">Cómo se valida</div>
+  <h2>Del encabezado al <span class="mono" style="font-size:15pt;">SecurityContext</span><span class="thin">.</span></h2>
+  <p class="lead">El filtro se ejecuta antes del filtro de autenticación de Spring. Si el token es válido, construye un <code>UsernamePasswordAuthenticationToken</code> con el rol y lo deja disponible para el resto de la petición.</p>
+
+  @@CODE|src/main/java/sistemaReserva/security/JwtAuthenticationFilter.java|31|54|33,36,42,49,54@@
+  @@CODE|src/main/java/sistemaReserva/security/JwtUtil.java|32|44|37,38,39,42,43@@
+
+  <div class="grid3 mt3">
+    <div class="card">
+      <h4>1. Extraer</h4>
+      <p class="small">Lee <code>Authorization</code> y quita el prefijo <code>Bearer </code>.</p>
+    </div>
+    <div class="card">
+      <h4>2. Validar</h4>
+      <p class="small"><code>validarToken</code> verifica firma y expiración. Si falla, no autentica.</p>
+    </div>
+    <div class="card">
+      <h4>3. Autorizar</h4>
+      <p class="small">Agrega <code>ROLE_ADMIN</code> o <code>ROLE_CLIENTE</code> y continúa la cadena.</p>
+    </div>
+  </div>
+
+  <div class="callout mt3">
+    <b>¿Dónde se guarda el token?</b> En <code>localStorage</code>, con las claves <code>andes_token</code> y <code>andes_user</code>. Es cómodo para una demo; en producción se recomienda cookie <code>httpOnly</code> + refresh token para reducir el riesgo de XSS.
+  </div>
+
+  <div class="callout teal mt2">
+    <b>Pregunta probable:</b> “¿Por qué no usas <code>UserDetailsService</code>?” — Porque el token ya trae el email y el rol firmados. El filtro no necesita consultar la base en cada petición; valida la firma y construye la autenticación. Si el rol cambiara en la base, el token seguiría con el rol anterior hasta expirar.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: RUTAS Y GUARDS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: rutas</div>
+  </div>
+
+  <div class="kicker">Frontend</div>
+  <h2>Rutas con carga diferida y guards<span class="thin">.</span></h2>
+  <p class="lead">Cada pantalla se descarga solo cuando se navega a ella. Los guards no son la seguridad real: son la experiencia. El backend sigue siendo el que autoriza.</p>
+
+  @@CODE|frontend/src/app/app.routes.ts|8|42|12,22,34,40@@
+
+  <div class="grid2 mt2">
+    <table class="t compact">
+      <thead><tr><th>Ruta</th><th>Componente</th><th>Guard</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>Catálogo</td><td><span class="pill green">Público</span></td></tr>
+        <tr><td><code>/nosotros</code></td><td>Historia</td><td><span class="pill green">Público</span></td></tr>
+        <tr><td><code>/login</code></td><td>Login</td><td><code>guestGuard</code></td></tr>
+        <tr><td><code>/registro</code></td><td>Registro</td><td><code>guestGuard</code></td></tr>
+        <tr><td><code>/mis-reservas</code></td><td>Mis reservas</td><td><code>authGuard</code></td></tr>
+        <tr><td><code>/admin</code></td><td>Panel admin</td><td><code>adminGuard</code></td></tr>
+        <tr><td><code>**</code></td><td>404</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="card tint">
+      <h4>Qué devuelve un guard</h4>
+      <p class="small"><code>true</code> deja pasar; un <code>UrlTree</code> redirige. <code>adminGuard</code> exige sesión y rol; si el usuario es cliente, lo manda al catálogo.</p>
+      <p class="small"><b>Lazy loading:</b> <code>loadComponent: () => import(...)</code>. El panel admin solo se descarga si un admin entra.</p>
+      <p class="small"><b>Pregunta:</b> “¿Si el backend ya protege, para qué el guard?” — Para no mostrar una pantalla que fallará con 403. Es UX, no seguridad.</p>
+    </div>
+  </div>
+
+  <div class="callout mt2">
+    <b>adminGuard.ts · 10–21:</b> si no hay sesión, redirige a <code>/login</code> con <code>returnUrl</code>; si el rol no es ADMIN, redirige al catálogo.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: SERVICIOS / INTERCEPTORES / SIGNALS
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: datos</div>
+  </div>
+
+  <div class="kicker">HttpClient</div>
+  <h2>Un interceptor pone el token; los componentes no lo repiten<span class="thin">.</span></h2>
+  <p class="lead">Los servicios devuelven <code>Observable&lt;T&gt;</code> tipados. Los interceptores centralizan dos cosas: la cabecera JWT y la traducción de errores.</p>
+
+  @@CODE|frontend/src/app/core/services/auth.service.ts|15|33|16,18,19,23,24@@
+  @@CODE|frontend/src/app/core/interceptors/auth.interceptor.ts|7|19|8,9,12,16,17@@
+  @@CODE|frontend/src/app/core/services/reserva.service.ts|60|63|61,62@@
+  @@CODE|frontend/src/app/core/services/reserva.service.ts|73|75|73@@
+
+  <div class="callout teal mt2">
+    <b>En cada petición:</b> el componente llama al servicio Angular → el servicio arma la URL → <code>authInterceptor</code> agrega <code>Bearer</code> → <code>errorInterceptor</code> traduce el error → el componente actualiza un signal. <b>Signals:</b> <code>usuario</code>, <code>isLoggedIn</code> e <code>isAdmin</code> son <code>signal</code>/<code>computed</code>.
+  </div>
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>
+
+<!-- ============================================================
+     ANGULAR: FORMULARIOS Y CALENDARIO
+     ============================================================ -->
+<section class="page">
+  <div class="page-head">
+    <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
+    <div><span class="tag">PARTE 2 · SEBASTIÁN</span> · Angular: formularios</div>
+  </div>
+
+  <div class="kicker">Reactive Forms</div>
+  <h2>Validar en el navegador, revalidar en el servidor<span class="thin">.</span></h2>
+  <p class="lead">Angular valida para que el usuario no espere; el backend valida porque el navegador no es confiable. El calendario bloquea días, pero el servicio vuelve a comprobar el solapamiento.</p>
+
+  @@CODE|frontend/src/app/features/auth/registro/registro.component.ts|24|43|27,28,29,30,37,38,39,40,43@@
+
+  <div class="grid2 mt2">
+    <img class="shot" src="login.png" alt="Pantalla de login de Andes Suites">
+    <div class="card tint">
+      <h4>El doble control</h4>
+      <p class="small"><b>Frontend:</b> el calendario deshabilita días pasados/ocupados y valida que el rango no cruce una reserva.</p>
+      <p class="small"><b>Backend:</b> vuelve a validar fechas, disponibilidad y solapamiento dentro de una transacción.</p>
+      <p class="small"><b>PostgreSQL:</b> <code>CHECK (fecha_salida &gt; fecha_entrada)</code> como última barrera.</p>
+      <p class="small"><b>Login real:</b> formulario reactivo con errores bajo cada campo.</p>
+    </div>
+  </div>
+
+  @@CODE|frontend/src/app/features/catalogo/date-range-calendar/date-range-calendar.component.ts|156|162|157,161@@
+
+  <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 2 · Sebastián</span></div>
+</section>

@@ -5,6 +5,10 @@ Aplicación web para la gestión de reservas hoteleras, desarrollada con **Sprin
 El sistema permite consultar suites y servicios, filtrar por precio, registrar usuarios, reservar con validación de fechas y disponibilidad, cancelar reservas y administrar el catálogo desde un panel con roles.
 
 > **Documentación de estudio:** [`GUIA_EXPOSICION.md`](GUIA_EXPOSICION.md) explica el código por capas, PostgreSQL, JPA, REST y Angular, con un guion de demo y 48 preguntas probables.
+>
+> **Manual de exposición (PDF):** [`manual/Manual_Exposicion_AndesSuites.pdf`](manual/Manual_Exposicion_AndesSuites.pdf). Incluye diagramas, tablas, capturas, fragmentos reales del código con archivo y línea, reparto de la presentación en tres partes y banco de preguntas.
+>
+> Para regenerarlo después de cambiar el código: `python3 manual/build_manual.py` (requiere PyMuPDF, Pillow y Microsoft Edge; ver `manual/README.md`).
 
 ---
 

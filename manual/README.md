@@ -1,0 +1,42 @@
+# Manual de exposición — Andes Suites
+
+Este directorio contiene el manual visual que se entrega a los integrantes del equipo y se usa para estudiar la exposición.
+
+## Archivos
+
+| Archivo | Uso |
+|---|---|
+| `Manual_Exposicion_AndesSuites.pdf` | **PDF final** para enviar a Cruz y Sebastián. |
+| `part1.html`, `part2.html`, `part3.html`, `part4.html` | Contenido editable del manual. |
+| `style.css` | Diseño A4, colores y tablas. |
+| `head.html`, `script.js` | Estructura HTML y resaltado de sintaxis. |
+| `build_manual.py` | Genera `manual.html`, imprime el PDF con Edge y agrega bookmarks, metadatos y numeración. |
+| `catalogo.png`, `login.png` | Capturas reales usadas en el manual. |
+| `manual.html` | Versión web generada (se puede abrir en el navegador). |
+
+## Regenerar el PDF
+
+Requisitos en macOS:
+
+```bash
+python3 -m pip install --user pymupdf pillow
+```
+
+Microsoft Edge debe estar instalado en `/Applications/Microsoft Edge.app`. Luego:
+
+```bash
+cd ..
+python3 manual/build_manual.py
+```
+
+El script lee los fragmentos de código directamente de `src/main/java/...` y `frontend/src/app/...` usando las líneas indicadas con marcadores `@@CODE|ruta|inicio|fin|resaltadas@@`. Si el código cambia de líneas, actualiza esos rangos en los archivos `part*.html`.
+
+## Reparto de la exposición
+
+| Parte | Quién | Tema |
+|---|---|---|
+| 1 | Cruz | PostgreSQL, Docker, modelo relacional, entidades JPA y repositorios. |
+| 2 | Sebastián | Spring Boot, CRUD, DTOs, validación, REST, JWT y Angular. |
+| 3 | Luis | Lógica de reservas, solapamiento, bloqueo pesimista, transacción y cierre. |
+
+El guion minuto a minuto, las preguntas por bloque y el checklist están en las últimas páginas del PDF.
