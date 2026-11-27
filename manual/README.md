@@ -33,10 +33,12 @@ El script lee los fragmentos de código directamente de `src/main/java/...` y `f
 
 ## Reparto de la exposición
 
-| Parte | Quién | Tema |
+| Parte | Quién | Tiempo | Peso | Tema |
 |---|---|---|
-| 1 | Cruz | PostgreSQL, Docker, modelo relacional, entidades JPA y repositorios. |
-| 2 | Sebastián | Spring Boot, CRUD, DTOs, validación, REST, JWT y Angular. |
-| 3 | Luis | Lógica de reservas, solapamiento, bloqueo pesimista, transacción y cierre. |
+| 1 | Cruz | 3 min | 3/10 | PostgreSQL, modelo relacional, entidades JPA y repositorios. |
+| 2 | Sebastián | 3 min (2 lógica + 1 código) | 3/10 | Lógica de negocio, REST/CRUD/DTO y Angular como apoyo. |
+| 3 | Luis | 4 min | 4/10 | Lógica de reservas, solapamiento, bloqueo pesimista, transacción y cierre. |
+
+**Total: 10 minutos** = 2 min de lógica de negocio (Sebastián, al inicio) + 8 min de código (Cruz 3 + Sebastián 1 + Luis 4). Los pesos suman 3 + 3 + 4 = 10.
 
 El guion minuto a minuto, las preguntas por bloque y el checklist están en las últimas páginas del PDF.

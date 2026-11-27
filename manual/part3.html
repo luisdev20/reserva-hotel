@@ -3,7 +3,7 @@
      ============================================================ -->
 <section class="page part-cover">
   <div class="big-num">03</div>
-  <div class="kicker">Parte 3 · 4.5 minutos · cierre</div>
+  <div class="kicker">Parte 3 · 4 minutos · peso 4/10</div>
   <h2>La regla que<br>sostiene el sistema.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:138mm;">Dos personas, la misma suite, las mismas fechas. La parte más delicada no es guardar: es garantizar que la segunda reciba un <b style="color:#e2b86b;">409</b> y no una sobreventa.</p>
 
@@ -20,6 +20,8 @@
     <li><b>Concurrencia:</b> transacción + bloqueo pesimista.</li>
     <li><b>Cancelación y cierre:</b> reglas, demo y mejoras.</li>
   </ul>
+
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 4 min de código + cierre. El detalle completo queda para preguntas.</p>
 
   <div class="part-quote">“La regla no vive en la pantalla: vive en la transacción.”</div>
 
@@ -266,7 +268,7 @@ FOR UPDATE;</div>
       <b>@Transactional</b> es obligatorio: sin transacción, el lock se libera antes del INSERT y la protección desaparece. El método completo vive en una sola transacción.
     </div>
     <div class="callout">
-      <b>ACID:</b> atomicidad (todo o nada), consistencia (CHECK/FK), aislamiento (lock) y durabilidad (volumen de PostgreSQL).
+      <b>ACID:</b> atomicidad (todo o nada), consistencia (CHECK/FK), aislamiento (lock) y durabilidad (los datos quedan persistidos).
     </div>
   </div>
 

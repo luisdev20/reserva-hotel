@@ -26,17 +26,17 @@
     <div class="author">
       <span>Parte 1</span>
       <b>Cruz</b>
-      <small>PostgreSQL, JPA y modelo de datos</small>
+      <small>PostgreSQL, JPA y modelo · 3 min · peso 3/10</small>
     </div>
     <div class="author">
       <span>Parte 2</span>
       <b>Sebastián</b>
-      <small>REST, seguridad y Angular</small>
+      <small>Lógica 2 min + REST/Angular 1 min · peso 3/10</small>
     </div>
     <div class="author">
       <span>Parte 3 · cierre</span>
       <b>Luis</b>
-      <small>Lógica de reservas y concurrencia</small>
+      <small>Lógica de reservas y concurrencia · 4 min · peso 4/10</small>
     </div>
   </div>
 
@@ -68,73 +68,57 @@
 
   <div class="kicker">Antes de empezar</div>
   <h2>Tres voces, una sola historia<span class="thin">.</span></h2>
-  <p class="lead">La exposición se divide en tres partes de 3–4 minutos. Cada uno domina su bloque, pero todos deben poder responder una pregunta básica de los otros dos. El hilo conductor es siempre el mismo: <b>una reserva no puede pisar a otra</b>.</p>
+  <p class="lead">La exposición dura <b>10 minutos</b>: <b>2 min de lógica de negocio</b> (Sebastián, al inicio) y <b>8 min de código</b>. Pesos: Cruz 3, Sebastián 3 (2 lógica + 1 código) y Luis 4. El manual conserva todo el detalle para preguntas; el guion no se lee página por página.</p>
 
   <table class="t mt3">
     <thead>
-      <tr><th style="width:8%">Parte</th><th style="width:12%">Quién</th><th style="width:8%">Min</th><th style="width:32%">Tema central</th><th>Archivos que debe señalar</th><th style="width:10%">Nivel</th></tr>
+      <tr><th style="width:6%">Parte</th><th style="width:11%">Quién</th><th style="width:9%">Expo</th><th style="width:8%">Peso</th><th style="width:28%">Tema central</th><th>Archivos que debe señalar</th><th style="width:9%">Nivel</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td><b>1</b></td><td><b>Cruz</b></td><td>3.5</td>
-        <td>PostgreSQL, Docker, modelo relacional, entidades JPA y repositorios.</td>
-        <td><code>docker-compose.yml</code>, <code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
-        <td><span class="pill teal">Base</span></td>
+        <td><b>1</b></td><td><b>Cruz</b></td><td>3 min<br><span class="note">código</span></td><td><span class="pill teal">3/10</span></td>
+        <td>PostgreSQL, modelo relacional, entidades JPA y repositorios.</td>
+        <td><code>application.properties</code>, <code>model/*.java</code>, <code>repository/*.java</code></td>
+        <td><span class="pill teal">Medio</span></td>
       </tr>
       <tr>
-        <td><b>2</b></td><td><b>Sebastián</b></td><td>3.5</td>
-        <td>API REST, CRUD, DTOs, validaciones, JWT y consumo desde Angular.</td>
+        <td><b>2</b></td><td><b>Sebastián</b></td><td>3 min<br><span class="note">2 lógica + 1 código</span></td><td><span class="pill gold">3/10</span></td>
+        <td>Lógica de negocio (2 min) + REST/CRUD/DTO (1 min).</td>
         <td><code>controller/*.java</code>, <code>dto/*.java</code>, <code>security/*.java</code>, <code>frontend/src/app/**</code></td>
-        <td><span class="pill gold">Intermedio</span></td>
+        <td><span class="pill green">Fácil</span></td>
       </tr>
       <tr>
-        <td><b>3</b></td><td><b>Luis</b></td><td>4.5</td>
-        <td>Lógica de reservas, solapamiento, bloqueo pesimista, transacciones, cancelación y cierre.</td>
+        <td><b>3</b></td><td><b>Luis</b></td><td>4 min<br><span class="note">código + cierre</span></td><td><span class="pill red">4/10</span></td>
+        <td>ReservaService, solapamiento, lock, transacción, cancelación y cierre.</td>
         <td><code>ReservaService.java</code>, <code>ReservaRepository.java</code>, <code>ServicioRepository.java</code>, <code>Reserva.java</code></td>
-        <td><span class="pill red">Alto</span></td>
+        <td><span class="pill red">Difícil</span></td>
       </tr>
     </tbody>
   </table>
 
-  <div class="grid3 mt4">
+  <p class="note mt2"><b>8 min de código:</b> Cruz 3 + Sebastián 1 + Luis 4. <b>2 min de lógica:</b> Sebastián. El manual tiene más páginas que minutos: Angular, JWT y el detalle quedan como apoyo para preguntas.</p>
+
+  <div class="grid2 mt3">
     <div class="card tint">
-      <div class="eyebrow">Cruz · entrada</div>
-      <p class="mt2"><b>“Antes de hablar de pantallas, veamos dónde viven los datos y por qué PostgreSQL es la última barrera de integridad.”</b></p>
-      <p class="small">Cierra con: “Con las tablas y entidades listas, Sebastián explica cómo se exponen por REST y cómo las consume Angular.”</p>
+      <div class="eyebrow">Sebastián · apertura · 2 min lógica</div>
+      <p class="mt2"><b>“Antes del código, entendamos qué reglas debe cumplir una reserva: fechas, disponibilidad, total y cancelación.”</b></p>
     </div>
     <div class="card tint">
-      <div class="eyebrow">Sebastián · entrada</div>
-      <p class="mt2"><b>“La API no expone entidades: expone DTOs, valida con Bean Validation y protege cada ruta con JWT y roles.”</b></p>
-      <p class="small">Cierra con: “Con la API y la seguridad claras, Luis entra en la parte más delicada: evitar que dos personas reserven la misma suite.”</p>
+      <div class="eyebrow">Cruz · código · 3 min</div>
+      <p class="mt2"><b>“Con las reglas claras, veamos dónde viven los datos: PostgreSQL, modelo, entidades JPA y repositorios.”</b></p>
     </div>
     <div class="card tint">
-      <div class="eyebrow">Luis · entrada</div>
-      <p class="mt2"><b>“El corazón del sistema es una transacción con bloqueo: si dos personas intentan reservar a la vez, una espera y la segunda recibe 409.”</b></p>
-      <p class="small">Cierra con: “Eso es todo: datos íntegros, API segura y una regla de negocio que no se puede burlar desde el frontend.”</p>
+      <div class="eyebrow">Sebastián · código · 1 min</div>
+      <p class="mt2"><b>“La API expone esos datos con DTOs, validación y JWT; Angular los consume con servicios e interceptores.”</b></p>
+    </div>
+    <div class="card tint">
+      <div class="eyebrow">Luis · código + cierre · 4 min</div>
+      <p class="mt2"><b>“La parte crítica: dos personas, la misma suite. La transacción y el lock deciden quién gana.”</b></p>
     </div>
   </div>
 
-  <div class="callout mt4">
-    <b>Ruta de estudio recomendada:</b> 1) lee tu parte y sigue el código en el IDE; 2) practica tu demo en voz alta; 3) memoriza 8 preguntas de tu bloque; 4) repasa las preguntas cruzadas del final. Si el profesor pide un archivo, usa el mapa de la página siguiente.
-  </div>
-
-  <div class="grid4 mt4">
-    <div class="card tint">
-      <div class="eyebrow">01 · Datos</div>
-      <p class="small mt2"><b>PostgreSQL + JPA.</b> Tablas, relaciones, restricciones y repositorios. Es la base de todo.</p>
-    </div>
-    <div class="card tint">
-      <div class="eyebrow">02 · API</div>
-      <p class="small mt2"><b>Spring Boot + REST.</b> CRUD, DTOs, validación, JWT y consumo desde Angular.</p>
-    </div>
-    <div class="card tint">
-      <div class="eyebrow">03 · Lógica</div>
-      <p class="small mt2"><b>Reservas.</b> Solapamiento, bloqueo pesimista, total y cancelación.</p>
-    </div>
-    <div class="card tint">
-      <div class="eyebrow">04 · Cierre</div>
-      <p class="small mt2"><b>Demo + preguntas.</b> Guion de 12 minutos, banco de preguntas y checklist.</p>
-    </div>
+  <div class="callout mt3">
+    <b>Ruta de estudio:</b> 1) lee tu parte y sigue el código en el IDE; 2) ensaya solo el guion de 10 min; 3) memoriza 8 preguntas de tu bloque; 4) usa el resto del manual para preguntas específicas.
   </div>
 
   <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Spring Boot · PostgreSQL · Angular</span></div>
@@ -192,7 +176,7 @@
     <tbody>
       <tr><td><b>Frontend</b></td><td>Angular 21, TypeScript, Reactive Forms, Signals</td><td>Pantallas, validaciones de UX, guards, interceptor JWT y consumo de la API.</td></tr>
       <tr><td><b>Backend</b></td><td>Spring Boot 4, Spring MVC, Spring Security, Spring Data JPA</td><td>Endpoints REST, reglas de negocio, seguridad y transacciones.</td></tr>
-      <tr><td><b>Base de datos</b></td><td>PostgreSQL 16 en Docker + pgAdmin</td><td>Persistencia, claves foráneas, restricciones CHECK/UNIQUE e índices.</td></tr>
+      <tr><td><b>Base de datos</b></td><td>PostgreSQL 16 + pgAdmin</td><td>Persistencia, claves foráneas, restricciones CHECK/UNIQUE e índices.</td></tr>
       <tr><td><b>Pruebas</b></td><td>JUnit + Spring Boot Test; H2 solo en tests</td><td>16 pruebas de integración que no dependen de PostgreSQL.</td></tr>
     </tbody>
   </table>
@@ -215,7 +199,6 @@
 
   <div class="tree mt2" style="font-size:6.6pt;"><span class="dir">sistemaReserva/</span>
 ├── <span class="key">pom.xml</span>                     <span class="soft">dependencias</span>
-├── <span class="key">docker-compose.yml</span>          <span class="soft">PostgreSQL + pgAdmin</span>
 ├── <span class="dir">src/main/java/sistemaReserva/</span>
 │   ├── SistemaReservaApplication.java
 │   ├── <span class="dir">config/</span>    DataInitializer.java
@@ -268,7 +251,7 @@
       <table class="t compact mt2">
         <tbody>
           <tr><td>¿Dónde se evita la sobreventa?</td><td><code>ReservaService.java</code> + <code>ReservaRepository.java</code></td></tr>
-          <tr><td>¿Dónde se configura PostgreSQL?</td><td><code>application.properties</code> + <code>docker-compose.yml</code></td></tr>
+          <tr><td>¿Dónde se configura PostgreSQL?</td><td><code>application.properties</code></td></tr>
           <tr><td>¿Dónde se valida el registro?</td><td><code>RegisterRequestDTO.java</code> + <code>registro.component.ts</code></td></tr>
           <tr><td>¿Dónde está la seguridad?</td><td><code>SecurityConfig.java</code> + <code>JwtAuthenticationFilter.java</code></td></tr>
           <tr><td>¿Dónde está el CRUD?</td><td><code>ServicioController.java</code> + <code>ServicioService.java</code></td></tr>
@@ -341,7 +324,7 @@
     <!-- PostgreSQL -->
     <rect x="556" y="42" width="196" height="220" rx="14" fill="#f7f2e7" stroke="#eadfca"/>
     <text x="572" y="68" font-size="11" font-weight="700" fill="#0b4f5c">POSTGRESQL 16</text>
-    <text x="572" y="82" font-size="7.5" fill="#61736f">Docker · volumen persistente</text>
+    <text x="572" y="82" font-size="7.5" fill="#61736f">datos persistentes · pgAdmin</text>
     <g font-size="7.8" fill="#17343a">
       <rect x="572" y="96" width="164" height="28" rx="7" fill="#fff" stroke="#e4ddce"/>
       <text x="584" y="114">4 tablas relacionales</text>
@@ -393,7 +376,7 @@
      ============================================================ -->
 <section class="page part-cover">
   <div class="big-num">01</div>
-  <div class="kicker">Parte 1 · 3.5 minutos</div>
+  <div class="kicker">Parte 1 · 3 minutos · peso 3/10</div>
   <h2>Los datos y el<br>modelo.</h2>
   <p class="lead" style="color:#c9d8d4;max-width:135mm;">Antes de hablar de pantallas, veamos dónde viven los datos: PostgreSQL, el modelo relacional, las entidades JPA y las consultas que alimentan la API.</p>
 
@@ -405,11 +388,13 @@
   </div>
 
   <ul class="agenda clean">
-    <li><b>PostgreSQL + Docker:</b> contenedor, conexión y persistencia.</li>
+    <li><b>PostgreSQL:</b> conexión, esquema y persistencia.</li>
     <li><b>Modelo:</b> cuatro tablas, PK, FK, UNIQUE y CHECK.</li>
     <li><b>JPA:</b> entidades, relaciones LAZY y repositorios.</li>
     <li><b>Demo:</b> <code>pgAdmin</code>, <code>\d reservas</code> y datos reales.</li>
   </ul>
+
+  <p class="note" style="color:#9fb4af;margin-top:5mm;">En la expo: 3 min de código. El resto del manual queda como apoyo para preguntas.</p>
 
   <div class="part-quote">“PostgreSQL no es un archivo: es la última barrera de integridad.”</div>
 
@@ -420,39 +405,60 @@
 </section>
 
 <!-- ============================================================
-     POSTGRESQL + DOCKER
+     POSTGRESQL
      ============================================================ -->
 <section class="page">
   <div class="page-head">
     <div class="brand"><img src="../frontend/public/assets/img/logo-mark.svg" alt=""> <span>Manual de exposición</span></div>
-    <div><span class="tag">PARTE 1 · CRUZ</span> · PostgreSQL + Docker</div>
+    <div><span class="tag">PARTE 1 · CRUZ</span> · PostgreSQL</div>
   </div>
 
   <div class="kicker">Base de datos</div>
   <h2>PostgreSQL real, no una base de juguete<span class="thin">.</span></h2>
-  <p class="lead">La aplicación usa PostgreSQL 16. Docker solo empaqueta el servidor y pgAdmin; no es un reemplazo de la base. Así el entorno es reproducible: el mismo comando funciona en tu Mac y en la de tus compañeros.</p>
+  <p class="lead">La aplicación usa PostgreSQL 16. La conexión se configura en <code>application.properties</code>; Hibernate crea el esquema y <code>DataInitializer</code> lo puebla. H2 queda solo para las pruebas automatizadas.</p>
 
-  @@CODE|docker-compose.yml|1|18|2,3,7,8,9,12,13@@
   @@CODE|src/main/resources/application.properties|12|31|12,13,14,15,27,30@@
 
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Conexión</h4>
+      <table class="t compact">
+        <tbody>
+          <tr><td><b>URL</b></td><td><code>jdbc:postgresql://localhost:5432/andes_suites</code></td></tr>
+          <tr><td><b>Driver</b></td><td><code>org.postgresql.Driver</code></td></tr>
+          <tr><td><b>Usuario</b></td><td><code>andes</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>andes_suites</code></td></tr>
+          <tr><td><b>Esquema</b></td><td><code>ddl-auto=update</code> · Hibernate crea/actualiza tablas</td></tr>
+          <tr><td><b>Pool</b></td><td>HikariCP · máximo 10 conexiones</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card tint">
+      <h4>Verificar la conexión</h4>
+      <div class="psql" style="border-radius:7px;font-size:6.8pt;line-height:1.5;">psql -U andes -d andes_suites
+
+\dt                 -- tablas
+\d reservas          -- columnas, FK, CHECK, índices
+SELECT version();    -- versión de PostgreSQL</div>
+      <p class="small mt2">Si usas pgAdmin, conecta a <code>localhost:5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>.</p>
+    </div>
+  </div>
+
   <table class="t mt2 compact">
-    <thead><tr><th style="width:18%">Recurso</th><th>Valor</th></tr></thead>
+    <thead><tr><th style="width:22%">Aporte de PostgreSQL</th><th>Dónde se usa en el proyecto</th></tr></thead>
     <tbody>
-      <tr><td><b>Contenedor</b></td><td><code>andes-suites-postgres</code> · imagen <code>postgres:16-alpine</code> · volumen <code>andes_suites_data</code></td></tr>
-      <tr><td><b>Conexión</b></td><td><code>localhost:5432</code> · BD <code>andes_suites</code> · usuario <code>andes</code> / <code>andes123</code></td></tr>
-      <tr><td><b>pgAdmin</b></td><td><code>localhost:5050</code> · <code>admin@andessuites.com</code> / <code>admin123</code> · host <code>postgres</code></td></tr>
+      <tr><td><b>Transacciones ACID</b></td><td>Crear reserva, bloquear la suite y guardar: todo o nada.</td></tr>
+      <tr><td><b>CHECK</b></td><td><code>fecha_salida &gt; fecha_entrada</code>, <code>total &gt;= 0</code>, estado válido, precio/capacidad.</td></tr>
+      <tr><td><b>FOREIGN KEY</b></td><td><code>reservas.usuario_id</code>, <code>reservas.servicio_id</code>, <code>servicios.categoria_id</code>.</td></tr>
+      <tr><td><b>UNIQUE</b></td><td>Email de usuario, nombre de servicio y nombre de categoría.</td></tr>
+      <tr><td><b>Índices</b></td><td><code>servicio_id + fecha_entrada + fecha_salida</code> para la consulta de solapamiento.</td></tr>
+      <tr><td><b>FOR UPDATE</b></td><td><code>SELECT ... FOR UPDATE</code> para serializar reservas de la misma suite.</td></tr>
     </tbody>
   </table>
 
-  <table class="t mt2 compact">
-    <thead><tr><th style="width:34%">Comando</th><th>Para qué sirve</th></tr></thead>
-    <tbody>
-      <tr><td><code>docker compose up -d</code></td><td>Levanta PostgreSQL y pgAdmin en segundo plano.</td></tr>
-      <tr><td><code>docker compose ps</code></td><td>Muestra si están <i>healthy</i> y los puertos publicados.</td></tr>
-      <tr><td><code>docker compose down -v</code></td><td>Borra contenedores <b>y datos</b>; al volver a subir, <code>DataInitializer</code> repuebla.</td></tr>
-      <tr><td><code>docker exec -it andes-suites-postgres psql -U andes -d andes_suites</code></td><td>Abre psql para ver tablas y ejecutar SQL.</td></tr>
-    </tbody>
-  </table>
+  <div class="callout teal mt2">
+    <b>H2 solo en tests:</b> <code>src/test/resources/application.properties</code> configura H2 en memoria para que <code>mvnw test</code> no dependa de PostgreSQL. La aplicación real siempre usa PostgreSQL.
+  </div>
 
   <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
 </section>
@@ -627,7 +633,7 @@ Foreign-key constraints:
   </div>
 
   <div class="callout mt3">
-    <b>Si el profesor pregunta “¿por qué no se ve la tabla en pgAdmin?”</b> La respuesta es el host: pgAdmin corre dentro de Docker, así que el servidor se registra con host <code>postgres</code>, puerto <code>5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>. Si usas pgAdmin Desktop, el host es <code>localhost</code>.
+    <b>Si el profesor pregunta “¿por qué no se ve la tabla en pgAdmin?”</b> Verifica la conexión a <code>localhost:5432</code>, base <code>andes_suites</code>, usuario <code>andes</code>, y que el backend haya arrancado al menos una vez para que Hibernate cree las tablas.
   </div>
 
   <div class="page-foot"><span>Andes Suites · Manual de exposición</span><span>Parte 1 · Cruz</span></div>
