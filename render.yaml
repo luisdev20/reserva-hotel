@@ -1,0 +1,46 @@
+# ==========================================================
+# Render Blueprint: API Spring Boot + PostgreSQL
+# Importar desde Render Dashboard -> New -> Blueprint.
+# Si el plan free de PostgreSQL no está disponible en tu cuenta,
+# cambia "plan: free" por "plan: starter" o usa Neon (ver DEPLOY.md).
+# ==========================================================
+databases:
+  - name: andes-suites-db
+    databaseName: andes_suites
+    user: andes
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: andes-suites-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/servicios
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: andes-suites-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: andes-suites-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: andes-suites-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: andes-suites-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: andes-suites-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
