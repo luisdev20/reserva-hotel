@@ -2,6 +2,10 @@
 
 Aplicación web de gestión de reservas hoteleras con **Spring Boot** (API REST), **PostgreSQL** y **Angular** (SPA). Permite consultar suites, validar disponibilidad por fechas, registrar usuarios, reservar sin sobreventa, cancelar y administrar el catálogo con roles.
 
+> **Demo en vivo:** https://andes-suites-reservas.vercel.app
+>
+> **API:** https://andes-suites-api.onrender.com/api
+
 
 ---
 
@@ -338,4 +342,15 @@ Errores uniformes:
 
 ## 12. Deploy
 
-La aplicación está preparada para publicarse con **Vercel** (Angular) y **Render** (Spring Boot + PostgreSQL). Las instrucciones completas están en [`DEPLOY.md`](DEPLOY.md).
+| Recurso | URL |
+|---|---|
+| Frontend | https://andes-suites-reservas.vercel.app |
+| Backend | https://andes-suites-api.onrender.com/api |
+| Base de datos | PostgreSQL en Render (`andes-suites-db`) |
+
+El frontend usa `/api` y Vercel lo reescribe al backend. Las instrucciones completas están en [`DEPLOY.md`](DEPLOY.md). Para redesplegar el frontend manualmente:
+
+```bash
+cd frontend
+npx vercel --prod --token "$(cat ~/.vercel-token)"
+```

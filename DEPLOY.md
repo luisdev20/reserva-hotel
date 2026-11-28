@@ -1,5 +1,18 @@
 # Deploy — Vercel + Render + PostgreSQL
 
+## Estado actual del deploy
+
+| Recurso | URL / detalle |
+|---|---|
+| Frontend | https://andes-suites-reservas.vercel.app |
+| Backend | https://andes-suites-api.onrender.com/api |
+| PostgreSQL | Render `andes-suites-db` (plan free, expira 2026-12-28) |
+| Login admin | `admin@andessuites.com` / `admin123` |
+| Login cliente | `cliente@andessuites.com` / `cliente123` |
+
+El frontend ya está público (sin Vercel Authentication) y el backend responde con datos reales.
+El proyecto de Vercel se desplegó por CLI; para activar auto-deploy en cada push, conéctalo desde Vercel Dashboard → Project → Git.
+
 Arquitectura recomendada para que tus compañeros prueben la app sin instalar nada:
 
 ```text
@@ -28,7 +41,7 @@ PostgreSQL gestionado (Render o Neon)
   - `Dockerfile`
   - `start.sh`
   - `render.yaml`
-  - `vercel.json`
+  - `frontend/vercel.json`
   - `frontend/src/environments/environment.prod.ts`
 - Cuenta en [Render](https://render.com).
 - Cuenta en [Vercel](https://vercel.com).
@@ -54,7 +67,7 @@ curl https://andes-suites-api.onrender.com/api/servicios
 Debe devolver el JSON con las 5 suites.
 
 > Si Render te dice que el nombre `andes-suites-api` ya está ocupado, cambia el `name` del servicio en `render.yaml` (por ejemplo `andes-suites-api-tuapellido`), haz commit/push y vuelve a aplicar el Blueprint.
-> Después actualiza el `destination` de `vercel.json` con la URL real y vuelve a desplegar Vercel.
+> Después actualiza el `destination` de `frontend/vercel.json` con la URL real y vuelve a desplegar Vercel.
 
 ### Variables que usa el backend
 
@@ -105,11 +118,11 @@ Si Render no ofrece PostgreSQL free en tu cuenta:
 
 1. Entra a [Vercel](https://vercel.com) → **Add New → Project**.
 2. Importa el repositorio `reserva-hotel`.
-3. Deja el **Root Directory** en la raíz del repositorio (`./`).
-4. Vercel usará `vercel.json`:
-   - Instala: `cd frontend && npm ci`
-   - Build: `cd frontend && npm run build`
-   - Salida: `frontend/dist/frontend/browser`
+3. En **Root Directory** selecciona **`frontend`** (no la raíz del repositorio).
+4. Vercel usará `frontend/vercel.json`:
+   - Instala: `npm ci`
+   - Build: `npm run build`
+   - Salida: `dist/frontend/browser`
 5. Pulsa **Deploy**.
 6. Abre la URL que te da Vercel, por ejemplo:
 
@@ -128,7 +141,7 @@ https://reserva-hotel.vercel.app
 
 ## 5. Si cambia la URL del backend
 
-`vercel.json` tiene esta línea:
+`frontend/vercel.json` tiene esta línea:
 
 ```json
 "destination": "https://andes-suites-api.onrender.com/api/$1"
@@ -136,7 +149,7 @@ https://reserva-hotel.vercel.app
 
 Si Render te asigna otra URL:
 
-1. Edita `vercel.json`.
+1. Edita `frontend/vercel.json`.
 2. Cambia el dominio.
 3. Haz commit y push.
 4. En Vercel, **Redeploy**.
@@ -182,8 +195,8 @@ curl -X POST https://andes-suites-api.onrender.com/api/reservas \
 | `502 Bad Gateway` | El servicio está dormido o arrancando | Espera 30–60 s y recarga. |
 | `relation "..." does not exist` | No conectó a la base correcta | Revisa `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. |
 | Login devuelve 401 | La base no se pobló | Verifica que el backend haya arrancado y que `DataInitializer` corrió. |
-| Vercel 404 al recargar una ruta | Falta el rewrite SPA | Revisa el rewrite `/(.*) → /index.html` en `vercel.json`. |
-| El frontend no llama a la API | URL de Render incorrecta | Actualiza el `destination` de `vercel.json` y redeploy. |
+| Vercel 404 al recargar una ruta | Falta el rewrite SPA | Revisa el rewrite `/(.*) → /index.html` en `frontend/vercel.json`. |
+| El frontend no llama a la API | URL de Render incorrecta | Actualiza el `destination` de `frontend/vercel.json` y redeploy. |
 | CORS | Estás llamando directo al backend | Usa `/api` con el rewrite de Vercel o configura el origen permitido. |
 
 ---
