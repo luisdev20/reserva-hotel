@@ -187,23 +187,23 @@ def simple_table(slide, x, y, w, h, rows, widths=None):
 s = prs.slides.add_slide(BLANK)
 bg(s, DARK)
 text(s, "▲", 0.65, 0.50, 0.45, 0.45, 18, GOLD, True, "Arial")
-text(s, "ANDES SUITES · EXPOSICIÓN", 1.15, 0.55, 7.0, 0.3, 9, GOLD, True)
-text(s, "10", 10.0, 0.25, 3.0, 2.8, 190, RGBColor(0x1A, 0x3E, 0x45), True, "Georgia", PP_ALIGN.RIGHT)
-text(s, "Lógica de negocio\nen 10 minutos", 0.65, 2.05, 9.4, 1.8, 35, RGBColor(0xF7, 0xF2, 0xE7), False, "Georgia", spacing=0.95)
-text(s, "2 min de reglas  +  8 min de código", 0.68, 4.02, 7.0, 0.35, 13, GOLD, True)
-text(s, "El código se muestra en VSCode. Estas diapositivas son solo el mapa.", 0.68, 4.45, 8.4, 0.4, 10.5, RGBColor(0xB9, 0xCB, 0xC7))
-chip(s, 0.68, 5.30, 3.75, 0.95, "Turno 1", "Sebastián · 3 min", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 12)
-chip(s, 4.62, 5.30, 3.75, 0.95, "Turno 2", "Cruz · 3 min", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 12)
-chip(s, 8.56, 5.30, 3.75, 0.95, "Turno 3 · cierre", "Luis · 4 min", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 12)
-text(s, "Diciembre 2026", 0.68, 6.72, 4.0, 0.25, 8, RGBColor(0x7F, 0x95, 0x90))
+text(s, "ANDES SUITES · PROYECTO INTEGRADOR", 1.15, 0.55, 8.0, 0.3, 9, GOLD, True)
+text(s, "R", 10.4, 0.25, 2.4, 2.8, 220, RGBColor(0x1A, 0x3E, 0x45), True, "Georgia", PP_ALIGN.RIGHT)
+text(s, "Lógica de negocio\ny prevención de sobreventa", 0.65, 2.05, 9.4, 1.8, 34, RGBColor(0xF7, 0xF2, 0xE7), False, "Georgia", spacing=0.95)
+text(s, "Sistema de reservas hoteleras  ·  Spring Boot + PostgreSQL + Angular", 0.68, 4.02, 9.6, 0.35, 12, GOLD, True)
+text(s, "Reglas, disponibilidad y concurrencia en una sola transacción.", 0.68, 4.45, 8.4, 0.4, 10.5, RGBColor(0xB9, 0xCB, 0xC7))
+chip(s, 0.68, 5.30, 3.75, 0.95, "01", "Reservas", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 13)
+chip(s, 4.62, 5.30, 3.75, 0.95, "02", "Disponibilidad", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 13)
+chip(s, 8.56, 5.30, 3.75, 0.95, "03", "Concurrencia", RGBColor(0x14, 0x3F, 0x47), DARK_LINE, GRAY, RGBColor(0xF3, 0xEA, 0xD8), 13)
+text(s, "Proyecto Integrador · 2026", 0.68, 6.72, 4.0, 0.25, 8, RGBColor(0x7F, 0x95, 0x90))
 
 # ============================================================
 # 2. REGLAS DE NEGOCIO
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Bloque 1 · Sebastián · 2 minutos", "Qué debe cumplir una reserva",
-       "Antes de abrir VSCode, estas son las reglas que el código protege.")
+header(s, "Reglas de negocio", "Qué debe cumplir una reserva",
+       "Qué reglas debe respetar una reserva antes de llegar a la base de datos.")
 
 rules = [
     ("01", "Fechas válidas", "Entrada hoy o futuro; salida posterior a la entrada."),
@@ -220,50 +220,41 @@ for (num, title, desc), (x, y) in zip(rules, positions):
     text(s, num, x + 0.16, y + 0.27, 0.42, 0.18, 7, WHITE, True, align=PP_ALIGN.CENTER)
     text(s, title, x + 0.75, y + 0.14, 4.8, 0.3, 13, INK, True, "Georgia")
     text(s, desc, x + 0.75, y + 0.46, 4.9, 0.45, 9.2, GRAY)
-text(s, "Estas reglas se ven en:  ReservaService  ·  ReservaRepository  ·  Reserva", 0.65, 5.75, 11.9, 0.35, 9.5, TEAL, True)
+text(s, "Estas reglas se implementan en:  ReservaService  ·  ReservaRepository  ·  Reserva", 0.65, 5.75, 11.9, 0.35, 9.5, TEAL, True)
 card(s, 0.65, 6.18, 12.0, 0.55, PALE_TEAL, RGBColor(0xCF, 0xE4, 0xDD))
 text(s, "La base de datos también las refuerza con CHECK, FK y UNIQUE.", 0.85, 6.34, 11.5, 0.25, 9, TEAL)
 footer(s, 2)
 
 # ============================================================
-# 3. MAPA DE CÓDIGO
+# 3. RECORRIDO DE UNA RESERVA
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Guion · 10 minutos", "Qué abre cada uno en VSCode",
-       "No se leen las diapositivas: se usan como índice para ir al archivo y a la línea.")
+header(s, "Arquitectura", "El recorrido de una reserva",
+       "De la pantalla a la base de datos: cada capa tiene una responsabilidad.")
 
-people = [
-    ("SEBASTIÁN", "3 min", "2 lógica + 1 código", GOLD,
-     [("controller/ServicioController.java", "26–45"),
-      ("service/ServicioService.java", "106–131"),
-      ("dto/ServicioDTO.java", "15–37"),
-      ("security/SecurityConfig.java", "52–86")],
-     "Un endpoint de punta a punta, validación y roles."),
-    ("CRUZ", "3 min", "código", TEAL,
-     [("model/Reserva.java", "9–48"),
-      ("repository/ReservaRepository.java", "22–48"),
-      ("repository/ServicioRepository.java", "30–34, 44–60"),
-      ("resources/application.properties", "12–31")],
-     "Modelo JPA, JPQL, constraints e índices."),
-    ("LUIS", "4 min", "código + cierre", RED,
-     [("service/ReservaService.java", "35–75, 80–99, 119–144"),
-      ("repository/ReservaRepository.java", "35–48"),
-      ("repository/ServicioRepository.java", "30–34"),
-      ("model/Reserva.java", "10–14")],
-     "Crear sin sobreventa, lock, total y cancelación."),
+layers = [
+    ("01", "ANGULAR", "reserva.service.ts", "Formulario y calendario", PALE_TEAL, TEAL),
+    ("02", "CONTROLLER", "ReservaController", "@Valid y JWT", PALE_GOLD, GOLD),
+    ("03", "SERVICE", "ReservaService", "Reglas y transacción", PALE_GOLD, GOLD),
+    ("04", "REPOSITORY", "ReservaRepository", "JPQL y lock", PALE_TEAL, TEAL),
+    ("05", "POSTGRESQL", "reservas / servicios", "CHECK, FK e índices", PALE_RED, RED),
 ]
-y = 1.78
-for name, time, detail, color, files, purpose in people:
-    card(s, 0.65, y, 12.0, 1.52)
-    card(s, 0.65, y, 0.08, 1.52, color, color)
-    text(s, name, 0.95, y + 0.16, 2.2, 0.32, 15, INK, True, "Georgia")
-    text(s, f"{time}  ·  {detail}", 0.95, y + 0.53, 2.3, 0.25, 8.2, color, True)
-    text(s, purpose, 0.95, y + 0.90, 2.35, 0.45, 8.2, GRAY)
-    for j, (path, lines) in enumerate(files):
-        code_ref(s, 3.45, y + 0.14 + j * 0.31, 8.7, path, lines, size=8.0)
-    y += 1.65
-text(s, "Orden: Sebastián (lógica)  →  Cruz (datos)  →  Luis (regla crítica).", 0.65, 6.70, 11.9, 0.25, 9, GRAY, True)
+x = 0.65
+w = 2.20
+gap = 0.28
+for num, name, file, role, fill, color in layers:
+    card(s, x, 2.00, w, 2.15, fill, color)
+    text(s, num, x + 0.16, 2.16, 0.4, 0.2, 8, color, True)
+    text(s, name, x + 0.16, 2.42, w - 0.3, 0.30, 10.5, color, True, "Georgia")
+    text(s, file, x + 0.16, 2.82, w - 0.3, 0.50, 7.4, INK, False, "Menlo")
+    text(s, role, x + 0.16, 3.50, w - 0.3, 0.45, 8.2, GRAY)
+    if x + w + gap < 12.8:
+        line(s, x + w + 0.03, 3.05, x + w + gap - 0.03, 3.05, GOLD, 1.4)
+    x += w + gap
+
+text(s, "El código se mostrará en VSCode:  Controller  →  Service  →  Repository  →  Entity.", 0.65, 4.55, 11.9, 0.30, 9.5, TEAL, True)
+text(s, "Angular valida para la experiencia; el backend decide y PostgreSQL garantiza la integridad.", 0.65, 5.05, 11.9, 0.30, 10, GRAY)
 footer(s, 3)
 
 # ============================================================
@@ -271,8 +262,8 @@ footer(s, 3)
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Turno 1 · Sebastián · 3 minutos", "De la regla al endpoint",
-       "2 minutos de lógica + 1 minuto de código: un recurso de punta a punta.")
+header(s, "API REST y validación", "De la regla al endpoint",
+       "Un recurso de punta a punta: Controller → Service → DTO → SecurityConfig.")
 
 steps = [
     ("1", "HTTP", "ServicioController", "26–45", "GET y POST; ResponseEntity y códigos."),
@@ -295,8 +286,8 @@ text(s, "Qué decir", 7.40, 1.98, 2.0, 0.25, 8, GOLD, True)
 text(s, "“El controlador no sabe SQL;\nel servicio decide;\nel DTO valida.”", 7.40, 2.28, 4.9, 1.2, 15, INK, False, "Georgia", spacing=1.1)
 text(s, "Si el frontend se salta la validación, el backend responde 400.", 7.40, 3.62, 4.9, 0.5, 9, GRAY)
 card(s, 7.15, 4.62, 5.55, 1.55, PALE_TEAL, RGBColor(0xCF, 0xE4, 0xDD))
-text(s, "Abrir en VSCode", 7.40, 4.78, 2.5, 0.25, 8, TEAL, True)
-text(s, "Controller  →  Service  →  DTO\nmostrar el flujo, no leer todo.", 7.40, 5.08, 4.9, 0.8, 10.5, TEAL, False, "Georgia", spacing=1.05)
+text(s, "Flujo en el código", 7.40, 4.78, 2.5, 0.25, 8, TEAL, True)
+text(s, "Controller  →  Service  →  DTO\nvalidar antes de guardar.", 7.40, 5.08, 4.9, 0.8, 10.5, TEAL, False, "Georgia", spacing=1.05)
 text(s, "La lógica de reservas se protege en ReservaService; aquí se ve cómo la API expone un recurso.", 0.65, 6.45, 12.0, 0.3, 8.5, GRAY)
 footer(s, 4)
 
@@ -305,7 +296,7 @@ footer(s, 4)
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Turno 2 · Cruz · 3 minutos", "Dónde viven los datos",
+header(s, "Modelo de datos y JPA", "Dónde viven los datos",
        "Cuatro tablas, tres relaciones y las restricciones que sobreviven al código.")
 
 boxes = [
@@ -345,8 +336,8 @@ footer(s, 5)
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Turno 3 · Luis · 4 minutos", "Una reserva, seis decisiones",
-       "El corazón del sistema: validar, bloquear, contar y guardar dentro de una transacción.")
+header(s, "Prevención de sobreventa", "Una reserva, seis decisiones",
+       "Validar, bloquear, contar y guardar dentro de una transacción.")
 
 steps = [
     ("35", "@Transactional", "Todo o nada."),
@@ -396,8 +387,8 @@ footer(s, 6)
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, CREAM)
-header(s, "Turno 3 · Luis · cierre", "El total se calcula; la reserva no se borra",
-       "Tres ideas para cerrar: precio, cancelación y la última barrera de PostgreSQL.")
+header(s, "Total, cancelación e integridad", "El total se calcula; la reserva no se borra",
+       "Precio, estados y la última barrera de PostgreSQL.")
 
 cards = [
     ("TOTAL", "ReservaService 77–82", "noches × precio. Angular nunca envía el total.", PALE_GOLD, GOLD),
@@ -413,12 +404,12 @@ for title, ref, desc, fill, color in cards:
     y += 1.38
 
 card(s, 7.20, 1.85, 5.50, 4.05, WHITE)
-text(s, "Demo en 4 pasos", 7.45, 2.00, 2.5, 0.25, 8, TEAL, True)
+text(s, "Flujo esperado", 7.45, 2.00, 2.5, 0.25, 8, TEAL, True)
 demo = [
-    ("1", "Login cliente"),
-    ("2", "Reservar suite libre → 201"),
-    ("3", "Repetir fechas → 409"),
-    ("4", "Cancelar → CANCELADA"),
+    ("1", "Login y selección de fechas"),
+    ("2", "Suite libre → 201"),
+    ("3", "Fechas ocupadas → 409"),
+    ("4", "Cancelación → CANCELADA"),
 ]
 y = 2.40
 for num, label in demo:
@@ -426,7 +417,7 @@ for num, label in demo:
     text(s, num, 7.45, y + 0.08, 0.34, 0.14, 6.5, WHITE, True, align=PP_ALIGN.CENTER)
     text(s, label, 7.95, y + 0.03, 4.4, 0.28, 9.5, INK, True)
     y += 0.62
-text(s, "Si algo falla:  curl  ·  psql  ·  capturas del manual.", 7.45, 5.10, 4.9, 0.35, 8.2, GRAY)
+text(s, "El backend responde 201, 409 o 200 según el caso.", 7.45, 5.10, 4.9, 0.35, 8.2, GRAY)
 text(s, "“Datos íntegros, API segura y una transacción que impide la sobreventa.”", 0.65, 6.30, 12.0, 0.5, 13, TEAL, False, "Georgia")
 footer(s, 7)
 
@@ -435,13 +426,13 @@ footer(s, 7)
 # ============================================================
 s = prs.slides.add_slide(BLANK)
 bg(s, DARK)
-text(s, "CIERRE · 30 SEGUNDOS", 0.65, 0.55, 6.0, 0.25, 9, GOLD, True)
+text(s, "CIERRE", 0.65, 0.55, 6.0, 0.25, 9, GOLD, True)
 text(s, "Gracias. ¿Preguntas?", 0.65, 0.95, 9.0, 0.8, 30, RGBColor(0xF7, 0xF2, 0xE7), False, "Georgia")
-text(s, "La demo ya mostró lo importante: dos personas no pueden reservar la misma suite.", 0.68, 1.90, 9.8, 0.4, 11, RGBColor(0xB9, 0xCB, 0xC7))
+text(s, "Tres capas sostienen una misma regla: la suite no se vende dos veces.", 0.68, 1.90, 9.8, 0.4, 11, RGBColor(0xB9, 0xCB, 0xC7))
 steps = [
-    ("01", "Datos", "PostgreSQL + JPA", "Cruz"),
-    ("02", "API", "Spring Boot + DTO", "Sebastián"),
-    ("03", "Regla", "Transacción + lock", "Luis"),
+    ("01", "Datos", "PostgreSQL + JPA", "Persistencia"),
+    ("02", "API", "Spring Boot + DTO", "Contrato"),
+    ("03", "Regla", "Transacción + lock", "Concurrencia"),
 ]
 x = 0.65
 for num, title, sub, who in steps:
@@ -454,19 +445,6 @@ for num, title, sub, who in steps:
 text(s, "Cierre: 16 pruebas  ·  PostgreSQL real  ·  deploy en Vercel + Render", 0.65, 5.10, 12.0, 0.35, 10, RGBColor(0xB9, 0xCB, 0xC7))
 text(s, "“El frontend valida para el usuario; el backend decide por seguridad; PostgreSQL garantiza la integridad.”", 0.65, 5.75, 12.0, 0.7, 12, GOLD, False, "Georgia")
 text(s, "andessuites · 2026", 0.65, 6.85, 4.0, 0.2, 7.5, RGBColor(0x7F, 0x95, 0x90))
-
-notes = [
-    "10 minutos: Sebastián 3, Cruz 3, Luis 4. No leer las diapositivas; son el mapa para ir a VSCode.",
-    "Sebastián, 2 min de lógica: fechas, sin sobreventa, check-out exclusivo, total en servidor, cancelación e historial. No abrir código todavía.",
-    "Mapa de código: no se lee. Cada uno abre su archivo y su línea. Sirve para que el jurado vea qué se va a explicar.",
-    "Sebastián, 1 min de código: abrir Controller 26–45, Service 106–131, DTO 15–37 y SecurityConfig 52–86. Mostrar 201/400 y el rol ADMIN.",
-    "Cruz, 3 min: Reserva 9–48, ReservaRepository 22–48, ServicioRepository 30–34 y 44–60, application.properties 12–31. Mostrar pgAdmin con \\d reservas.",
-    "Luis, 4 min: ReservaService 35–75. Señalar validación de fechas 49–55, lock 62, solapamiento 70–75 y total 77–82. Provocar el 409 y explicar < y >.",
-    "Luis, cierre: total 77–82, cancelación 119–144 y CHECK 10–14. Demo: reservar, repetir fechas, cancelar y mostrar el estado.",
-    "Cierre: 16 pruebas, PostgreSQL real y deploy. Frase final y preguntas.",
-]
-for slide, note in zip(prs.slides, notes):
-    slide.notes_slide.notes_text_frame.text = note
 
 prs.save(PPTX)
 print("PPTX:", PPTX)

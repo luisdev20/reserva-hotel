@@ -1,24 +1,26 @@
-# Presentación breve — Lógica de negocio
+# Presentación — Lógica de negocio
 
-Material de apoyo para la exposición de 10 minutos. La mayor parte de la presentación se hace mostrando el código en VSCode; estas diapositivas son el mapa.
+Deck para proyectar durante la exposición. La mayor parte de la demostración se hace mostrando el código en VSCode; estas diapositivas solo presentan las reglas, la arquitectura y los puntos clave.
 
 ## Archivos
 
 | Archivo | Uso |
 |---|---|
-| `Presentacion_Logica_Negocio.pptx` | Versión editable en PowerPoint. Incluye notas del expositor. |
-| `Presentacion_Logica_Negocio.pdf` | Versión para proyectar o enviar. |
+| `Presentacion_Logica_Negocio.pdf` | Versión para proyectar. |
+| `Presentacion_Logica_Negocio.pptx` | Versión editable en PowerPoint. |
 | `build_presentation.py` | Genera el PPTX y el PDF. |
+
+> El guion interno con turnos, tiempos y “qué abre cada uno” se comparte por separado. No se versiona en este repositorio público para no exponer la organización del equipo.
 
 ## Estructura
 
-1. Portada y reparto: Sebastián 3 min, Cruz 3 min, Luis 4 min.
-2. Reglas de negocio (2 min de Sebastián).
-3. Mapa de código: qué archivo y qué líneas abre cada uno.
-4. Sebastián: Controller → Service → DTO → SecurityConfig.
-5. Cruz: entidad Reserva, repositorios JPQL y conexión PostgreSQL.
-6. Luis: crear reserva, lock pesimista, solapamiento y total.
-7. Luis: cancelación, CHECK de PostgreSQL y demo.
+1. Portada: lógica de negocio y prevención de sobreventa.
+2. Reglas de negocio.
+3. Recorrido de una reserva: Angular → Controller → Service → Repository → PostgreSQL.
+4. API REST y validación: Controller, Service, DTO y seguridad.
+5. Modelo de datos y JPA.
+6. Prevención de sobreventa: transacción, lock y solapamiento.
+7. Total, cancelación e integridad en PostgreSQL.
 8. Cierre y preguntas.
 
 ## Regenerar
